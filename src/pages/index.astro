@@ -77,9 +77,8 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
         </h1>
 
         <p class="lead measure animate-fade-up delay-100 hero-lead">
-          Station helps you plan, build, and ship with your coding agents.
-          Start with your own project and pick up where you left off. Bring
-          others into the work as your team grows. Flow Agents brings
+          Station is an open-source workspace for planning, building, and
+          shipping with your coding agents. Flow Agents adds
           evidence-backed workflows to the coding tools you already run.
         </p>
 
@@ -98,7 +97,10 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
     <div class="container station">
       <h2 class="display-md station__title">Code from anywhere. On your own, or with your team.</h2>
       <p class="body measure station__copy">
-        Agent work shouldn’t be trapped in one terminal or provider. Pick up where you left off, bring your team into the work, and make what your agents produce something you can build on together.
+        Agent work shouldn’t be trapped in one terminal or provider. Station is
+        open source and runs on a computer you control. You plan, build, and
+        ship with the coding agents you already use, and the work stays with
+        the Project.
       </p>
       <Grid cols={3} gap="md" class="station__grid">
         <Card accent="cobalt" bar="top" pad="md">
@@ -126,14 +128,26 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
           </p>
         </Card>
       </Grid>
-      <h3 class="station__card-title">From your first idea to what you ship.</h3>
+      <h3 class="station__card-title">How the work is organized</h3>
       <p class="body measure station__copy">
-        Plan, build, and ship with your coding agents. Start on your own, then bring in teammates who can make decisions with you and take the work forward themselves. See progress as it happens, share what you learn, and build on work already done.
+        Open a repository as a Project and create a Task. Pick an agent, and
+        Station keeps the plan, conversations, files, commands that ran, and
+        review receipts with the Task. A Task can span as many Sessions as it
+        needs. To use another computer’s agents, credentials, and workspace,
+        send work to it over SSH.
       </p>
       <p class="body measure station__copy">
-        Invite someone to a Project with a role, and they can read the Tasks
-        you publish for them. Those shared Tasks are read-only in this entry.
-        Project Room actions depend on their permissions. Read the <a href="https://kontourai.github.io/station/docs/guides/deployment-authentication.html" target="_blank" rel="noopener">sharing setup and current limits</a>{' '}
+        Your phone connects to a Station running on a computer, and uses that
+        computer’s agents and files. The phone apps are in internal testing,
+        so most people open the Station address in the phone’s browser.
+        Pairing connects your own devices; it isn’t team access.
+      </p>
+      <p class="body measure station__copy">
+        Team sharing is early. Invite someone to a Project with a role, and
+        they can read the Tasks you publish for them. Those shared Tasks are
+        read-only in this entry, and editing Tasks or running agents from it
+        isn’t available yet. Project Room actions depend on their
+        permissions. Read the <a href="https://kontourai.github.io/station/docs/guides/deployment-authentication.html" target="_blank" rel="noopener">sharing setup and current limits</a>{' '}
         before inviting a teammate.
       </p>
       <p class="body measure station__copy">
@@ -259,8 +273,7 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
   <Section tone="alt" borderTop>
     <div class="container container--readable fork">
       <p class="body measure fork__lead">
-        You don't have to take our word for any of this — this site ships
-        through the same gates. Every change here merges behind a required
+        Don't take our word for it. Every change to this site merges behind a required
         check that re-runs this repo's own verification in CI on the exact
         head of the pull request, with no admin bypass.
       </p>
