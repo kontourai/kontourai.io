@@ -28,9 +28,9 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
       <p class="lead measure privacy-lead">
         Station runs on hardware you or your operator control. The short version:
         networked features send data according to their configuration,
-        registration, and use. Built-in usage telemetry defaults to Lite when a
-        destination and shown notice are present; desktop builds also check their
-        release feed. This page summarizes the declared inventory and known gaps.
+        registration, and use. Built-in usage telemetry preselects Lite on first
+        run but sends nothing until you confirm a choice; desktop builds also
+        check their release feed. This page summarizes the declared inventory and known gaps.
       </p>
       <p class="fine privacy-updated">Last updated {updated} · Kontour AI LLC</p>
     </div>
@@ -71,6 +71,12 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         external tools, and their service configuration and privacy practices
         apply as well.
       </p>
+      <p class="body measure">
+        You can opt in, for each signed-in account, to reading its remaining
+        allowance from an undocumented Anthropic or OpenAI endpoint. Station then
+        sends that account's saved sign-in token only to that provider's own
+        endpoint for the read. Each account starts with this off.
+      </p>
 
       <h3 class="privacy-h3">Desktop updates</h3>
       <p class="body measure">
@@ -82,9 +88,12 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
       <h3 class="privacy-h3">Product-usage telemetry</h3>
       <p class="body measure">
         Built-in telemetry has independent Off, Lite, and Full choices for each
-        publisher, defaulting to Lite. Lite sends identifier-free daily
-        aggregates for the completed previous UTC day, at most once per day per
-        publisher, after a current shown-notice receipt and with a configured
+        publisher. A new install preselects Lite, and Off is one choice away.
+        Nothing is sent until a choice is confirmed: in the first-run card, in
+        Settings → Privacy & sharing, or with station telemetry confirm.
+        Closing the card decides nothing. Lite then sends identifier-free daily
+        aggregates for the completed previous UTC day, only for days with
+        activity, at most once per day per publisher, with a configured
         destination. Aggregates include coarse token-use buckets for
         conversations run in Station; outside CLI use is excluded. Resume
         baselines and accounting corrections can undercount usage. Conversations
@@ -234,8 +243,8 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         registered paired phone, through the same gateway and push providers.
         The notification's title and body, kept to a bounded length, and its
         routing identities are encrypted with the same registration key. On
-        Android the sealed payload can also carry a reference to the session and
-        a retraction. On iOS an alert needs a separately registered alert token,
+        Android and iOS the sealed payload can also carry a reference to the
+        session that a tap opens, and Android can also receive a retraction. On iOS an alert needs a separately registered alert token,
         and the gateway sends fixed, generic alert text chosen by the kind of
         notification; the real text travels only inside the sealed payload, so
         unless an extension on the phone opens it, iOS shows the generic text.
