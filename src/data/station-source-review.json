@@ -4,159 +4,159 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-11-16T19:38:21.508Z",
-      "note": "Reviewed the declared privacy inventory and its generated policy at 309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d, plus the memory review persistence and authority-gated first-turn brief. Updated public disclosure for stored decisions, correction text and review timing, and confirmed/corrected memory sent to the selected model provider. Reviewed managed-policy telemetry suppression, the Privacy & sharing outbox, authentication-origin/bootstrap-device changes, and owner-root hashing; updated telemetry wording and the policy fingerprint. Unchanged destinations, plugin opt-in, retention, passkey and push disclosures retain their prior source scope. No native or provider execution is claimed. Re-reviewed usage-telemetry.md at a8813c1cd18ac8a5072e76e602dc309e3fb097d0: only the disclosure-loading recovery label changes to Retry loading; collection, destinations and retention are unchanged. At 960d434d05a895e8562426ff16afaafcf15d3241, reviewed the changed authentication, diagnostics, browser push, usage-telemetry, telemetry publisher and memory-review inputs against this notice. Changes include room permissions, diagnostic dimensions and tool-input observations, notification focus and room mentions, telemetry rejection/backoff and engine-family mapping, and the imported memory marker. The declared inventory and generated policy bytes remain unchanged. Existing notice wording remains scoped; this review does not establish inventory completeness, provider handling, native behavior or delivery. At b72ee30e724f0263f8e362b9aa0a250fc070b2bc, reviewed the browser push and usage telemetry documentation follow-up. The added pull request agent feedback category remains covered by selected notifications; no destination or payload field changed. Clarified that the local ledger records Full batch outcomes when batches leave the queue, not each retry; grouped drops and retention remain as disclosed. Attempt counts are separate process metrics. This is a source-only follow-up, not a provider, native, legal or deployment qualification.",
+      "reviewedAt": "2026-12-05T19:05:00.000Z",
+      "note": "Reviewed the declared privacy inventory and its generated policy at 309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d, plus the memory review persistence and authority-gated first-turn brief. Updated public disclosure for stored decisions, correction text and review timing, and confirmed/corrected memory sent to the selected model provider. Reviewed managed-policy telemetry suppression, the Privacy & sharing outbox, authentication-origin/bootstrap-device changes, and owner-root hashing; updated telemetry wording and the policy fingerprint. Unchanged destinations, plugin opt-in, retention, passkey and push disclosures retain their prior source scope. No native or provider execution is claimed. Re-reviewed usage-telemetry.md at a8813c1cd18ac8a5072e76e602dc309e3fb097d0: only the disclosure-loading recovery label changes to Retry loading; collection, destinations and retention are unchanged. At 960d434d05a895e8562426ff16afaafcf15d3241, reviewed the changed authentication, diagnostics, browser push, usage-telemetry, telemetry publisher and memory-review inputs against this notice. Changes include room permissions, diagnostic dimensions and tool-input observations, notification focus and room mentions, telemetry rejection/backoff and engine-family mapping, and the imported memory marker. The declared inventory and generated policy bytes remain unchanged. Existing notice wording remains scoped; this review does not establish inventory completeness, provider handling, native behavior or delivery. At b72ee30e724f0263f8e362b9aa0a250fc070b2bc, reviewed the browser push and usage telemetry documentation follow-up. The added pull request agent feedback category remains covered by selected notifications; no destination or payload field changed. Clarified that the local ledger records Full batch outcomes when batches leave the queue, not each retry; grouped drops and retention remain as disclosed. Attempt counts are separate process metrics. This is a source-only follow-up, not a provider, native, legal or deployment qualification. Re-reviewed all inputs at 6537ea7. docs/privacy-policy.md changed three disclosed facts, and the page now states each: telemetry preselects Lite but sends nothing until a choice is confirmed (first-run card, Settings → Privacy & sharing or station telemetry confirm; closing decides nothing), and Lite sends the completed previous UTC day only for days with activity (usage-telemetry.md); an opt-in, off-by-default per-account allowance read sends that account's saved sign-in token only to its own undocumented Anthropic or OpenAI endpoint (provider-honesty.md); and iOS as well as Android alerts can carry a sealed Session reference a tap opens, with retractions on Android. The other inputs changed operational detail (consent locking, web-push subscription bookkeeping, monitoring token tables, inventory wording) without a new data flow.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
-          "sha256": "bf5ea87919caaae1aa9ee30241714dcaab6ecf70e3c52d92d17db545e058bd3c"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "b5f85a8ea9acfe69292105484a325d37f839c83baae420302c02cbf05a256e52"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/monitoring.md",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
-          "sha256": "ea1d2849fd7b79067a39d6fbc7dedf6c73fac15bb1e73f7564baa1e9c217ac38"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "5246edd14d1d1ede9d3fbf0fbd8e05092ca125d66166f0c7c50cb806a402ff96"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/web-push-notifications.md",
-          "revision": "b72ee30e724f0263f8e362b9aa0a250fc070b2bc",
-          "sha256": "34a3f95364b999b0656a34c2b3a5fd407ff6893df235b5a18ecbd65661b730e8"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "24e00c07ed7936fdec9324ee2191ee766aa2289dad34700beef0bd81db043997"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/privacy-policy.md",
-          "revision": "309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d",
-          "sha256": "ac2584fa8c678aff8217b650f1150e6b9cd8767a70fa75fa07eb81f6a12ea2db"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "fd32abafa6fafa1f4c826f0ac400844b308b3947b68836f9c0df09531bdf2f07"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/reference/usage-telemetry.md",
-          "revision": "b72ee30e724f0263f8e362b9aa0a250fc070b2bc",
-          "sha256": "571d48fe1c728f47552565aff7a5395c970b0469d6e9f99756eaa6acfab23d82"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "368695a463ab33507124ce42c5c45118def5b13302cd24c8d627cf0c85603223"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/knowledge-store/memory-root.ts",
-          "revision": "309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d",
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
           "sha256": "dd31d557d852f7ab145295edd08c75211bd6940b4b5dc8200a71ab7587c49808"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/identity/local-account-passkeys.ts",
-          "revision": "309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d",
-          "sha256": "0d724e426d1d82a553b28838dd5623c8b8a942f530710b9c73066927aabfed9b"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "91bcf11b4337e96132e4139e06a3fa0a10ead9f4d62d44455a57f07c80201dce"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/identity/local-account-provider.ts",
-          "revision": "309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d",
-          "sha256": "58c4ddba526745866831189fcf9a7aa4257cf45f2cdabd041d5268c92e0a78fa"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "d439391f990db01ea14a0b9ff3a18e74ab5ce7a359435abde7d89e49eb791889"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/plugin-telemetry-service.ts",
-          "revision": "309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d",
-          "sha256": "1c2f2d341517aee7d03d6e29ca6e4378cc1578b8ad6e6ba649bc40e7a5baa658"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "4c686c2a707b17ec7e94691a88ed96f6a3f13b63d0f223ff3f6d75438bfdca47"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/privacy-inventory.ts",
-          "revision": "309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d",
-          "sha256": "055e8771daf096135764055125ccb69cf7db9dd864792d2888b3ae0672469b01"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "d1aeb5d8809a1047d773ca40e101546ba43f7de360332e8ba387fedcf9552e68"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/telemetry-local-state.ts",
-          "revision": "309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d",
-          "sha256": "b82daacfc178e66ffd7f8c9b2648f856ddc6631c8ac1cb0ea23b614ac75dcb68"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "40325070c42891c7c1d55411d8b90318c99ffc03530a02f6a12d93802ccb761f"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/telemetry-publisher-service.ts",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
-          "sha256": "51dfac59d1a9b802b55a38ad895e0f755e0617a3b78b1c99ef76d5264f4ba2cd"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "6ff38710b545d95452fb35d983fc750e62d20a2b5af231ac74e2eaa6ab3b9e49"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/knowledge-store/memory-review.ts",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
           "sha256": "430f143b45e1e7b36786d5d68ed5a8fcab9107de46e1e9e28eaeb63a536e6959"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/knowledge-store/memory-brief-provider.ts",
-          "revision": "309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d",
-          "sha256": "c5412b09defac6c17b1d6b202e58e10fa8162fecd646b684d3d724ea93f2be3e"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "954937ad206242bbae5d9a3d5accef59d1c64ab552d6c3786676209318698442"
         }
       ],
       "outputs": [
         {
           "path": "src/pages/privacy/station.astro",
-          "sha256": "cc9e22ee2b1afd2451c0aec7fa89699e70c017f275c6c8480f53972139bcd693"
+          "sha256": "2b340d05214f84baf4885684fcee06d50894a659bc19cd7e670c3e78b11ad0a2"
         }
       ]
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-11-16T19:57:40.470038+00:00",
-      "note": "Re-reviewed all declared Station inputs at 309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d against the Station sections on the homepage, developer/contact entries and scoped product metadata. Source deltas cover sample gallery images, managed-policy restrictions and mirrors, pairing/bootstrap recovery and Tailscale origins, relay chat and attachment limits, source/authentication observations, workspace paths, inbox/Apps and uncertain-delivery recovery. Existing high-level install, personal continuity, public SDK and published Task read-only claims remain accurate; no new release, screenshot, universal brief-delivery or end-to-end team qualification is asserted. The CLI manifest adds Koffi without changing the advertised package identity. Other products on shared pages remain outside this Station review. Re-reviewed the subsequent connections/plugins/concepts/getting-started deltas at a8813c1cd18ac8a5072e76e602dc309e3fb097d0: confined-session platform/network limits, plugin-preview install ordering, delivery recovery labels, inbox/background-command presentation, steering and queued-file behavior, coordinator preview and Task-room controls add no broader claim to these pages. Existing install, personal continuity, public SDK and published Task read-only statements remain scoped and accurate; no sandbox security or runtime qualification is inferred. At 960d434d05a895e8562426ff16afaafcf15d3241, reviewed the changed README, connections, authentication, machine relationships, Nightly, plugins, release channels, concepts, getting-started, installers and CLI manifest against Station claims on the homepage, developer and contact entries, evidence registry and Station product metadata. Retired Beta and preview selectors are refused; corrected the two release-status statements. The Windows installer includes a generated encoded core, decoded for source comparison; the CLI manifest changes package version and dependencies, not its identity. Readiness, sharing, external-session, plugin, installer and release changes do not add runtime, screenshot or publication qualification. Other products remain outside this review. Corrected the homepage to distinguish read-only published Tasks from permission-dependent Project Room actions, and replaced the contact page’s v1 timing promise with the source’s first-Stable-in-preparation status. Room Agent requests have additional host and execution-root conditions; this review does not establish installed behavior. At 75a936a1b0648a24ce2d520da5186e963f01db06, reviewed the desktop inbox presentation clarification: the scope badge can show all work and rows use title/time followed by agent icon, status and project. The selected high-level product claims remain accurate; no screenshot or interaction qualification is inferred.",
+      "reviewedAt": "2026-12-05T19:05:00.000Z",
+      "note": "Re-reviewed all declared Station inputs at 309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d against the Station sections on the homepage, developer/contact entries and scoped product metadata. Source deltas cover sample gallery images, managed-policy restrictions and mirrors, pairing/bootstrap recovery and Tailscale origins, relay chat and attachment limits, source/authentication observations, workspace paths, inbox/Apps and uncertain-delivery recovery. Existing high-level install, personal continuity, public SDK and published Task read-only claims remain accurate; no new release, screenshot, universal brief-delivery or end-to-end team qualification is asserted. The CLI manifest adds Koffi without changing the advertised package identity. Other products on shared pages remain outside this Station review. Re-reviewed the subsequent connections/plugins/concepts/getting-started deltas at a8813c1cd18ac8a5072e76e602dc309e3fb097d0: confined-session platform/network limits, plugin-preview install ordering, delivery recovery labels, inbox/background-command presentation, steering and queued-file behavior, coordinator preview and Task-room controls add no broader claim to these pages. Existing install, personal continuity, public SDK and published Task read-only statements remain scoped and accurate; no sandbox security or runtime qualification is inferred. At 960d434d05a895e8562426ff16afaafcf15d3241, reviewed the changed README, connections, authentication, machine relationships, Nightly, plugins, release channels, concepts, getting-started, installers and CLI manifest against Station claims on the homepage, developer and contact entries, evidence registry and Station product metadata. Retired Beta and preview selectors are refused; corrected the two release-status statements. The Windows installer includes a generated encoded core, decoded for source comparison; the CLI manifest changes package version and dependencies, not its identity. Readiness, sharing, external-session, plugin, installer and release changes do not add runtime, screenshot or publication qualification. Other products remain outside this review. Corrected the homepage to distinguish read-only published Tasks from permission-dependent Project Room actions, and replaced the contact page’s v1 timing promise with the source’s first-Stable-in-preparation status. Room Agent requests have additional host and execution-root conditions; this review does not establish installed behavior. At 75a936a1b0648a24ce2d520da5186e963f01db06, reviewed the desktop inbox presentation clarification: the scope badge can show all work and rows use title/time followed by agent icon, status and project. The selected high-level product claims remain accurate; no screenshot or interaction qualification is inferred. Re-reviewed all inputs at 6537ea7. Install, platform and channel facts still match README, nightly.md, getting-started.md and install.ps1; SSH remote work and the phone apps' internal-testing status match README. deployment-authentication.md now documents Commenter (read and reply) and Viewer roles for published Tasks, with shared editing and execution still separate, so the home page's sharing paragraph no longer calls shared Tasks read-only. packages/cli/package.json changed only its koffi pin. product-status.json records the npm patch releases veritas 1.12.3 and flow-agents 11.2.1.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
           "url": "https://github.com/kontourai/station/blob/main/README.md",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
-          "sha256": "35c4f661f00920004258c98be03e2bb78eb2f1671a12c52a9774464cbc9031d2"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "0a4546b2a023f18476d505cf498eb5feb9f08507eca4dfb0486dcbfa15bac6ec"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/connections.md",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
-          "sha256": "ffd32885558b037d3bbf58e3ee055cf1586c7a2da62166646f65c43a2a16a95d"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "fc25186eca0d1dba63830f32b11c5523e90e6d23f92eac650e0464db2445536e"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
-          "sha256": "bf5ea87919caaae1aa9ee30241714dcaab6ecf70e3c52d92d17db545e058bd3c"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "b5f85a8ea9acfe69292105484a325d37f839c83baae420302c02cbf05a256e52"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/machine-relationships.md",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
-          "sha256": "f2f63f6852ab015da4e7642ded87a21f1c035e95f06d4b925d085bf0e36bdb03"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "e79dad2f067b55608c43fc4feaffdb3105e30ad440f91b0f68271db62552d5fc"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/nightly.md",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
-          "sha256": "173fb8d8f72c05173ca8aae6bd3f8df0d69136ade5b67df655f65472e6ee9aa8"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "107256b288388ad80c36ca019eff3e0f3398d55cd0389a2233df4a3654dc26e7"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/plugins.md",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
-          "sha256": "49df7f9c666f1239b77646ed57d25ef8d4ce6246c5d07595151d87791ea7ab29"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "151ac6f4d847cc0b269b5d1a0de77bb2e50c83ed571b3b05ae8c5d8877683a55"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/release-channel-ports.md",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
           "sha256": "ecc20343c74559731cc38ad57fa3f266bb2fd94f2c7d7a298a44f87a697f990b"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/concepts.md",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
-          "sha256": "50fe8516c439d5f452914c1c5a7e7b92e090f52d190a63fba9b3abbd87c9c415"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "a933276e3f2a533c9ef292537d77ad5c6bb5dad3053f4c07222d50a0bd738c65"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "75a936a1b0648a24ce2d520da5186e963f01db06",
-          "sha256": "dd353e246c86055feacfcba4edbcf80caf80a3480cc67ce95abd32d7694916d0"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "bae1622457ea17ed594959689ee7ed201a32047010eacb11df5f027a60bb605e"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.ps1",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
-          "sha256": "01cf831b14c716f16aa029bd3311d746d33dbd689a29f5b8fcb79860910b2710"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "347b1c06f585034bb1fea57081e51a472130c6b86be9b43a3d0e54db8f0a55c6"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.sh",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
           "sha256": "9f96eb2e71719312e9eed09a30394ae91ffbc9980382af1d572c14c61f89b649"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/packages/cli/package.json",
-          "revision": "960d434d05a895e8562426ff16afaafcf15d3241",
-          "sha256": "6d0ebdacc72bbdf155c8da32d4c86c394706043b151959dcbdd39d6aa42046b9"
+          "revision": "6537ea709ac0648514953efedbeb1571af14d5f5",
+          "sha256": "23701de79f92971a0ac3fdc184bfbb92bf19259dc96982a672ad2bd409be2932"
         }
       ],
       "outputs": [
         {
           "path": "src/pages/index.astro",
-          "sha256": "c920fe6e6a0abe52c70d0e99bd285f1e34ea6d651193dd0871bbc434a6b984af"
+          "sha256": "cdadb14fd8c06bebf1a14b8c2b5afc58ab28b12058bcd9bf9ff366cba8d65789"
         },
         {
           "path": "src/pages/developers.astro",
