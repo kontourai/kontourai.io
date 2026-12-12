@@ -44,12 +44,12 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
             <ellipse cx={448 - i * 3} cy={300 + i * 2} rx={134 + i * 16} ry={106 + i * 13} transform="rotate(-28 400 325)" />
           ))}
         </svg>
-        <a href="/screenshots/station-project.png" aria-label="Open the full Station Project screenshot">
-          <img src="/screenshots/station-project.png" alt="Trail Notes in Station, with the Project room, files and four Tasks in the backlog." fetchpriority="high" width="1400" height="874" />
+        <a href="/screenshots/station-project.png" aria-label="Open the full Station diff">
+          <img src="/screenshots/station-project.png" alt="Trail Notes in Station. The code diff adds uphill sections to measure the climb on a loop trail." fetchpriority="high" width="1764" height="1160" />
         </a>
         <figcaption>
-          Trail Notes, a sample Project with four Tasks ready to start.
-          Station Nightly {stationShot.capturedAgainstVersion}, captured {stationShot.capturedAt} (revision 7ab23e35).
+          Trail Notes, a sample Project. Review a fix for a trail that climbs 160 m and finishes where it started.
+          Station Nightly {stationShot.capturedAgainstVersion}, captured {stationShot.capturedAt} (revision 1b81b48a).
         </figcaption>
       </figure>
     </div>
@@ -177,8 +177,7 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
   }
   .station__shot a:hover { border-color: var(--color-cobalt-2); }
   .station__shot img { width: 100%; }
-  .station__shot figcaption { text-wrap: pretty; }
-  .station__shot figcaption { color: var(--color-chalk-2); opacity: 1; }
+  .station__shot figcaption { text-wrap: pretty; color: var(--color-chalk-2); opacity: 1; }
   .steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     list-style: decimal-leading-zero inside;

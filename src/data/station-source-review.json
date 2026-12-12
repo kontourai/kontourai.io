@@ -88,8 +88,8 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-12T19:20:52.154Z",
-      "note": "Reviewed the documented first Task, pairing and host requirements, sharing roles, evidence, plugin interfaces, client package distinction and published Nightly channels. No stable release timing inferred. Sample captures retain historical dates.",
+      "reviewedAt": "2026-12-12T19:59:42.464Z",
+      "note": "Reviewed the documented first Task, pairing and host requirements, sharing roles, evidence, plugin interfaces, client package distinction and published Nightly channels. No stable release timing inferred. Reviewed the new December 12 Nightly capture showing a local diff in a sample Project.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -156,7 +156,7 @@
       "outputs": [
         {
           "path": "src/pages/index.astro",
-          "sha256": "91af143c14f34cd2e71b860ecc085c2285e5309188311c197cedad7103f78d5f"
+          "sha256": "4be143290ea8f6967c6d5cc2754a15dbb5e5a722adedc956b6c54d95d85ff2c5"
         },
         {
           "path": "src/pages/developers.astro",

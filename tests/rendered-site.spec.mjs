@@ -19,9 +19,9 @@ test("Station leads with a real capture, Nightly setup and scoped sharing", asyn
   await expect(hero.locator("a.btn-primary")).toHaveAttribute("href", "https://station.kontourai.io/#install");
   await expect(hero.locator("a.btn-ghost")).toHaveAttribute("href", "https://station.kontourai.io/#workspace");
   await expect(hero.getByText(/Nightly is a testing channel/)).toBeVisible();
-  await expect(hero.locator("img")).toHaveAttribute("alt", /Trail Notes.*Project room/);
+  await expect(hero.locator("img")).toHaveAttribute("alt", /Trail Notes.*code diff/);
   await expect(hero.locator("figcaption")).toContainText("sample Project");
-  await expect(hero.locator("figcaption")).toContainText("2026-10-29");
+  await expect(hero.locator("figcaption")).toContainText("2026-12-12");
   await expect(page.locator(".steps li")).toHaveCount(3);
   await expect(page.locator(".steps")).toContainText("Keep the computer running");
   await expect(page.locator(".steps")).toContainText("If your workflow records checks");

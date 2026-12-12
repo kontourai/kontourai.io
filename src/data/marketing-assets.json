@@ -53,9 +53,9 @@
       "asset": "public/screenshots/station-project.png",
       "page": "src/pages/index.astro",
       "product": "station",
-      "capturedAgainstVersion": "0.1.11-nightly.249203",
-      "capturedAt": "2026-10-29",
-      "sha256": "86ba1402e3dbc119e826e703f76e9e7394d41828faddaa02f2a787f1b58b5422",
+      "capturedAgainstVersion": "0.2.0-nightly.2026121200",
+      "capturedAt": "2026-12-12",
+      "sha256": "5a66b1fb3616865dd61df3aafe30b6e603c0036421824a4834daaf5d2ca886f3",
       "releaseKind": "workspace"
     }
   ]
