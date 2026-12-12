@@ -55,6 +55,8 @@ const { values: args } = parseArgs({
     // session (Station pairs the browser before it renders anything). The
     // file stays outside the repository; only the capture is committed.
     'storage-state': { type: 'string' },
+    // Open a product pane that has no standalone URL, e.g. Station's Diff.
+    'open-button': { type: 'string' },
   },
 });
 
@@ -130,6 +132,10 @@ try {
   const page = await context.newPage();
   // 'load', not 'networkidle': consoles with SSE/live streams never go idle.
   await page.goto(args.url, { waitUntil: 'load' });
+  if (args['open-button']) {
+    await page.getByRole('button', { name: args['open-button'], exact: true }).click();
+    await page.mouse.move(0, 0);
+  }
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(Number(args['delay-ms']));
 

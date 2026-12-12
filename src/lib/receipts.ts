@@ -17,7 +17,7 @@
  * for download; scripts/check-receipts.mjs enforces that the two copies match
  * and that each validates under @kontourai/surface's validateTrustBundle.
  */
-import { buildTrustReport, validateTrustBundle } from "@kontourai/surface";
+import { buildTrustReport, formatTrustReportSummary, validateTrustBundle } from "@kontourai/surface";
 
 import type { Accent } from "@/lib/theme";
 
@@ -247,6 +247,8 @@ export interface DerivedGap {
 }
 
 export interface DerivedReport {
+  /** Selected lines from the same formatter used by surface report. */
+  summaryLines: string[];
   claims: DerivedClaim[];
   statusCounts: StatusCount[];
   /** The validator's own typed transparency gaps — not a site heuristic. */
@@ -312,6 +314,9 @@ export function deriveReport(receipt: Receipt): DerivedReport {
   ]);
 
   const derived: DerivedReport = {
+    summaryLines: formatTrustReportSummary(report).split("\n").filter(
+      (line) => /^(Source|Claims|Facets|Transparency gaps): /.test(line),
+    ),
     claims,
     statusCounts: [...counts.entries()]
       .map(([status, count]) => ({ status, count }))

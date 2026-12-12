@@ -94,7 +94,7 @@ try {
 </style></head><body><div class="card">
   <div class="art">${terrain()}</div>
   <div class="lockup">${sized(icon('kontour-lockup-large'), 88)}</div>
-  <p class="tagline">Make your agents show their work.</p>
+  <p class="tagline">Station · Your coding agents, within reach.</p>
   <div class="rule"></div>
   <div class="url">kontourai.io</div>
 </div></body></html>`, { waitUntil: 'networkidle' });

@@ -47,12 +47,12 @@ const gates: { title: string; body: string; accent: Accent }[] = [
   {
     title: 'A critique before the proof',
     accent: 'chalk-2',
-    body: 'Review runs ahead of verification, so an architecture miss routes back to the step that caused it rather than getting absorbed into a summary and forgotten.',
+    body: 'A clean critique requires a reviewer in a separate runtime session from the implementer. A subagent sharing the same session cannot clear this gate.',
   },
   {
     title: 'Evidence before "done"',
     accent: 'green',
-    body: 'Test runs, browser checks, source inspection, CI state and known gaps land as files in your repo. If the evidence is missing, the run refuses or escalates to you — it never quietly proceeds.',
+    body: 'Test runs, browser checks, source inspection, CI state and known gaps land as files in your repo. In observe mode, missing evidence can trigger reminders and a handoff. Enforcing gates can block the run.',
   },
 ];
 
@@ -282,7 +282,7 @@ const leftBehind: { file: string; note: string }[] = [
           <p class="feature-body">The session state lives in your repo, not the chat, so a job started in Claude Code can be picked up in Codex with the same plan, evidence and next action. How hard the gate can push depends on the tool you're in.</p>
           <ul class="feature-meta">
             <li><EnforcementBadge level="blocking" /> <span>in Claude Code and Codex</span></li>
-            <li><EnforcementBadge level="advisory" /> <span>everywhere else</span></li>
+            <li><EnforcementBadge level="advisory" /> <span>for completion in opencode and pi, and by default in Kiro</span></li>
           </ul>
           <p class="feature-meta-link"><a href="/flow-agents/" data-umami-event="builder-kit-enforcement-matrix">The per-runtime matrix -></a></p>
         </Card>

@@ -461,8 +461,10 @@ const reviewBenefits: { title: string; accent: Accent; items: string[] }[] = [
           <p class="body handoff__copy">
             <code class="codechip" data-accent="gold-2">buildSurveyTrustBundle</code> projects
             Survey records into a Surface <code class="codechip" data-accent="gold">TrustBundle</code>.
-            From there, Surface reports claim status, evidence, dependencies,
-            freshness, and the trust state humans and agents inspect.
+            Survey supplies the <code>survey.review-outcome.v1</code> policy and
+            records an attestation for an affirmative review. On Surface 5 and 6,
+            an unreviewed candidate stays proposed. Verification records the
+            review decision and its evidence. The source itself may still be wrong.
           </p>
           <a href="/surface/" data-umami-event="survey-explore-surface" class="handoff__link">Explore Surface →</a>
         </div>
@@ -474,9 +476,9 @@ const reviewBenefits: { title: string; accent: Accent; items: string[] }[] = [
           <p class="muted">  buildSurveyTrustBundle()</p>
           <p class="rule">  ───────────────────────────────</p>
           <p class="info">  Surface TrustBundle</p>
-          <p class="warn">  proposed  registrationStatus = ACTIVE</p>
+          <p class="pass">  verified  registrationStatus = ACTIVE</p>
           <p class="muted">  evidence  web-page · css:#registration-status</p>
-          <p class="muted">  verified once a Surface policy names the evidence it needs</p>
+          <p class="muted">  review attestation · records-reviewer</p>
         </Terminal>
       </Split>
     </div>

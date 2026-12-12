@@ -12,7 +12,7 @@ import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
 import Section from '@/components/Section.astro';
 
-const updated = '18 August 2026';
+const updated = '12 December 2026';
 ---
 
 <Layout
@@ -25,8 +25,8 @@ const updated = '18 August 2026';
     <div class="container container--readable">
       <h1 class="display-lg privacy-title">Station support</h1>
       <p class="lead measure privacy-lead">
-        Station is an open-source coding workspace from Kontour AI LLC. This page
-        is the support URL the app store listings point at.
+        Start with the <a href="https://kontourai.github.io/station/docs/user/getting-started.html">setup guide</a>{' '}
+        for desktop downloads, the server installer and phone pairing.
       </p>
       <p class="fine privacy-updated">Last updated {updated} · Kontour AI LLC</p>
     </div>
@@ -57,10 +57,10 @@ const updated = '18 August 2026';
         <a href="/privacy/station/">/privacy/station/</a>.
       </p>
       <p class="body measure">
-        Station's data is on your machine. Remove the app, or clear its home
-        directory, and the local copy is gone. If you configured an endpoint
-        that received telemetry or diagnostics, that store is yours or your
-        operator's to clear.
+        Uninstalling Station can leave your data on the computer that runs it.
+        Removing a phone app does not delete server data. Review the{' '}
+        <a href="/privacy/station/">deletion guidance</a> before removing local files.
+        Contact your operator or provider about copies held elsewhere.
       </p>
     </div>
   </Section>

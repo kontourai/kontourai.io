@@ -9,9 +9,9 @@ import Footer from '@/components/Footer.astro';
 import Section from '@/components/Section.astro';
 import Eyebrow from '@/components/Eyebrow.astro';
 
-const updated = '9 November 2026';
-const inventoryFingerprint = 'ac2584fa8c678aff';
-const policyCommit = '309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d';
+const updated = '12 December 2026';
+const inventoryFingerprint = 'fd32abafa6fafa1f';
+const policyCommit = 'cecfe4bbcad2822ca17888d565b1fc67762cdff1';
 const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/docs/privacy-policy.md`;
 ---
 
@@ -199,7 +199,10 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         rebuilds do not send pending proposals to that provider. When the
         preview and access checks permit it, a short brief of confirmed or
         corrected memory can accompany a Station-engine chat's first message
-        and reaches the model provider chosen for that chat.
+        and reaches the model provider chosen for that chat. Supported external
+        agents, including Claude Code and Codex, can also receive a brief in
+        an eligible personal conversation. A server restart can cause a brief
+        to be sent again.
       </p>
 
       <h3 class="privacy-h3">Voice</h3>
@@ -287,6 +290,8 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         counter, name, and authenticator details such as its model and whether
         it is synced. It does not store a passkey private key or biometric data.
         Sign-in is separate from Device and Project authorization.
+        Accepting a Task invitation grants a Project role. Check which published
+        Tasks, room messages and files that role exposes before inviting someone.
       </p>
 
       <h3 class="privacy-h3">Camera</h3>

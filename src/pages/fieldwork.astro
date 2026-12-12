@@ -157,14 +157,16 @@ const evidence: { title: string; body: string; href: string; label: string; acce
         </div>
 
         <Terminal class="animate-fade-in delay-300" title="credential-free quickstart">
-          <pre class="code"><span class="t-com"># Node 22 · offline demo, no signup</span>{'\n'}<span class="t-kw">npm</span> install <span class="t-str">@kontourai/fieldwork@0.14.1</span>{'\n'}{'\n'}<span class="t-com"># 1. pull the values out of the sample renewal brief</span>{'\n'}<span class="t-kw">npm</span> exec -- fieldwork run \{'\n'}  --task node_modules/@kontourai/fieldwork/examples/vendor-obligations/task.json \{'\n'}  --source node_modules/@kontourai/fieldwork/examples/vendor-obligations/source.txt \{'\n'}  --json{'\n'}<span class="t-com"># → {'{'}"ok":true,…,"runDirectory":"…/.fieldwork/runs/run-cdecb02ac92d8fa1","proposalCount":7,…{'}'}</span>{'\n'}{'\n'}<span class="t-com"># 2. review it in your browser; Ctrl-C stops the server</span>{'\n'}<span class="t-kw">npm</span> exec -- fieldwork open .fieldwork/runs/run-cdecb02ac92d8fa1 --json{'\n'}<span class="t-com"># → {'{'}"ok":true,"url":"http://127.0.0.1:64215/#cap=…","loopbackOnly":true{'}'}</span>{'\n'}{'\n'}<span class="t-com"># 3. hand off only what you resolved</span>{'\n'}<span class="t-kw">npm</span> exec -- fieldwork export .fieldwork/runs/run-cdecb02ac92d8fa1 --output reviewed.json --json</pre>
+          <pre class="code"><span class="t-com"># Node 22 · offline demo, no signup</span>{'\n'}<span class="t-kw">npm</span> install <span class="t-str">@kontourai/fieldwork@0.15.0</span>{'\n'}{'\n'}<span class="t-com"># 1. pull the values out of the sample renewal brief</span>{'\n'}<span class="t-kw">npm</span> exec -- fieldwork run \{'\n'}  --task node_modules/@kontourai/fieldwork/examples/vendor-obligations/task.json \{'\n'}  --source node_modules/@kontourai/fieldwork/examples/vendor-obligations/source.txt \{'\n'}  --json{'\n'}<span class="t-com"># → {'{'}"ok":true,…,"runDirectory":"…/.fieldwork/runs/run-cdecb02ac92d8fa1","proposalCount":7,…{'}'}</span>{'\n'}{'\n'}<span class="t-com"># 2. review it in your browser; Ctrl-C stops the server</span>{'\n'}<span class="t-kw">npm</span> exec -- fieldwork open .fieldwork/runs/run-cdecb02ac92d8fa1 --json{'\n'}<span class="t-com"># → {'{'}"ok":true,"url":"http://127.0.0.1:52209/#cap=…","loopbackOnly":true{'}'}</span>{'\n'}{'\n'}<span class="t-com"># 3. review at least one value before exporting</span>{'\n'}<span class="t-kw">npm</span> exec -- fieldwork export .fieldwork/runs/run-cdecb02ac92d8fa1 --output reviewed.json --json</pre>
         </Terminal>
       </Split>
       <p class="quickstart-note">
-        Output above was captured from the published <code>0.14.1</code> package, trimmed at the
+        Output above was captured from the published <code>0.15.0</code> package, trimmed at the
         <span class="codechip">…</span> marks. The link that step 2 prints only works on your own machine,
         and only while the command is running — don’t paste it into a chat. The demo needs
-        no account and no key; <a href="#what-it-costs">real documents need a model</a>.
+        no account or key. A fresh run has seven proposals. Export before any
+        decisions and you’ll get <code>EXPORT_UNDECIDED</code>. For{' '}
+        <a href="#what-it-costs">real documents you need a model</a>.
       </p>
     </div>
   </Section>
@@ -187,7 +189,7 @@ const evidence: { title: string; body: string; href: string; label: string; acce
   <Section id="see-it" size="lg" borderBottom>
     <div class="container">
       <Eyebrow accent="green" gap="sm">A renewal you have to get right</Eyebrow>
-      <h2 class="display-md measure-lg">Here’s the document. Here’s what you get. Here’s what you can’t do until you’ve looked.</h2>
+      <h2 class="display-md measure-lg">Two renewal dates. Which one would you put on the calendar?</h2>
       <p class="body measure-lg story-intro">
         Everything below is the <span class="codechip">vendor-obligations</span> example that ships inside the
         package, run on a laptop with no account and no key.
@@ -258,7 +260,7 @@ The signature page of the executed agreement records a renewal date of
             run, and still one here after five accepts and a
             <span class="codechip">could not confirm</span>, because the contested date is open.
             On <span class="codechip">0.4.0</span>, shown here, <span class="codechip">reviewed.json</span> is never written; since <span class="codechip">0.11</span> the export writes only the settled values, lists the open row under <span class="codechip">excluded</span>, and exits 3. Resolve the last row and the
-            file exists: each value carries the line it came from
+            export includes all resolved values. Each value carries the line it came from
             (<span class="codechip">sourceLocator</span>, <span class="codechip">excerptOrSummary</span>), who settled it, and
             when — and the assurance nobody could confirm stays
             <span class="codechip">"status":"proposed"</span> rather than passing itself off as verified.

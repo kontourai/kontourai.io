@@ -72,43 +72,43 @@
       "id": "station.home-workspace-readme",
       "subject": "station",
       "sourcePath": "README.md",
-      "url": "https://github.com/kontourai/station/blob/748e8b05d1ef1e3600b184cfd466af7d8ce23da9/README.md"
+      "url": "https://github.com/kontourai/station/blob/cecfe4bbcad2822ca17888d565b1fc67762cdff1/README.md"
     },
     {
       "id": "station.home-workspace-setup",
       "subject": "station",
       "sourcePath": "docs/user/getting-started.md",
-      "url": "https://github.com/kontourai/station/blob/748e8b05d1ef1e3600b184cfd466af7d8ce23da9/docs/user/getting-started.md"
+      "url": "https://github.com/kontourai/station/blob/cecfe4bbcad2822ca17888d565b1fc67762cdff1/docs/user/getting-started.md"
     },
     {
       "id": "station.home-workspace-rooms",
       "subject": "station",
       "sourcePath": "docs/guides/machine-relationships.md",
-      "url": "https://github.com/kontourai/station/blob/748e8b05d1ef1e3600b184cfd466af7d8ce23da9/docs/guides/machine-relationships.md"
+      "url": "https://github.com/kontourai/station/blob/cecfe4bbcad2822ca17888d565b1fc67762cdff1/docs/guides/machine-relationships.md"
     },
     {
       "id": "station.workspace",
       "subject": "station",
       "sourcePath": "README.md",
-      "url": "https://github.com/kontourai/station/blob/748e8b05d1ef1e3600b184cfd466af7d8ce23da9/README.md"
+      "url": "https://github.com/kontourai/station/blob/cecfe4bbcad2822ca17888d565b1fc67762cdff1/README.md"
     },
     {
       "id": "station.setup",
       "subject": "station",
       "sourcePath": "docs/user/getting-started.md",
-      "url": "https://github.com/kontourai/station/blob/748e8b05d1ef1e3600b184cfd466af7d8ce23da9/docs/user/getting-started.md"
+      "url": "https://github.com/kontourai/station/blob/cecfe4bbcad2822ca17888d565b1fc67762cdff1/docs/user/getting-started.md"
     },
     {
       "id": "station.sharing",
       "subject": "station",
       "sourcePath": "docs/guides/deployment-authentication.md",
-      "url": "https://github.com/kontourai/station/blob/748e8b05d1ef1e3600b184cfd466af7d8ce23da9/docs/guides/deployment-authentication.md"
+      "url": "https://github.com/kontourai/station/blob/cecfe4bbcad2822ca17888d565b1fc67762cdff1/docs/guides/deployment-authentication.md"
     },
     {
       "id": "station.plugins",
       "subject": "station",
       "sourcePath": "docs/guides/plugins.md",
-      "url": "https://github.com/kontourai/station/blob/748e8b05d1ef1e3600b184cfd466af7d8ce23da9/docs/guides/plugins.md"
+      "url": "https://github.com/kontourai/station/blob/cecfe4bbcad2822ca17888d565b1fc67762cdff1/docs/guides/plugins.md"
     }
   ],
   "claims": [
@@ -211,8 +211,8 @@
         "station.plugins"
       ],
       "review": {
-        "date": "2026-11-05",
-        "scope": "Personal coding workspace, paired-device continuity, configured workflow evidence, public plugin contribution types, and scoped Project sharing with read-only collaborator Task entry. Source inspection only; no complete two-person delivery, shared inference service, or enterprise deployment qualification. Owner-directed plain-language rewrite and eyebrow removal reviewed against the same pinned sources. No universal Session-brief delivery claim is added. Interactive team Task rooms are owner-approved direction, not current member-browser qualification. Public messaging leads with individual project work from idea to delivery, then team participation and shared learning as direction. Task-room structure is supporting detail. Current member-browser limits remain explicit.",
+        "date": "2026-12-12",
+        "scope": "Source review of personal coding, reachable paired devices, limited mobile distribution, Nightly setup, Project role and read-only guest entry, recorded checks and public developer interfaces. No qualification of installed builds, complete team workflows or hosted operation.",
         "qualification": "source-only"
       }
     },
@@ -226,8 +226,8 @@
         "station.plugins"
       ],
       "review": {
-        "date": "2026-11-05",
-        "scope": "Personal coding workspace, paired-device continuity, configured workflow evidence, public plugin contribution types, and scoped Project sharing with read-only collaborator Task entry. Source inspection only; no complete two-person delivery, shared inference service, or enterprise deployment qualification. Owner-directed plain-language rewrite and eyebrow removal reviewed against the same pinned sources. No universal Session-brief delivery claim is added. Interactive team Task rooms are owner-approved direction, not current member-browser qualification. Public messaging leads with individual project work from idea to delivery, then team participation and shared learning as direction. Task-room structure is supporting detail. Current member-browser limits remain explicit.",
+        "date": "2026-12-12",
+        "scope": "Source review of personal coding, reachable paired devices, limited mobile distribution, Nightly setup, Project role and read-only guest entry, recorded checks and public developer interfaces. No qualification of installed builds, complete team workflows or hosted operation.",
         "qualification": "source-only"
       }
     },
@@ -241,8 +241,8 @@
         "station.plugins"
       ],
       "review": {
-        "date": "2026-11-05",
-        "scope": "Personal coding workspace, paired-device continuity, configured workflow evidence, public plugin contribution types, and scoped Project sharing with read-only collaborator Task entry. Source inspection only; no complete two-person delivery, shared inference service, or enterprise deployment qualification. Owner-directed plain-language rewrite and eyebrow removal reviewed against the same pinned sources. No universal Session-brief delivery claim is added. Interactive team Task rooms are owner-approved direction, not current member-browser qualification. Public messaging leads with individual project work from idea to delivery, then team participation and shared learning as direction. Task-room structure is supporting detail. Current member-browser limits remain explicit.",
+        "date": "2026-12-12",
+        "scope": "Source review of personal coding, reachable paired devices, limited mobile distribution, Nightly setup, Project role and read-only guest entry, recorded checks and public developer interfaces. No qualification of installed builds, complete team workflows or hosted operation.",
         "qualification": "source-only"
       }
     }

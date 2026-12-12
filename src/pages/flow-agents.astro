@@ -179,7 +179,7 @@ const kits: { name: string; href: string; job: string; note: string; accent: Acc
             the command goes through. The done-check — the one that compares a
             claimed pass against the capture log — is the one that can stop a
             finish, and out of the box it blocks on Claude Code and Codex.
-            Everywhere else it reports rather than refuses.
+            Kiro can opt in to blocking. The opencode and pi completion callbacks are advisory. Hook settings can change which checks run.
           </p>
           <p class="fine measure catch-copy">
             None of this is a correctness proof. It catches a claim the record

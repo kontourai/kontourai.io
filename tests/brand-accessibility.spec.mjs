@@ -11,7 +11,7 @@ for (const width of [360, 1280]) {
     await expect(skip).toBeInViewport();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('main')).toBeFocused();
-    for (const menu of ['Products', 'Developers']) {
+    for (const menu of ['Tools', 'Developers']) {
       const summary = page.locator('summary').filter({ hasText: menu });
       await summary.click();
       const ratios = await summary.locator('..').evaluate(element => {

@@ -1,4 +1,5 @@
 ---
+import DeliverySummary from '@/components/DeliverySummary.astro';
 import Layout from '@/layouts/Layout.astro';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
@@ -278,8 +279,8 @@ const blockedSubjectHash = blockedClaim.subjectId.replace(/^working-tree:/, '');
       <Eyebrow accent="red-2">Don't take our word for it</Eyebrow>
       <h2 class="section-heading">Try to make it lie.</h2>
       <p class="section-lead">
-        The verdict isn't stored in the receipt — it's recomputed from the
-        evidence every time. So editing it does nothing. Download the blocked
+        The file includes a status, but Surface recomputes it from the evidence.
+        Editing that status alone won’t change the result. Download the blocked
         receipt above, open it in any editor, change every
         <span class="mono-inline">"status": "disputed"</span> to
         <span class="mono-inline">"status": "verified"</span>, save, and re-run
@@ -330,12 +331,7 @@ const blockedSubjectHash = blockedClaim.subjectId.replace(/^working-tree:/, '');
       <Terminal title="verify a downloaded receipt">
         <div><span class="prompt">$</span> <span class="cmd">npx @kontourai/surface@{surfacePin} report \</span></div>
         <div><span class="cmd">    --input flow-agents-delivery.trust.bundle --format summary</span></div>
-        <div class="muted">Kontour Surface report …</div>
-        <div class="muted">Source: flow-agents/workflow-sidecar;statusFunctionVersion=2</div>
-        <div class="pass">Claims: 34 (proposed: 1, assumed: 1, verified: 32)</div>
-        <div class="info">Facets: flow-agents.workflow: 34</div>
-        <div class="muted">…</div>
-        <div class="info">Transparency gaps: 1</div>
+        <DeliverySummary />
         <div class="muted"># exit 0 — the bundle validated</div>
       </Terminal>
       <p class="section-lead recompute-second">

@@ -1,5 +1,6 @@
 ---
 import { getPublicEvidenceClaimSources } from '@/lib/public-evidence';
+import DeliverySummary from '@/components/DeliverySummary.astro';
 import Layout from '@/layouts/Layout.astro';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
@@ -70,19 +71,16 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.develope
         <span class="install-hint">npx @kontourai/flow-agents init</span>
       </div>
       <h1 class="product-title animate-fade-up">Kontour for developers</h1>
-      <p class="product-tagline animate-fade-up delay-100" data-accent="gold">install the engine, add a kit, keep the receipts</p>
+      <p class="product-tagline animate-fade-up delay-100" data-accent="gold">build a Station plugin or add checks to your coding tools</p>
       <p class="hero-copy hero-copy--wide animate-fade-up delay-200">
-        Your coding agent says the tests pass. <a href="/flow-agents/">Flow
-        Agents</a> installs into that agent and makes it show the work before
-        it can call the job done — then writes a file recording what ran, what
-        passed, and what it skipped. Anyone can re-check that file without
-        trusting us or the agent. Building on the workspace instead? <a href="https://kontourai.github.io/station/docs/" target="_blank" rel="noopener" data-umami-event="developers-hero-station-docs">Station's docs</a> cover
-        its plugin SDK, CLI, and HTTP API, and both packages are on npm. This
-        page is the map: install the engine below, then open whichever part you
-        want to look inside.
+        Extend Station with the public plugin SDK, connect to a server with the CLI,
+        or use the HTTP API. <a href="https://kontourai.github.io/station/docs/" data-umami-event="developers-hero-station-docs">Station’s docs</a>{' '}
+        cover all three. To add evidence checks to a supported coding tool, install{' '}
+        <a href="/flow-agents/">Flow Agents</a> and see how to inspect a recorded result below.
       </p>
       <div class="hero-actions animate-fade-up delay-300">
-        <a href="#quickstart" class="btn-primary" data-umami-event="developers-hero-quickstart">Install the engine →</a>
+        <a href="https://github.com/kontourai/station/blob/main/docs/guides/build-your-first-plugin.md" class="btn-primary" data-umami-event="developers-first-plugin">Build a Station plugin →</a>
+        <a href="#quickstart" class="btn-ghost" data-umami-event="developers-hero-quickstart">Install the engine →</a>
         <a href="https://github.com/kontourai" target="_blank" rel="noopener" class="btn-ghost" data-umami-event="developers-hero-github">Open repositories</a>
       </div>
     </div>
@@ -128,11 +126,8 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.develope
             <p class="muted"># with our own validator</p>
             <p><span class="prompt">$ </span><span class="cmd">npx @kontourai/surface@{surfacePin} report \</span></p>
             <p><span class="cmd">    --input flow-agents-delivery.trust.bundle --format summary</span></p>
-            <p class="pass">Claims: 34 (proposed: 1, assumed: 1, verified: 32)</p>
-            <p>Stale: none</p>
-            <p>Disputed: none</p>
-            <p>Transparency gaps: 1</p>
-            <p class="muted"># (the report names that gap in full — trimmed here)</p>
+            <DeliverySummary />
+            <p class="muted"># Selected lines from the report</p>
             <p class="muted"># now run the same file through a different</p>
             <p class="muted"># implementation, one that reads the open spec's</p>
             <p class="muted"># schemas instead. ajv is hachure's schema engine,</p>
@@ -231,8 +226,7 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.develope
     <div class="container">
       <h2 class="display-md measure-lg">Two applications built on it: Station and Fieldwork.</h2>
       <p class="body measure applications-intro">
-        Station helps individual developers take projects from idea to delivery
-        with coding agents. Its plugin
+        Station keeps a Task’s brief, conversations and results together. Its plugin
         SDK, CLI, and HTTP API are public. Fieldwork lets you inspect extracted
         proposals, record review decisions, and export resolved values with
         source links. Each application’s setup guide lists its prerequisites

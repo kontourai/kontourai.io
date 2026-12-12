@@ -104,8 +104,8 @@ export const applications: Application[] = [
     repo: "https://github.com/kontourai/station",
     packageName: "@kontourai/station-cli",
     docs: "https://kontourai.github.io/station/",
-    job: "An open-source coding workspace. Plan, build, and ship with your coding agents.",
-    composition: "Start on your own, then bring in teammates who can help make decisions and take the work forward themselves. Full team collaboration is in development; invited teammates can currently read published work. Add plugins through the public SDK. Try the Nightly; v1 is coming soon. The published CLI client controls compatible Station servers; its package version does not identify the server or desktop release.",
+    job: "Run coding agents on a computer you control and follow the work from a paired device.",
+    composition: "Try the Nightly desktop app or server. Add tools and layouts through the plugin SDK. The npm package below is the CLI client for a compatible server. Its version is separate from the app and server releases.",
   },
   {
     key: "fieldwork",

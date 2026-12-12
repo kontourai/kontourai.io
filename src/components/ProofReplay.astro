@@ -5,10 +5,7 @@
  * Plays the runtime catch as a short terminal replay: the agent narrates a
  * pass, the harness-written capture says exit 1, the gate blocks the turn.
  * Honesty contract: this is a STAGED replay (labeled as such in the caption)
- * of the catch that ships in the runtime hooks — the same
- * claim-vs-capture disagreement the narrator section ground-truths ("The
- * summary said pass; the log said fail"). No project names, no fabricated
- * receipts; the receipts page remains the recomputable evidence.
+ * of one configured hook. Downloadable records live on the receipts page.
  *
  * Progressive enhancement: with no JS the full conversation renders static.
  * JS hides the beats, then reveals them on scroll-into-view; replayable.
@@ -39,16 +36,15 @@
         claim says <span class="pass">pass</span> · capture says <span class="fail">fail</span>
       </p>
       <p class="proof-replay__line proof-replay__line--verdict" data-beat="4">
-        <span class="fail">⨯ turn blocked</span> — claim contradicts capture. The narration never outranks the log.
+        <span class="fail">⨯ turn blocked</span> — the recorded command failed.
       </p>
     </div>
   </div>
   <div class="proof-replay__foot">
     <button type="button" class="proof-replay__again" data-replay hidden data-umami-event="home-proof-replay">↺ Replay</button>
     <p class="fine proof-replay__caption">
-      Staged replay of the runtime catch that ships in the hooks — the
-      recognition moments above are the real cases, and{' '}
-      <a href="/receipts/" data-umami-event="home-proof-replay-receipts">the receipts recompute for real →</a>
+      Staged example with blocking enabled. For a separate, recorded case,{' '}
+      <a href="/receipts/" data-umami-event="home-proof-replay-receipts">inspect a blocked review →</a>
     </p>
   </div>
 </div>

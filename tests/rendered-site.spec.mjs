@@ -11,74 +11,40 @@ test("Veritas planning and approval qualifiers are explicit", async ({ page }) =
   await expect(page.locator("body")).toContainText("If source files, the index, or HEAD differ after the checks from when they started, readiness stops before writing a report.");
 });
 
-test("Station homepage installation, continuity, and sharing limits are explicit", async ({ page }) => {
+test("Station leads with a real capture, Nightly setup and scoped sharing", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".station__status")).toContainText("Install the Nightly with one command on macOS, Linux, or Windows x64, use the Nightly desktop app on an Apple silicon Mac or a Windows x64 PC, or run it from source.");
-  await expect(page.locator(".station__card-copy").nth(1)).toContainText("Return to the conversation, files, and progress without starting over.");
-  await expect(page.locator('img[src="/screenshots/station-project.png"]')).toHaveAttribute("alt", /Project room/);
-  await expect(page.locator(".station__shot figcaption")).toContainText("four Tasks ready to start");
+  const hero = page.locator(".launch");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(hero.getByRole("heading")).toHaveText("Your coding agents, within reach.");
+  await expect(hero.locator("a.btn-primary")).toHaveAttribute("href", "https://station.kontourai.io/#install");
+  await expect(hero.locator("a.btn-ghost")).toHaveAttribute("href", "https://station.kontourai.io/#workspace");
+  await expect(hero.getByText(/Nightly is a testing channel/)).toBeVisible();
+  await expect(hero.locator("img")).toHaveAttribute("alt", /Trail Notes.*code diff/);
+  await expect(hero.locator("figcaption")).toContainText("sample Project");
+  await expect(hero.locator("figcaption")).toContainText("2026-12-12");
+  await expect(page.locator(".steps li")).toHaveCount(3);
+  await expect(page.locator(".steps")).toContainText("Keep the computer running");
+  await expect(page.locator(".steps")).toContainText("If your workflow records checks");
+  for (const [title, text] of [
+    ["Which build should I use?", "The Windows installer is unsigned"],
+    ["Where does my work go?", "connected"],
+    ["Can a teammate join?", "accepting a Task invitation grants a Project role"],
+    ["Sources and current limits", "The phone apps are in limited testing"],
+  ]) {
+    const summary = page.locator("summary").filter({ hasText: title });
+    await summary.click();
+    await expect(summary.locator("..")).toContainText(new RegExp(text, "i"));
+  }
+  await expect(page.getByText(/Guests can’t edit Tasks or run agents/)).toBeVisible();
+  await expect(page.getByText(/guests start with read-only access/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "sharing guide" })).toHaveAttribute("href", /github.com\/kontourai\/station\/blob\/main\/docs\/guides\/deployment-authentication.md/);
+  await expect(page.locator('[data-umami-event="home-station-privacy"]')).toHaveAttribute("href", "/privacy/station/");
+  await expect(page.locator('[data-umami-event="home-station-setup"]')).toHaveAttribute("href", "https://kontourai.github.io/station/docs/user/getting-started.html");
+  await expect(page.locator('[data-umami-event="home-hero-github"]')).toHaveAttribute("href", "https://github.com/kontourai/station");
 });
 
-test("homepage keeps the company headline, leads with Station, then the recognition-then-mechanism argument", async ({ page }) => {
+test("secondary examples distinguish staged playback from downloadable evidence", async ({ page }) => {
   await page.goto("/");
-
-  // AC1: exactly one hero headline story above the fold, and the slogan is the
-  // first thing in it. The "Kontour · Flow Agents" kicker that used to sit above
-  // the h1 is gone by owner direction — the guard stays so it does not creep
-  // back, because the whole point of the hero is that the slogan leads.
-  await expect(page.locator(".label-sm").filter({ hasText: "Kontour · Flow Agents" })).toHaveCount(0);
-  await expect(page.locator(".hero-kicker")).toHaveCount(0);
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Make your agents show their work.", exact: true }),
-  ).toBeVisible();
-  await expect(page.locator("h1")).toHaveCount(1);
-  // Nothing renders above the headline inside the hero block.
-  await expect(page.locator(".hero-inner > *").first()).toHaveClass(/hero-title/);
-  // The company slogan stays the headline (owner direction 2026-09-05); the
-  // lead beneath it introduces Station as the product, not Flow Agents.
-  await expect(page.getByText("Station helps you plan, build, and ship with your coding agents.").first()).toBeVisible();
-  await expect(page.locator(".hero-inner").getByText("AI writes more code than anyone can read line by line.")).toHaveCount(0);
-
-  // Hero CTAs: Station leads, Flow Agents is the offer for existing tools.
-  await expect(page.locator('[data-umami-event="home-hero-station"]')).toHaveAttribute("href", "https://station.kontourai.io/");
-  await expect(page.locator('[data-umami-event="home-hero-early-access"]')).toHaveCount(0);
-  await expect(page.locator('[data-umami-event="home-hero-flow-agents"]')).toHaveAttribute("href", "/flow-agents/");
-  await expect(page.locator('[data-umami-event="home-hero-github"]')).toHaveAttribute("href", "https://github.com/kontourai/station");
-
-  // Station section: what the workspace is, its run paths stated honestly, and
-  // both ways in. It renders above the recognition moments.
-  await expect(page.getByRole("heading", { name: "Code from anywhere. On your own, or with your team." })).toBeVisible();
-  for (const card of ["Bring the coding agents you already use", "Pick up where you left off", "See what was checked"]) {
-    await expect(page.getByRole("heading", { level: 3, name: card, exact: true })).toBeVisible();
-  }
-  await expect(page.getByText("There is no stable release yet; the beta channel has been retired.")).toBeVisible();
-  await expect(page.locator('[data-umami-event="home-station-privacy"]')).toHaveAttribute("href", "/privacy/station/");
-  // The Station capture is a manifest-bound visual with its provenance in the caption.
-  await expect(page.locator('img[src="/screenshots/station-project.png"]')).toHaveAttribute("alt", /Trail Notes/);
-  await expect(page.getByText(/Station Nightly 0\.1\.11-nightly\.249203 \(revision 7ab23e35\)\s+running from a temporary Station home/)).toBeVisible();
-  await expect(page.getByText("desktop builds check for updates")).toBeVisible();
-  await expect(page.locator('[data-umami-event="home-station-tour"]')).toHaveAttribute("href", "https://station.kontourai.io/");
-  await expect(page.locator('[data-umami-event="home-station-setup"]')).toHaveAttribute("href", "https://kontourai.github.io/station/docs/user/getting-started.html");
-  await expect(page.locator('[data-umami-event="home-station-flow-agents"]')).toHaveAttribute("href", "/flow-agents/");
-  await expect(page.locator('[data-umami-event="home-fork-station"]')).toHaveAttribute("href", "https://station.kontourai.io/");
-  await expect(page.locator('[data-umami-event="home-fork-early-access"]')).toHaveAttribute("href", "/early-access/");
-
-  // The prompt-vs-gate line survives the enforcement section's deletion; it now
-  // closes the mechanism section, with the runtime qualification attached so the
-  // page never claims uniform blocking.
-  await expect(page.getByText("a gate refuses to let the work pass until the evidence is there").first()).toBeVisible();
-  await expect(page.getByText("in other runtimes it surfaces the disagreement to you instead of blocking")).toBeVisible();
-
-  // Mechanism section: "how a gate knows" the claim from the capture, sitting
-  // below the recognition moments.
-  await expect(page.locator(".label-sm").filter({ hasText: "How a gate knows" }).first()).toBeVisible();
-  const mechanismHeading = page.getByRole("heading", { level: 2 }).filter({ hasText: "Compare the claim" });
-  await expect(mechanismHeading).toBeVisible();
-  await expect(mechanismHeading).toContainText("with the recorded result.");
-  await expect(page.getByText("1 · The claim")).toBeVisible();
-  await expect(page.getByText("2 · The capture")).toBeVisible();
-  await expect(page.getByText("3 · The recompute")).toBeVisible();
-
   // Proof replay: the staged runtime-catch demo plays on scroll. toBeVisible()
   // cannot distinguish opacity-0 (review finding: vacuous assertion), so the
   // proof the script ran under the external-asset CSP path is class state:
@@ -92,111 +58,12 @@ test("homepage keeps the company headline, leads with Station, then the recognit
   await expect(replayBtn).toBeVisible();
   await replayBtn.click();
   await expect(replay.locator('[data-beat="4"]')).toHaveClass(/is-on/, { timeout: 10000 });
-  await expect(replay.getByText("Staged replay of the runtime catch")).toBeVisible();
-
-  // #113: recognition moments — examples first, mechanism second.
-  await expect(page.getByRole("heading", { name: "Anyone can say the tests passed." })).toBeVisible();
-  // Credibility ordering: the backstop/memory case leads (believable AND implemented).
-  await expect(page.getByText('"Said done — never actually ran it."')).toBeVisible();
-  await expect(page.getByText('"The summary said pass; the log said fail."')).toBeVisible();
-  await expect(page.getByText('"Masked the exit code."')).toBeVisible();
-  await expect(page.getByText('"Edited the evidence record."')).toBeVisible();
-  await expect(page.getByText('"Made the gate green under pressure."')).toBeVisible();
-  await expect(page.locator(".narrator__moment")).toHaveCount(5);
-  // Doctrine ordering pinned in full (marketing-hooks credibility ordering).
-  await expect(page.locator(".narrator__moment .narrator__quote")).toHaveText([
-    '"Said done — never actually ran it."',
-    '"The summary said pass; the log said fail."',
-    '"Masked the exit code."',
-    '"Edited the evidence record."',
-    '"Made the gate green under pressure."',
-  ]);
-  // Moment 1's catch is the backstop re-run. It must stay CONDITIONAL: the gate
-  // re-runs the check only when the project declared it, and says so when it
-  // can't. The old unconditional phrasing was the overclaim this pass removed.
-  await expect(page.getByText("If the project declared that check, the gate runs it itself")).toBeVisible();
-  await expect(page.getByText("the claim is marked unverified rather than accepted")).toBeVisible();
-  // Moment 5 must NOT imply an unconditional CI identity (signing is opt-in;
-  // scope lives on /trust) — it claims only the fresh, untouched-env re-run.
-  await expect(page.locator(".narrator__moment").getByText("in an environment the agent never touched")).toBeVisible();
-  // Keep the implemented freshness check distinct from test-coverage limits.
-  await expect(page.locator(".narrator__residual")).toContainText("Revision-bound gates reject a captured pass");
-  await expect(page.locator(".narrator__residual")).toContainText("narrowed test suite or a test edited until it passes");
-  await expect(page.locator(".narrator__residual")).toContainText("depend on the configured runtime");
-  await expect(page.locator(".hero-lead")).not.toContainText('"done" means proven');
-  await expect(page.getByText("Completing a Task doesn’t mean")).toBeVisible();
-  await expect(page.locator('[data-umami-event="home-narrator-trust"]')).toHaveAttribute("href", "/trust/");
-  // Examples-first placement: the recognition block renders above the mechanism.
-  const stationBox = await page.getByRole("heading", { name: "Code from anywhere. On your own, or with your team." }).boundingBox();
-  const narratorBox = await page.getByRole("heading", { name: "Anyone can say the tests passed." }).boundingBox();
-  const mechanismHeadingBox = await page.getByRole("heading", { name: "Compare the claim with the recorded result." }).boundingBox();
-  expect(stationBox).not.toBeNull();
-  expect(narratorBox).not.toBeNull();
-  expect(mechanismHeadingBox).not.toBeNull();
-  expect(stationBox.y).toBeLessThan(narratorBox.y);
-  expect(narratorBox.y).toBeLessThan(mechanismHeadingBox.y);
-  await expect(page.locator('[data-umami-event="home-mechanism-receipts"]')).toHaveAttribute("href", "/receipts/");
-
-  // Survey is now described where it earns it — in the generalisation section —
-  // and only for what it actually owns: the record chain behind a value.
-  // Scoped to the body: the header's Products menu also contains "Survey", and
-  // a collapsed <details> item is hidden, so an unscoped .first() resolves to
-  // the wrong node now that every page carries the full header.
-  await expect(
-    page.locator("body > :not(header)").getByText("Survey", { exact: true }).first(),
-  ).toBeVisible();
-  await expect(page.getByText("the extracted value stays tied to its source, alternatives, and decision")).toBeVisible();
-  await expect(page.locator('[data-umami-event="home-proof-survey"]')).toHaveAttribute("href", "/survey/");
-  // No public source says Kontour runs this on its own filings; the public
-  // write-up calls it a reference implementation.
-  await expect(page.getByText("our own tax filings")).toHaveCount(0);
-  await expect(page.getByText("We built a reference tax pipeline on this rule.")).toBeVisible();
-  await expect(page.locator('[data-umami-event="home-beyond-writing"]')).toHaveAttribute(
-    "href",
-    "/writing/llm-proposes-structure-verifies/",
-  );
-  // The deleted overclaim: Survey does not run pipelines, and no public artifact
-  // backed the "real pipelines run on it today" framing either.
-  await expect(page.getByText("Survey runs real pipelines")).toHaveCount(0);
-  // The IA lie: a link labeled "See the Builder Kit loop" that pointed at
-  // /flow-agents/. Deleted rather than relabeled.
-  await expect(page.getByText("See the Builder Kit loop")).toHaveCount(0);
-
-  // AC3: the "Six products. One job." architecture tour is NOT on the index.
-  await expect(page.getByText("Six products. One job.")).toHaveCount(0);
-  await expect(page.locator('[aria-label="Kontour product layer stack"]')).toHaveCount(0);
-  // Old lead framing is retired.
-  await expect(page.getByText("Show the work behind AI.")).toHaveCount(0);
-
-  // Subscribe
+  await expect(replay.getByText("Staged example with blocking enabled")).toBeVisible();
+  await expect(replay.locator("a")).toHaveAttribute("href", "/receipts/");
+  await expect(page.locator('[data-umami-event="home-proof-fieldwork"]')).toHaveAttribute("href", "/fieldwork/");
   await expect(page.locator('[data-umami-event="home-subscribe"]')).toBeVisible();
-
-  // AC6: the moved architecture tour stays reachable from the home teaser.
-  await expect(page.locator('[data-umami-event="nav-developers"]')).toHaveAttribute("href", "/developers/");
   await expect(page.locator('[data-umami-event="home-cta-developers"]')).toHaveAttribute("href", "/developers/");
-  await expect(page.locator('[data-umami-event="footer-developers"]')).toBeVisible();
-
-  // #82: receipts are the proof story's evidence — reachable from the nav and
-  // the footer even under the teaser rules (the mechanism ghost link above
-  // carries the in-body path).
-  await expect(page.locator('[data-umami-event="nav-receipts"]')).toHaveAttribute("href", "/receipts/");
-  await expect(page.locator('[data-umami-event="footer-receipts"]')).toHaveAttribute("href", "/receipts/");
-
-  // #109: peak-conviction fork right after the proof story — both paths.
-  await expect(page.locator('[data-umami-event="home-fork-early-access"]')).toHaveAttribute("href", "/early-access/");
-  await expect(page.locator('[data-umami-event="home-fork-trust"]')).toHaveAttribute("href", "/trust/");
-  await expect(page.getByText("Skeptical? Good.")).toBeVisible();
-  await expect(page.getByText("See how to cheat it →")).toBeVisible();
-  // Placement: the mechanism argument lands before the fork, and the fork sits
-  // at peak conviction — above the generalisation section, not after it.
-  const mechanismBox = await page.locator(".label-sm").filter({ hasText: "How a gate knows" }).first().boundingBox();
-  const forkBox = await page.getByText("Skeptical? Good.").boundingBox();
-  const beyondBox = await page.locator(".label-sm").filter({ hasText: "Beyond code" }).first().boundingBox();
-  expect(mechanismBox).not.toBeNull();
-  expect(forkBox).not.toBeNull();
-  expect(beyondBox).not.toBeNull();
-  expect(mechanismBox.y).toBeLessThan(forkBox.y);
-  expect(forkBox.y).toBeLessThan(beyondBox.y);
+  await expect(page.locator('[data-umami-event="footer-station"]')).toHaveAttribute("href", "https://station.kontourai.io/");
   await expect(page.locator('[data-umami-event="footer-trust"]')).toHaveAttribute("href", "/trust/");
 
   // The teaser rule used to strip the product menu from the header here. It
@@ -216,7 +83,7 @@ test("homepage keeps the company headline, leads with Station, then the recognit
   await expect(page.locator('[data-umami-event="footer-github"]')).toBeVisible();
   await expect(page.locator('[data-umami-event="footer-contact"]')).toBeVisible();
   await expect(page.locator('[data-umami-event="footer-contact"]')).toHaveAttribute("href", "/early-access/");
-  await expect(page.locator("p.footer__category")).toHaveText("The receipt layer for AI work.");
+  await expect(page.locator("p.footer__category")).toHaveText("An open-source workspace for coding agents.");
 
   // Guard against leaked build-process / internal copy regressing back in
   await expect(page.getByText("still shaping")).toHaveCount(0);
@@ -442,20 +309,13 @@ test("no rendered page fuses two words where the source expected a space", async
 test("early access page gives static contact paths", async ({ page }) => {
   await page.goto("/early-access/");
 
-  // The page no longer claims an access gate — that is its whole point, and the
-  // old h1 was a verbatim duplicate of the homepage CTA heading.
-  await expect(page.getByRole("heading", { name: "Nothing here is gated." })).toBeVisible();
-  await expect(page.getByText("The engine is free today. The conversation is about your workflow.")).toBeVisible();
-  await expect(page.getByText("No key, no waitlist, no email required.")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Design partner" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Product builder" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Agent workflow team" })).toBeVisible();
-  // Station has its own lane now that it is the main product; the lane and the
-  // hero mention both point at the product site rather than an install command.
-  await expect(page.getByRole("heading", { name: "Station workspace" })).toBeVisible();
-  await expect(page.getByText("Try the Nightly and tell us what needs work")).toBeVisible();
-  await expect(page.locator('[data-umami-event="early-access-hero-station"]')).toHaveAttribute("href", "https://station.kontourai.io/");
-  await expect(page.getByText("One concrete workflow is enough.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "How did your first Task go?" })).toBeVisible();
+  for (const topic of ["Station feedback", "Installation help", "Developer tools"]) {
+    await expect(page.locator("article").getByRole("link", { name: new RegExp(topic) })).toHaveAttribute("href", "mailto:hello@kontourai.io?subject=" + encodeURIComponent(topic));
+  }
+  await expect(page.getByText(/No signup required/)).toBeVisible();
+  await expect(page.locator('[data-umami-event="early-access-subscribe"]')).toBeVisible();
+  await expect(page.locator('[data-umami-event="early-access-hero-station"]')).toHaveAttribute("href", "https://station.kontourai.io/#install");
   await expect(page.locator('[data-umami-event="early-access-hero-email"]')).toHaveAttribute("href", /mailto:hello@kontourai\.io/);
 
   // #82: receipts stay reachable even on teaser pages (it is proof, not a product).
@@ -548,11 +408,11 @@ test("favicon, touch icon, and share image are the shipped Headland assets", asy
   expect(pngSize(await share.body())).toEqual([1200, 630]);
 });
 
-test("pages without a custom description fall back to the receipt-layer default", async ({ page }) => {
+test("pages without a custom description fall back to the Station default", async ({ page }) => {
   await page.goto("/404/");
 
   const defaultDescription =
-    "The receipt layer for AI work. Kontour makes AI-assisted work inspectable — what was claimed, what supports it, which gates it passed, and what is still uncertain.";
+    "Kontour builds Station, an open-source workspace for running coding agents and reviewing their work on a computer you control.";
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", defaultDescription);
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", defaultDescription);
 
@@ -637,7 +497,7 @@ test("flow page explains process transparency and proof-first outcomes", async (
 
   // Runtime honesty: blocking is NOT uniform, and GitHub Actions is where the
   // CI re-run happens, not an editor-runtime adapter (it was listed as one).
-  await expect(page.getByText("blocking in Claude Code and Codex, advisory everywhere else")).toBeVisible();
+  await expect(page.getByText("Kiro supports opt-in blocking")).toBeVisible();
   await expect(page.getByText(/GitHub Actions/)).toHaveCount(0);
 
   // Guard against the old internal "the user sees" framing
@@ -1042,7 +902,7 @@ test("kit pages show real sidecar/store shapes and record dimensions", async ({ 
   await expect(page.getByText("source refs to every raw required")).toHaveCount(0);
   await expect(page.getByText("mutation log intact")).toHaveCount(0);
   // The real, code-backed properties those strings were standing in for.
-  await expect(page.getByText("The mutation log is append-only")).toBeVisible();
+  await expect(page.getByText("The mutation log records edits")).toBeVisible();
   await expect(page.getByText("Raw captures can record provenance without a source link.")).toBeVisible();
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /source links where supplied/);
   await expect(page.getByText("notes your agent can't quietly make up")).toHaveCount(0);
@@ -1081,7 +941,7 @@ test("every page renders the same header", async ({ page }) => {
   // The header used to have four shapes (full, home-without-products,
   // teaser-without-developers, and unhighlighted) driven by one overloaded
   // prop. Pin the invariant: same items, same order, everywhere.
-  const EXPECTED = ["nav-products-menu", "nav-developers-menu", "nav-receipts", "nav-github"];
+  const EXPECTED = ["nav-station", "nav-products-menu", "nav-developers-menu", "nav-receipts", "nav-github"];
   const PAGES = [
     "/",
     "/developers/",
@@ -1202,7 +1062,7 @@ test("territory section swaps to the vertical stack on phones", async ({ page })
   await expect(territory.locator(".fm-stack .fm-stack-nm")).toHaveCount(18);
 });
 
-test("developers page leads with the engine and kits, then exposes the proof chain", async ({ page }) => {
+test("developers page links Station extensions, engine and kits to the proof chain", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.goto("/developers/");
 
@@ -1238,7 +1098,7 @@ test("developers page leads with the engine and kits, then exposes the proof cha
   await expect(page.getByText("Composes by:")).toHaveCount(0);
 
   // Hero sells the engine+kits story and routes straight to install.
-  await expect(page.getByText("install the engine, add a kit, keep the receipts")).toBeVisible();
+  await expect(page.getByText("build a Station plugin or add checks to your coding tools")).toBeVisible();
   await expect(page.locator('[data-umami-event="developers-hero-quickstart"]')).toHaveAttribute("href", "#quickstart");
 
   // Quickstart with REAL commands + verify-us links, pins rendered from
@@ -1376,7 +1236,7 @@ test("developers page leads with the engine and kits, then exposes the proof cha
     expect(await hitTest(event), `${event} is not hit-testable inside the Products panel`).toBe(true);
   }
   // Station leads the shopfront and links out to its own site.
-  await expect(page.locator('.nav-dropdown__panel .nav-link--product').first()).toHaveAttribute("data-umami-event", "nav-station");
+  await expect(page.locator('.nav__links > .nav-link--product').first()).toHaveAttribute("data-umami-event", "nav-station");
   await expect(page.locator('[data-umami-event="nav-station"]')).toHaveAttribute("href", "https://station.kontourai.io/");
   await expect(page.locator('[data-umami-event="nav-station"] svg')).toHaveCount(1);
   await expect(page.locator('[data-umami-event="nav-fieldwork"]')).toHaveAttribute("href", "/fieldwork/");
@@ -1768,6 +1628,21 @@ test("the ownership-guard receipt discloses its waived pre-existing-failure gap"
   await expect(page.getByText('high-impact but status is "assumed"')).toHaveCount(0);
 });
 
+test("quickstart summaries reproduce the downloadable delivery report", async ({ page, request }) => {
+  const bundle = await request.get("/receipts/flow-agents-delivery.trust.bundle");
+  const { buildTrustReport, formatTrustReportSummary } = await import("@kontourai/surface");
+  const report = buildTrustReport(validateTrustBundle(await bundle.json()));
+  for (const path of ["/developers/", "/receipts/"]) {
+    await page.goto(path);
+    const summary = page.locator("[data-delivery-summary]");
+    for (const label of ["Claims:", "Facets:", "Transparency gaps:"]) {
+      const line = formatTrustReportSummary(report).split("\n").find(text => text.startsWith(label));
+      expect(line).toBeTruthy();
+      await expect(summary).toContainText(line);
+    }
+  }
+});
+
 test("every receipt's rendered status matches what the validator derives", async ({ page }) => {
   // The integrity property this page exists for: what the page BADGES must be
   // what `buildTrustReport` derives from the published artifact. This is
@@ -1953,8 +1828,7 @@ test("trust page states what it can't certify, the bypass list, the assurance di
   // Kiro ships the engine's warn default (only Claude Code/Codex ship block) —
   // badging it "Blocking" was an overclaim, fixed in #110.
   await expect(runtimeTable.getByRole("row", { name: /Kiro/ }).locator(".trust-badge--stale")).toHaveText("Advisory / opt-in block");
-  // Published 9.8.0 still ships Kiro’s done-check in warn mode.
-  await expect(runtimeTable.getByRole("row", { name: /Kiro/ })).toContainText("As of 9.8.0, Kiro's done-check ships in warn mode");
+  await expect(runtimeTable.getByRole("row", { name: /Kiro/ })).toContainText("Kiro's done-check ships in warn mode");
 
   await expect(runtimeTable.getByRole("row", { name: /opencode/ }).locator(".trust-badge--stale")).toHaveText("Advisory / partial");
   await expect(runtimeTable.getByRole("row", { name: /^pi\s/ }).locator(".trust-badge--stale")).toHaveText("Advisory / partial");
@@ -2031,10 +1905,10 @@ test("freshness pass keeps current claims distinct from frozen demonstrations", 
   await expect(page.getByText("Real output captured from").filter({ hasText: "@kontourai/survey 2.2.2" })).toBeVisible();
 
   await page.goto("/fieldwork/");
-  // Quickstart re-captured against 0.14.1 (same run id and proposal count);
+  // Quickstart re-captured against 0.15.0 (same run id and proposal count);
   // the export panel keeps its 0.4.0 output, labelled, with the 0.11 change named.
-  await expect(page.getByText("Output above was captured from the published").filter({ hasText: "0.14.1" })).toBeVisible();
-  await expect(page.locator("pre.code").filter({ hasText: "@kontourai/fieldwork@0.14.1" })).toHaveCount(1);
+  await expect(page.getByText("Output above was captured from the published").filter({ hasText: "0.15.0" })).toBeVisible();
+  await expect(page.locator("pre.code").filter({ hasText: "@kontourai/fieldwork@0.15.0" })).toHaveCount(1);
   await expect(page.getByText("export with one row still open · fieldwork 0.4.0")).toBeVisible();
   await expect(page.getByText("lists the open row under").first()).toBeVisible();
   await expect(page.getByText("A check receipt records an observation at that time")).toBeVisible();
@@ -2046,15 +1920,16 @@ test("freshness pass keeps current claims distinct from frozen demonstrations", 
   await page.goto("/writing/llm-proposes-structure-verifies/");
   await expect(page.getByText("reports a chunk-limit cutoff as partial rather than silently complete")).toBeVisible();
 
-  await page.goto("/");
-  await expect(page.getByText("producer-side review contract for it")).toBeVisible();
+  await page.goto("/survey/");
+  await expect(page.getByText("survey.review-outcome.v1")).toBeVisible();
+  await expect(page.getByText("review attestation · records-reviewer")).toBeVisible();
 });
 
 test("Station privacy page covers the current inventory and states its fingerprint method", async ({ page }) => {
   await page.goto("/privacy/station/");
-  await expect(page.getByText("ac2584fa8c678aff")).toBeVisible();
+  await expect(page.getByText("fd32abafa6fafa1f")).toBeVisible();
   await expect(page.getByText("the first 16 hex characters of the SHA-256 of")).toBeVisible();
-  await expect(page.locator('a[href="https://github.com/kontourai/station/blob/309f2231d40cf86b6d2ad8c6ed4434b02fbf6e5d/docs/privacy-policy.md"]')).toBeVisible();
+  await expect(page.locator('a[href="https://github.com/kontourai/station/blob/cecfe4bbcad2822ca17888d565b1fc67762cdff1/docs/privacy-policy.md"]')).toBeVisible();
   // The flows the 11 August page left out.
   for (const heading of [
     "Your model and engine",
