@@ -1,0 +1,11 @@
+---
+import { deriveReport, getReceipt } from '@/lib/receipts';
+
+const delivery = getReceipt('flow-agents-delivery');
+if (!delivery) throw new Error('Missing Flow Agents delivery receipt');
+const { summaryLines } = deriveReport(delivery);
+---
+
+<div data-delivery-summary>
+  {summaryLines.map(line => <div>{line}</div>)}
+</div>

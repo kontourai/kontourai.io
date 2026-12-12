@@ -29,6 +29,7 @@ const writing = { href: '/writing/', label: 'Writing', event: 'footer-writing' }
 const earlyAccess = { href: '/early-access/', label: 'Talk to us', event: 'footer-contact' };
 const links = teaserNav
   ? [
+      { href: workspace.href, label: workspace.label, event: 'footer-station' },
       { href: '/developers/', label: 'Developers', event: 'footer-developers' },
       receipts,
       trust,
@@ -68,9 +69,9 @@ const links = teaserNav
            "Which mark": the wordmark where a symbol would repeat). */}
         <KontourMark mark="wordmark" height={24} />
       </a>
-      <p class="footer__tagline">Make your agents show their work.</p>
-      <p class="footer__tagline footer__category">The receipt layer for AI work.</p>
-      <p class="footer__legal">Apache 2.0 &nbsp;·&nbsp; Open source &nbsp;·&nbsp; © 2026 Kontour AI LLC</p>
+      <p class="footer__tagline">We build Station.</p>
+      <p class="footer__tagline footer__category">An open-source workspace for coding agents.</p>
+      <p class="footer__legal">© 2026 Kontour AI LLC</p>
     </div>
 
     <nav class="footer__nav">

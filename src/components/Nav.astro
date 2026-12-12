@@ -6,14 +6,8 @@ import KontourMark from '@/components/KontourMark.astro';
 type NavKey = 'home' | ProductKey | KitKey | ApplicationKey;
 type SiteNavKey = NavKey | 'developers' | 'receipts' | 'hachure';
 
-// Products is what somebody arrives wanting to use: the workspace first, then
-// the engine for the tools you already run, the finished app built on it, and
-// the screen you watch any of them run on. The two kits stay inside that menu
-// under a label naming the engine they run on, so the engine→kits relationship
-// survives without costing a top-level slot. The parts of the machine — the
-// trust record, the gates, the readiness reports, the review workbench — are a
-// developer's concern and live under Developers.
-const shopfront = [workspace, engine, ...applications.filter(({ key }) => key !== workspace.key), operatingView];
+// Keep the workspace one click away on every page.
+const shopfront = [engine, ...applications.filter(({ key }) => key !== workspace.key), operatingView];
 
 interface Props {
   /** Which page is currently open. Drives aria-current only. */
@@ -53,13 +47,12 @@ const developersMenuActive =
 
       <!-- Nav links -->
       <div class="nav-links nav__links">
-            {/* Products: the three things you can install and run today, each
-               with its own mark, then the kits under the engine that runs
-               them. The summary is a category rather than a page, so it is not
-               a link. */}
-            <details class="nav-dropdown">
+        <a href={workspace.href} data-umami-event="nav-station" class="nav-link nav-link--product nav__station">
+          <ProductMark product="station" size={16} class="nav-link__mark" />Station
+        </a>
+            <details class="nav-dropdown" name="site-menu">
               <summary class:list={["nav-link", "nav-dropdown__summary", { "nav-dropdown__summary--active": productsMenuActive }]} data-umami-event="nav-products-menu">
-                Products<span class="nav-dropdown__caret" aria-hidden="true">▾</span>
+                Tools<span class="nav-dropdown__caret" aria-hidden="true">▾</span>
               </summary>
               <div class="nav-dropdown__panel">
                 {shopfront.map(({ href, label, key, accent }) => (
@@ -90,7 +83,7 @@ const developersMenuActive =
                row carries what you buy, and the parts stay one click away for
                people who want to dig in. <details> keeps it JS-free under the
                strict CSP and keyboard/AT-accessible. */}
-            <details class="nav-dropdown">
+            <details class="nav-dropdown" name="site-menu">
               <summary class:list={["nav-link", "nav-dropdown__summary", { "nav-dropdown__summary--active": developersMenuActive }]} data-umami-event="nav-developers-menu">
                 Developers<span class="nav-dropdown__caret" aria-hidden="true">▾</span>
               </summary>
@@ -189,6 +182,8 @@ const developersMenuActive =
     color: var(--color-chalk);
     text-decoration: none;
   }
+
+  .nav__station { color: var(--color-gold-2); }
 
   .nav__lockup {
     display: block;
@@ -321,6 +316,25 @@ const developersMenuActive =
     color: inherit;
   }
 
+  @media (max-width: 760px) {
+    .nav__inner { padding-inline: 1rem; }
+    .nav__logo { margin-right: 0.25rem; }
+    .nav__links > .nav__divider, .nav__links > .nav__github,
+    .nav__links > [data-umami-event="nav-receipts"] { display: none; }
+    .nav__links > .nav-link, .nav-dropdown__summary {
+      padding-inline: 0.35rem;
+      padding-block: 0.8rem;
+    }
+  }
+  @media (max-width: 410px) {
+    .nav__inner { padding-inline: 0.625rem; }
+    .nav__station :global(svg) { display: none; }
+    .nav__links > .nav-link, .nav-dropdown__summary { padding-inline: 0.2rem; }
+  }
+  @media (max-width: 355px) {
+    .nav__logo :global(svg) { width: 78px; height: auto; }
+    .nav-dropdown__summary { gap: 0.1rem; }
+  }
   @media (max-width: 980px) {
     .nav__links {
       overflow-x: auto;
@@ -331,6 +345,8 @@ const developersMenuActive =
     .nav-dropdown__panel {
       position: fixed;
       top: 56px;
+      max-height: calc(100dvh - 56px);
+      overflow-y: auto;
       left: 0;
       right: 0;
       transform: none;

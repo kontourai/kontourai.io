@@ -4,31 +4,31 @@
     {
       "page": "src/pages/flow-agents.astro",
       "products": {
-        "flow-agents": "9.8.0"
+        "flow-agents": "11.2.1"
       },
-      "reviewedDate": "2026-10-29"
+      "reviewedDate": "2026-12-12"
     },
     {
       "page": "src/pages/builder-kit.astro",
       "products": {
-        "flow-agents": "9.8.0"
+        "flow-agents": "11.2.1"
       },
-      "reviewedDate": "2026-10-29"
+      "reviewedDate": "2026-12-12"
     },
     {
       "page": "src/pages/knowledge-kit.astro",
       "products": {
-        "flow-agents": "9.8.0"
+        "flow-agents": "11.2.1"
       },
-      "reviewedDate": "2026-10-29"
+      "reviewedDate": "2026-12-12"
     },
     {
       "page": "src/pages/developers.astro",
       "products": {
-        "flow-agents": "9.8.0",
-        "surface": "6.2.0"
+        "flow-agents": "11.2.1",
+        "surface": "6.3.0"
       },
-      "reviewedDate": "2026-11-05",
+      "reviewedDate": "2026-12-12",
       "sourceClaimIds": [
         "station.developer-entry"
       ]
@@ -36,10 +36,11 @@
     {
       "page": "src/pages/index.astro",
       "products": {
-        "flow-agents": "9.8.0",
-        "survey": "8.2.1"
+        "flow-agents": "11.2.1",
+        "fieldwork": "0.15.0",
+        "surface": "6.3.0"
       },
-      "reviewedDate": "2026-11-05",
+      "reviewedDate": "2026-12-12",
       "sourceClaimIds": [
         "station.home-workspace"
       ]
@@ -47,9 +48,9 @@
     {
       "page": "src/pages/surface.astro",
       "products": {
-        "surface": "6.2.0"
+        "surface": "6.3.0"
       },
-      "reviewedDate": "2026-10-18"
+      "reviewedDate": "2026-12-12"
     },
     {
       "page": "src/pages/veritas.astro",
@@ -61,16 +62,16 @@
     {
       "page": "src/pages/flow.astro",
       "products": {
-        "flow": "5.4.0"
+        "flow": "6.0.0"
       },
-      "reviewedDate": "2026-10-29"
+      "reviewedDate": "2026-12-12"
     },
     {
       "page": "src/pages/survey.astro",
       "products": {
-        "survey": "8.2.1"
+        "survey": "9.0.0"
       },
-      "reviewedDate": "2026-10-18"
+      "reviewedDate": "2026-12-12"
     },
     {
       "page": "src/pages/console.astro",
@@ -82,9 +83,9 @@
     {
       "page": "src/pages/trust.astro",
       "products": {
-        "flow-agents": "9.8.0"
+        "flow-agents": "11.2.1"
       },
-      "reviewedDate": "2026-10-29"
+      "reviewedDate": "2026-12-12"
     },
     {
       "page": "src/pages/fieldwork.astro",
@@ -92,28 +93,28 @@
         "fieldwork": "0.15.0",
         "traverse": "5.0.3"
       },
-      "reviewedDate": "2026-10-18"
+      "reviewedDate": "2026-12-12"
     },
     {
       "page": "src/pages/hachure.astro",
       "products": {
-        "surface": "6.2.0"
+        "surface": "6.3.0"
       },
-      "reviewedDate": "2026-10-18"
+      "reviewedDate": "2026-12-12"
     },
     {
       "page": "src/pages/receipts/index.astro",
       "products": {
-        "surface": "6.2.0"
+        "surface": "6.3.0"
       },
-      "reviewedDate": "2026-10-18"
+      "reviewedDate": "2026-12-12"
     },
     {
       "page": "src/pages/receipts/[slug].astro",
       "products": {
-        "surface": "6.2.0"
+        "surface": "6.3.0"
       },
-      "reviewedDate": "2026-10-18"
+      "reviewedDate": "2026-12-12"
     },
     {
       "page": "src/pages/fieldwork-vs-langextract.astro",
@@ -124,10 +125,8 @@
     },
     {
       "page": "src/pages/early-access.astro",
-      "products": {
-        "flow-agents": "9.8.0"
-      },
-      "reviewedDate": "2026-11-05",
+      "products": {},
+      "reviewedDate": "2026-12-12",
       "sourceClaimIds": [
         "station.contact-entry"
       ]
@@ -149,23 +148,23 @@
     {
       "page": "src/pages/use-cases/aidlc.astro",
       "products": {
-        "flow": "5.4.0",
-        "flow-agents": "9.8.0",
-        "surface": "6.2.0",
-        "survey": "8.2.1",
+        "flow": "6.0.0",
+        "flow-agents": "11.2.1",
+        "surface": "6.3.0",
+        "survey": "9.0.0",
         "veritas": "1.12.1"
       },
-      "reviewedDate": "2026-10-29"
+      "reviewedDate": "2026-12-12"
     },
     {
       "page": "src/pages/privacy.astro",
       "products": {},
-      "reviewedDate": "2026-10-12"
+      "reviewedDate": "2026-12-12"
     },
     {
       "page": "src/pages/privacy/station.astro",
       "products": {},
-      "reviewedDate": "2026-10-12"
+      "reviewedDate": "2026-12-12"
     }
   ]
 }

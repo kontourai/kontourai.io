@@ -30,13 +30,13 @@ export const runtimeEnforcement: RuntimeEnforcement[] = [
   },
   {
     // Kiro ships all four policy classes and can block at tool-call time.
-    // Its done-check uses the engine's warn default in 9.8.0 unless configured
+    // Its done-check uses the engine's warn default unless configured
     // to block; see flow-agents#1002 and docs/getting-started.md.
     runtime: "Kiro",
     level: "advisory",
     label: "Advisory / opt-in block",
     meaning:
-      "All four policies ship and config protection blocks at tool-call time. As of 9.8.0, Kiro's done-check ships in warn mode: set FLOW_AGENTS_GOAL_FIT_MODE=block, or goal_fit.mode \"block\" in .flow-agents/config/core.config.json, to make it stop the turn.",
+      "All four policies ship and config protection blocks at tool-call time. Kiro's done-check ships in warn mode: set FLOW_AGENTS_GOAL_FIT_MODE=block, or goal_fit.mode \"block\" in .flow-agents/config/core.config.json, to make it stop the turn.",
   },
   {
     runtime: "opencode",
