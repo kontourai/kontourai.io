@@ -7,7 +7,6 @@ import Section from '@/components/Section.astro';
 import Glow from '@/components/Glow.astro';
 import Eyebrow from '@/components/Eyebrow.astro';
 import Subscribe from '@/components/Subscribe.astro';
-import ProofReplay from '@/components/ProofReplay.astro';
 import { assetCapture } from '@/lib/marketing-assets';
 import { workspace } from '@/lib/products';
 
@@ -28,15 +27,14 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
         <Eyebrow accent="gold">Station by Kontour AI</Eyebrow>
         <h1 class="display-xl">Your coding agents, <em>within reach.</em></h1>
         <p class="lead">
-          Station is an open-source workspace for Claude Code, Codex and other coding agents.
-          Start a change on your computer. Answer a question from your phone.
-          Review the diff when you’re back.
+          Run Claude Code or Codex on your computer. Reply from a paired phone.
+          Review the diff in Station, an open-source coding workspace.
         </p>
         <div class="actions">
           <a href={workspace.href + '#install'} class="btn-primary" data-umami-event="home-hero-station">Get Station Nightly →</a>
           <a href={workspace.href + '#workspace'} class="btn-ghost" data-umami-event="home-station-tour">See the workspace</a>
         </div>
-        <p class="fine">Nightly is a testing channel. Available for Mac, Windows and Linux.</p>
+        <p class="fine">Nightly is a testing channel. Desktop for Mac and Windows. Server for Mac, Windows and Linux.</p>
       </div>
       <figure class="product-shot station__shot">
         <svg class="terrain" viewBox="0 0 800 650" fill="none" aria-hidden="true">
@@ -48,8 +46,7 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
           <img src="/screenshots/station-project.png" alt="Trail Notes in Station. The code diff adds uphill sections to measure the climb on a loop trail." fetchpriority="high" width="1764" height="1160" />
         </a>
         <figcaption>
-          We prepared this change by hand in Trail Notes, a sample Project. It counts all 160 m of climbing on a loop trail.
-          This desktop example used no coding agent or paired phone.
+          Trail Notes, a sample Project. We fixed the 160 m climb calculation by hand on desktop, with no coding agent or paired phone.
           Station Nightly {stationShot.capturedAgainstVersion}, captured {stationShot.capturedAt} (revision 1b81b48a).
         </figcaption>
       </figure>
@@ -58,12 +55,12 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
 
   <Section tone="alt" borderTop>
     <div class="container">
-      <Eyebrow accent="gold">Try it in your repository</Eyebrow>
-      <h2 class="display-md">From a request to a reviewed diff.</h2>
+      <Eyebrow accent="gold">In your repository</Eyebrow>
+      <h2 class="display-md">Try one small change.</h2>
       <ol class="steps">
         <li>
-          <h3>Write the brief</h3>
-          <p class="body">Open a repository as a Project and create a Task. Try “Find the test command in this repo and add it to the README.” Choose <strong>Ask an agent</strong> in the Task room.</p>
+          <h3>Ask for the change</h3>
+          <p class="body">Open a repository as a Project and create a Task. Write “Find the test command and add it to the README.” Choose <strong>Ask an agent</strong>.</p>
         </li>
         <li>
           <h3>Answer from your phone</h3>
@@ -71,7 +68,7 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
         </li>
         <li>
           <h3>Check the result</h3>
-          <p class="body">Read the diff and try the command. If your workflow records checks, enable Task review to see the evidence. Completing a Task doesn’t mean the tests passed.</p>
+          <p class="body">Read the README diff and run the command yourself. If your workflow records checks, turn on Task review to see the results.</p>
         </li>
       </ol>
       <div class="details">
@@ -101,37 +98,18 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
   </Section>
 
   <Section borderTop>
-    <div class="container">
-      <Eyebrow accent="cobalt-2">More from Kontour</Eyebrow>
-      <h2 class="display-md">Check the work yourself.</h2>
-      <div class="examples">
-        <article>
-          <h3>Did the tests pass?</h3>
-          <p class="body">Flow Agents can compare a claim with the recorded command result. This example shows a blocking hook. <a href="/trust/">Runtime and configuration</a> determine whether it can stop a turn.</p>
-          <ProofReplay />
-        </article>
-        <article>
-          <h3>Which renewal date would you trust?</h3>
-          <p class="body">The sample brief gives two renewal dates, April 1 and May 15. Run Fieldwork’s offline sample, trace the proposed date back to its source and decide what to export.</p>
-          <a href="/fieldwork/" class="btn-ghost" data-umami-event="home-proof-fieldwork">Try the sample brief →</a>
-        </article>
-      </div>
-    </div>
-  </Section>
-
-  <Section tone="alt" borderTop>
     <div class="container container--readable updates">
       <h2 class="display-md">Follow Station’s development.</h2>
-      <p class="body">Get occasional build updates by email. You can download Station without signing up.</p>
+      <p class="body">Get occasional emails about new builds. You can download Station without signing up.</p>
       <Subscribe source="home" cta="Get build updates" event="home-subscribe" />
-      <p class="fine"><a href="/early-access/">Send feedback</a> · <a href="/privacy/">How we use your email</a> · <a href="/developers/" data-umami-event="home-cta-developers">Developer tools</a></p>
+      <p class="fine"><a href="/early-access/">Send feedback</a> · <a href="/privacy/">How we use your email</a></p>
     </div>
   </Section>
   <Footer slot="footer" active="home" />
 </Layout>
 
 <style>
-  .launch, .examples, .steps {
+  .launch, .steps {
     display: grid;
     gap: clamp(2rem, 4vw, 4rem);
   }
@@ -191,11 +169,9 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
   details { border-top: 1px solid var(--color-edge-2); padding-block: 1.1rem; }
   summary { cursor: pointer; font-weight: 500; }
   details .body { margin-top: 1rem; max-width: 75ch; }
-  .examples { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); margin-top: 1.5rem; }
-  .examples .body, .updates .body { margin-block: 1rem 1.5rem; }
-  .updates :global(.subscribe__input) { background: var(--color-ink-2); }
+  .updates .body { margin-block: 1rem 1.5rem; }
   @media (max-width: 900px) {
-    .launch, .examples, .steps { grid-template-columns: minmax(0, 1fr); }
+    .launch, .steps { grid-template-columns: minmax(0, 1fr); }
     .launch .lead { max-width: 55ch; font-size: 1rem; }
     .launch .actions { margin-top: 1.25rem; }
     .launch .actions a { padding-inline: 0.8rem; font-size: 0.75rem; }

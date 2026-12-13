@@ -54,46 +54,71 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.develope
 ---
 
 <Layout
-  title="Developers — Build on Station, install the Flow Agents engine, keep the receipts · Kontour AI"
-  description="Build on Station with its SDK and CLI, or start with the Flow Agents engine and its kits — Builder, Knowledge, and the agentless evidence kits — then go deeper into the disciplines they wire in: Surface trust records, Flow gates, Veritas readiness, Console projections."
+  title="Build on Station · Kontour AI for developers"
+  description="Create a Station plugin, connect to your server with the CLI or use the HTTP API. Explore Kontour’s developer tools and technical examples."
 >
   <Nav slot="header" active="developers" />
 
   <Section contour size="hero" borderBottom>
     <Glow accent="gold" position="top-right" />
     <div class="container dev-hero">
-      <div class="hero-badges">
-        <span class="trust-badge trust-badge--proposed">developer start</span>
-        <span class="install-hint">npx @kontourai/flow-agents init</span>
-      </div>
-      <h1 class="product-title animate-fade-up">Kontour for developers</h1>
-      <p class="product-tagline animate-fade-up delay-100" data-accent="gold">build a Station plugin or add checks to your coding tools</p>
+      <Eyebrow gap="sm" accent="gold">Kontour for developers</Eyebrow>
+      <h1 class="product-title animate-fade-up">Build on Station</h1>
       <p class="hero-copy hero-copy--wide animate-fade-up delay-200">
-        Extend Station with the public plugin SDK, connect to a server with the CLI,
-        or use the HTTP API. <a href="https://kontourai.github.io/station/docs/" data-umami-event="developers-hero-station-docs">Station’s docs</a>{' '}
-        cover all three. To add evidence checks to a supported coding tool, install{' '}
-        <a href="/flow-agents/">Flow Agents</a> and see how to inspect a recorded result below.
+        Add a pane to your workspace with the plugin SDK. To work outside the app,
+        connect to your Station server with the CLI or use the HTTP API.
       </p>
       <div class="hero-actions animate-fade-up delay-300">
         <a href="https://github.com/kontourai/station/blob/main/docs/guides/build-your-first-plugin.md" class="btn-primary" data-umami-event="developers-first-plugin">Build a Station plugin →</a>
-        <a href="#quickstart" class="btn-ghost" data-umami-event="developers-hero-quickstart">Install the engine →</a>
-        <a href="https://github.com/kontourai" target="_blank" rel="noopener" class="btn-ghost" data-umami-event="developers-hero-github">Open repositories</a>
+        <a href="https://kontourai.github.io/station/docs/" class="btn-ghost" data-umami-event="developers-hero-station-docs">Station documentation</a>
       </div>
     </div>
   </Section>
 
-  <!-- Quickstart: real commands first, diagrams after ---------------------- -->
+  <Section id="applications" tone="alt" borderBottom>
+    <div class="container">
+      <h2 class="display-md measure-lg">Application guides</h2>
+      <p class="body measure applications-intro">
+        Use Station to work on a code change. Use Fieldwork to review values
+        extracted from documents and trace them back to their sources.
+      </p>
+      <details class="fine measure">
+        <summary>Sources and current limits</summary>
+        <p>
+          {stationCapabilitySources.map((source, index) => <Fragment>{index > 0 && ' · '}<a href={source.url} target="_blank" rel="noopener">{source.sourcePath}</a></Fragment>)}.
+          This is a source review, not installed server, desktop, or mobile qualification.
+          Nightly is a testing channel; see the setup guide for platform limits.
+        </p>
+      </details>
+      <div class="application-grid">
+        {applicationCards.map(({ href, label, accent, repo, packageName, docs, job, composition, status, badge, key }) => (
+          <Card accent={accent} bar="top" pad="md">
+            <h3 class="product-card__title application-card__title">
+              <ProductMark product={key} size={20} class="application-card__mark" />{label}
+            </h3>
+            <p class="product-card__body">{job}</p>
+            <p class="application-card__composition">{composition}</p>
+            <p class="application-card__status">{key === 'station' && 'CLI client package only: '}{packageName} · {badge}</p>
+            <div class="product-card__links">
+              <a href={href} data-umami-event={`developers-application-${key}`}>Explore {label} →</a>
+              <a href={docs} target="_blank" rel="noopener" data-umami-event={`developers-application-${key}-docs`}>Docs →</a>
+              {status.sourceUrl && <a href={status.sourceUrl} target="_blank" rel="noopener" data-umami-event={`developers-application-${key}-npm`}>npm →</a>}
+              <a href={repo} target="_blank" rel="noopener" data-umami-event={`developers-application-${key}-repo`}>GitHub →</a>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </Section>
+
   <Section id="quickstart" borderBottom>
     <div class="container">
-      <Eyebrow gap="sm" accent="green">Start here</Eyebrow>
-      <h2 class="display-md measure-lg">Install it, then check our receipts before you believe us.</h2>
+      <Eyebrow gap="sm" accent="green">Optional developer tools</Eyebrow>
+      <h2 class="display-md measure-lg">Inspect a Flow Agents receipt</h2>
       <p class="body measure quickstart-intro">
-        Install the engine in a repository you already use, then follow its{' '}
-        <a href="/flow-agents/#install">runtime setup and install guide</a>.
-        The receipt commands below recompute under two validators as a separate
-        format check; they do not qualify your own task or its tests. Builder is a delivery workflow you
-        can choose when its gates fit the work; its reduced-gate ablation is
-        an experiment, not a small-task shortcut.
+        Use two validators, Surface and Hachure, to check the format of a sample receipt.
+        This works without installing Flow Agents and says nothing about your own test results. To try recording checks in a repository, follow the{' '}
+        <a href="/flow-agents/#install">Flow Agents setup guide</a>.
       </p>
       <Grid cols={2} gap="lg" align="start">
         <div class="quickstart-col">
@@ -218,45 +243,6 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.develope
     </div>
   </Section>
 
-  <Section id="applications" tone="alt" borderTop borderBottom>
-    <div class="container">
-      <h2 class="display-md measure-lg">Two applications built on it: Station and Fieldwork.</h2>
-      <p class="body measure applications-intro">
-        Station keeps a Task’s brief, conversations and results together. Its plugin
-        SDK, CLI, and HTTP API are public. Fieldwork lets you inspect extracted
-        proposals, record review decisions, and export resolved values with
-        source links. Each application’s setup guide lists its prerequisites
-        and limits.
-      </p>
-      <details class="fine measure">
-        <summary>Sources and current limits</summary>
-        <p>
-          {stationCapabilitySources.map((source, index) => <Fragment>{index > 0 && ' · '}<a href={source.url} target="_blank" rel="noopener">{source.sourcePath}</a></Fragment>)}.
-          This is a source review, not installed server, desktop, or mobile qualification.
-          Nightly is a testing channel; see the setup guide for platform limits.
-        </p>
-      </details>
-      <div class="application-grid">
-        {applicationCards.map(({ href, label, accent, repo, packageName, docs, job, composition, status, badge, key }) => (
-          <Card accent={accent} bar="top" pad="md">
-            <h3 class="product-card__title application-card__title">
-              <ProductMark product={key} size={20} class="application-card__mark" />{label}
-            </h3>
-            <p class="product-card__body">{job}</p>
-            <p class="application-card__composition">{composition}</p>
-            <p class="application-card__status">{key === 'station' && 'CLI client package only: '}{packageName} · {badge}</p>
-            <div class="product-card__links">
-              <a href={href} data-umami-event={`developers-application-${key}`}>Explore {label} →</a>
-              <a href={docs} target="_blank" rel="noopener" data-umami-event={`developers-application-${key}-docs`}>Docs →</a>
-              {status.sourceUrl && <a href={status.sourceUrl} target="_blank" rel="noopener" data-umami-event={`developers-application-${key}-npm`}>npm →</a>}
-              <a href={repo} target="_blank" rel="noopener" data-umami-event={`developers-application-${key}-repo`}>GitHub →</a>
-            </div>
-          </Card>
-        ))}
-      </div>
-    </div>
-  </Section>
-
   <Section id="territory" borderTop>
     <div class="container">
       <Eyebrow gap="sm" accent="cobalt-2">The territory</Eyebrow>
@@ -314,10 +300,10 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.develope
     <div class="container">
       <div class="next-links">
         <Eyebrow>Where to go next</Eyebrow>
-        <a href="/flow-agents/" data-umami-event="developers-next-flow-agents">Install it and find out what a gate feels like</a>
-        <a href="/receipts/" data-umami-event="developers-next-receipts">Download a real receipt and try to break it</a>
-        <a href="/trust/" data-umami-event="developers-next-trust">Four ways to cheat it — and who catches each one</a>
-        <a href="/knowledge-kit/#bring-your-own" data-umami-event="developers-next-memory">Already have a memory layer? Where Kontour sits next to it</a>
+        <a href="/flow-agents/" data-umami-event="developers-next-flow-agents">Flow Agents setup</a>
+        <a href="/receipts/" data-umami-event="developers-next-receipts">Sample receipts</a>
+        <a href="/trust/" data-umami-event="developers-next-trust">What the checks can miss</a>
+        <a href="/knowledge-kit/#bring-your-own" data-umami-event="developers-next-memory">Using your own memory store</a>
       </div>
     </div>
   </Section>
