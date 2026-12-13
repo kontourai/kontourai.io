@@ -43,12 +43,8 @@ const applicationCards = applications.map((application) => {
   return { ...application, status, badge: productBadge(status) };
 });
 
-// Hachure is deliberately not in this list: it is the open format the whole
-// proof story rests on, not one of our small tools. It leads the proof chain
-// and has its own page. The list itself is the shared catalog — every entry
-// names the npm package the card advertises, and `npm run validate` fails if
-// any of them is not published. Ephemeris and the Research Kit were listed here
-// for months with nothing on the registry behind either name.
+// Hachure has its own page. Each library card links to an npm package
+// whose publication is checked by the site validator.
 const labRepos = labPackages;
 const npmUrl = (packageName: string) => `https://www.npmjs.com/package/${packageName}`;
 
@@ -264,13 +260,12 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.develope
   <Section id="territory" borderTop>
     <div class="container">
       <Eyebrow gap="sm" accent="cobalt-2">The territory</Eyebrow>
-      <h2 class="display-md measure-lg">One sheet, whole suite</h2>
+      <h2 class="display-md measure-lg">How the tools fit together</h2>
       <p class="body measure territory-lede">
-        Every product is named for the surveyor's craft, because that is the job: go into the
-        field, measure carefully, and bring back records you can defend. Regions are problem
-        domains; Surface sits at the summit because it is the reference everything measures
-        against. A line is drawn only where the relationship exists in code — gold for the
-        grounded-knowledge pipeline, blue for artifact flows, dotted where a product speaks <a href="/hachure/" data-umami-event="territory-hachure">Hachure</a>, the open trust format. Hover any marker for its role, what it produces, and what consumes it.
+        Follow the gold route from a web snapshot to a reviewed record.
+        This map shows selected developer tools and the connections between them.
+        Blue arrows trace files and records. Dotted lines mark tools that use{' '}
+        <a href="/hachure/" data-umami-event="territory-hachure">Hachure</a>, the open trust format.
       </p>
       <FieldMap />
     </div>
