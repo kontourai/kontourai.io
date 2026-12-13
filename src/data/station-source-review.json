@@ -4,19 +4,19 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-13T01:11:37.129Z",
-      "note": "Checked the Monitoring subscription display and current privacy disclosure. Claude Code and Codex plan lookups require the account’s enabled allowance read. Muse Code uses its native account read. The provider consent and built-in usage telemetry statements are unchanged.",
+      "reviewedAt": "2026-12-13T16:44:03.429Z",
+      "note": "Checked the sign-in provider discovery timeout and provider turn accounting changes against the privacy disclosure. These affect startup availability and usage attribution, with no change to the stated data recipients or reporting choices.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "5136f543568404ff25ae47a7b9c7fab80a0ab6f080f01911c728cd146a6fd634"
+          "revision": "96312c9aa880a05554927a481251644cde784554",
+          "sha256": "5b56aaafc2dd7210cd9b243f4209ae26ccd5b66a06f7036328424fc3d7ca10f4"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/monitoring.md",
-          "revision": "358b42a876df828ffe77e42922cd08ee32fbb6a7",
-          "sha256": "b168d4aa58de143699bf05d33e2b31e4accba9bafdea09cd50b86e2e3521d8e8"
+          "revision": "96312c9aa880a05554927a481251644cde784554",
+          "sha256": "353de8fd7a914751b152532db989f110fb90437e28194d050077240c4b941e18"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/web-push-notifications.md",
@@ -82,14 +82,14 @@
       "outputs": [
         {
           "path": "src/pages/privacy/station.astro",
-          "sha256": "e7bf334267f3e48b2706db85e83ef66a195bec4602723c969b92291c684ef79a"
+          "sha256": "9c92b68fa01870e4702426f00cf06fa4c30195b3e813842ae75565c44d27699d"
         }
       ]
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-13T01:11:37.420Z",
-      "note": "Compared the manual Trail Notes example with the published December 12 Station Nightly capture and its provenance. Checked the setup, pairing, read-only sharing and developer entry against the change to custom tool server sign-in and agent assignment. The capture shows a desktop diff and makes no agent or paired-device claim.",
+      "reviewedAt": "2026-12-13T16:46:06.742Z",
+      "note": "Checked the README walkthrough against the getting-started guide, including choosing an agent inside the Task, using a reachable browser address for phone pairing, and reviewing results. Confirmed the public plugin guide, read-only guest scope and manual Trail Notes caption. The new Project remote base, swipe preview and sign-in timeout do not change these instructions.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -104,8 +104,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "5136f543568404ff25ae47a7b9c7fab80a0ab6f080f01911c728cd146a6fd634"
+          "revision": "96312c9aa880a05554927a481251644cde784554",
+          "sha256": "5b56aaafc2dd7210cd9b243f4209ae26ccd5b66a06f7036328424fc3d7ca10f4"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/machine-relationships.md",
@@ -134,8 +134,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "6597ba9d59728147e05895f38ee6cdca0f5d70557aa6e11c111d1638aec87fba"
+          "revision": "96312c9aa880a05554927a481251644cde784554",
+          "sha256": "30dc4dc0996a4b624a1c4da89efd6089a86efd69539dddadb65e6ab28f051699"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.ps1",
@@ -156,11 +156,11 @@
       "outputs": [
         {
           "path": "src/pages/index.astro",
-          "sha256": "5c650a1f921cd4cf58d2ed8888cd4f5ffe1a192b8702d5f6056e1a234923077c"
+          "sha256": "eeb4ec53bf2bf545bedff3cc30d9d36abd4d47cbdfb6103fa674d26834d718fd"
         },
         {
           "path": "src/pages/developers.astro",
-          "sha256": "506f2c75743d3e7cdcbce36fcdf67eaf59f113abc5eddd32d8fcd008a605ce97"
+          "sha256": "8b8a426d8716326f58cfdb632ba22ad3d7d979cd58ea7f44c913d155b04630d2"
         },
         {
           "path": "src/pages/early-access.astro",
@@ -179,8 +179,8 @@
     },
     {
       "id": "website-privacy",
-      "reviewedAt": "2026-12-12T19:20:52.154Z",
-      "note": "Layout copy and social metadata updated. Checked analytics loading, signup and privacy notice against the unchanged scripts and headers. No tracking or form behavior changes.",
+      "reviewedAt": "2026-12-13T16:44:03.610Z",
+      "note": "Reviewed the privacy page header and footer change. It switches to direct Station and Developers links. The policy text, analytics loader, email signup, security headers and data collection settings are unchanged.",
       "limits": "Committed website source only; vendor retention, live configuration, and infrastructure logs unverified.",
       "inputs": [
         {
@@ -203,7 +203,7 @@
       "outputs": [
         {
           "path": "src/pages/privacy.astro",
-          "sha256": "f2dbff0a91380e69f9d3ccf49b9ff36fe28128a8314c0af285046c766e209c35"
+          "sha256": "f6caaaf2163fdc1eebbca5aee89dcac048578a8341c367626e42ee5e1a1cdf95"
         }
       ]
     }

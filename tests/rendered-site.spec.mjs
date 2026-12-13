@@ -45,36 +45,17 @@ test("Station leads with a real capture, Nightly setup and scoped sharing", asyn
   await expect(page.locator('[data-umami-event="home-hero-github"]')).toHaveAttribute("href", "https://github.com/kontourai/station");
 });
 
-test("secondary examples distinguish staged playback from downloadable evidence", async ({ page }) => {
+test("the launch page keeps one Station walkthrough and optional updates", async ({ page }) => {
   await page.goto("/");
-  // Proof replay: the staged runtime-catch demo plays on scroll. toBeVisible()
-  // cannot distinguish opacity-0 (review finding: vacuous assertion), so the
-  // proof the script ran under the external-asset CSP path is class state:
-  // arming adds .is-armed, and the final beat's reveal adds .is-on.
-  const replay = page.locator("[data-proof-replay]");
-  await replay.scrollIntoViewIfNeeded();
-  await expect(replay).toHaveClass(/is-armed/);
-  await expect(replay.locator('[data-beat="4"]')).toHaveClass(/is-on/, { timeout: 10000 });
-  // The replay button appears after the first play and re-runs the sequence.
-  const replayBtn = replay.locator("[data-replay]");
-  await expect(replayBtn).toBeVisible();
-  await replayBtn.click();
-  await expect(replay.locator('[data-beat="4"]')).toHaveClass(/is-on/, { timeout: 10000 });
-  await expect(replay.getByText("Staged example with blocking enabled")).toBeVisible();
-  await expect(replay.locator("a")).toHaveAttribute("href", "/receipts/");
-  await expect(page.locator('[data-umami-event="home-proof-fieldwork"]')).toHaveAttribute("href", "/fieldwork/");
+  await expect(page.locator(".steps")).toContainText("Find the test command and add it to the README.");
+  await expect(page.locator(".steps")).toContainText("run the command yourself");
+  await expect(page.locator("[data-proof-replay], script[src*='proof-replay']")).toHaveCount(0);
+  await expect(page.locator("body")).not.toContainText(/Flow Agents|Fieldwork|Builder Kit/);
   await expect(page.locator('[data-umami-event="home-subscribe"]')).toBeVisible();
-  await expect(page.locator('[data-umami-event="home-cta-developers"]')).toHaveAttribute("href", "/developers/");
+  await expect(page.locator('[data-umami-event="nav-developers"]')).toHaveAttribute("href", "/developers/");
   await expect(page.locator('[data-umami-event="footer-station"]')).toHaveAttribute("href", "https://station.kontourai.io/");
   await expect(page.locator('[data-umami-event="footer-trust"]')).toHaveAttribute("href", "/trust/");
 
-  // The teaser rule used to strip the product menu from the header here. It
-  // now applies to the page body and footer only: the header is the one piece
-  // of chrome that must not change shape as you move around the site.
-  await expect(page.locator('[data-umami-event="nav-products-menu"]')).toHaveCount(1);
-  await expect(page.locator('[data-umami-event="nav-developers-menu"]')).toHaveCount(1);
-  await expect(page.locator('[data-umami-event="nav-flow"]')).toHaveCount(1);
-  await expect(page.locator('[data-umami-event="nav-hachure"]')).toHaveCount(1);
   await expect(page.locator('[data-umami-event="footer-flow"]')).toHaveCount(0);
   await expect(page.locator('[data-umami-event="footer-veritas"]')).toHaveCount(0);
   await expect(page.locator('[data-umami-event="footer-surface"]')).toHaveCount(0);
@@ -167,10 +148,7 @@ test("no page ships an unfilled authoring placeholder", async () => {
 // So this measures pixels instead. For every pair of adjacent rendered runs of
 // text with no whitespace between them, it asks the browser how far apart the
 // two glyphs actually are. A real collapse renders at 0px. The legitimate
-// no-whitespace cases separate themselves: a padded `.codechip` measures 5.6px
-// and ProofReplay's `margin-right: 0.5ch` speaker labels measure 3.4px, so they
-// pass without needing to be listed here — the guard tracks what the reader
-// sees, not which classes happen to exist today.
+// no-whitespace cases separate themselves. A padded `.codechip` measures 5.6px.
 const MIN_VISIBLE_GAP_PX = 1;
 
 // Runs inside the page. Must stay self-contained (no closure over test scope).
@@ -320,21 +298,9 @@ test("early access page gives static contact paths", async ({ page }) => {
   await expect(page.locator('[data-umami-event="early-access-hero-station"]')).toHaveAttribute("href", "https://station.kontourai.io/#install");
   await expect(page.locator('[data-umami-event="early-access-hero-email"]')).toHaveAttribute("href", /mailto:hello@kontourai\.io/);
 
-  // #82: receipts stay reachable even on teaser pages (it is proof, not a product).
-  await expect(page.locator('[data-umami-event="nav-receipts"]')).toHaveAttribute("href", "/receipts/");
   await expect(page.locator('[data-umami-event="footer-receipts"]')).toHaveAttribute("href", "/receipts/");
-
-  // Teaser: product links stay hidden in the footer and inline copy. The
-  // header is exempt by design — it is identical on every page.
-  await expect(page.locator('[data-umami-event="nav-veritas"]')).toHaveCount(1);
-  await expect(page.locator('[data-umami-event="footer-surface"]')).toHaveCount(0);
-  // Scoped below the header: the teaser rule governs what the page argues,
-  // not the site chrome, which is now identical everywhere.
-  await expect(
-    page
-      .locator("body > :not(header)")
-      .locator('a[href="/surface/"], a[href="/survey/"], a[href="/flow/"], a[href="/flow-agents/"], a[href="/veritas/"], a[href="/console/"]')
-  ).toHaveCount(0);
+  await expect(page.locator('[data-umami-event="nav-developers"]')).toHaveAttribute("href", "/developers/");
+  await expect(page.locator('a[href="/surface/"], a[href="/survey/"], a[href="/flow/"], a[href="/flow-agents/"], a[href="/veritas/"], a[href="/console/"]')).toHaveCount(0);
 });
 
 test("default social metadata includes canonical and share image", async ({ page }) => {
@@ -939,30 +905,19 @@ test("kit pages show real sidecar/store shapes and record dimensions", async ({ 
   await expect(page.getByText(".kontourai/flow-agents/knowledge/")).toHaveCount(0);
 });
 
-test("every page renders the same header", async ({ page }) => {
-  // The header used to have four shapes (full, home-without-products,
-  // teaser-without-developers, and unhighlighted) driven by one overloaded
-  // prop. Pin the invariant: same items, same order, everywhere.
-  const EXPECTED = ["nav-station", "nav-products-menu", "nav-developers-menu", "nav-receipts", "nav-github"];
-  const PAGES = [
-    "/",
-    "/developers/",
-    "/early-access/",
-    "/subscribed/",
-    "/trust/",
-    "/privacy/",
-    "/support/",
-    "/receipts/",
-    "/writing/",
-    "/surface/",
-    "/404.html",
-  ];
-  for (const path of PAGES) {
+test("launch pages have a direct developer link and technical pages retain the catalog", async ({ page }) => {
+  const launch = ["/", "/early-access/", "/subscribed/", "/privacy/", "/privacy/station/", "/support/"];
+  const technical = ["/developers/", "/trust/", "/receipts/", "/writing/", "/surface/", "/404.html"];
+  for (const path of [...launch, ...technical]) {
     await page.goto(path);
-    const items = await page
-      .locator("header.nav [data-umami-event]")
+    const items = await page.locator("header.nav .nav__links > [data-umami-event], header.nav summary")
       .evaluateAll((els) => els.map((el) => el.getAttribute("data-umami-event")));
-    expect(items.filter((i) => EXPECTED.includes(i)), `header items on ${path}`).toEqual(EXPECTED);
+    if (launch.includes(path)) {
+      expect(items, path).toEqual(["nav-station", "nav-developers", "nav-github"]);
+      await expect(page.locator('a[href="/flow/"], a[href="/flow-agents/"], a[href="/fieldwork/"]')).toHaveCount(0);
+    } else {
+      expect(items, path).toEqual(["nav-station", "nav-products-menu", "nav-developers-menu", "nav-receipts", "nav-github"]);
+    }
     // Exactly one thing may claim to be the current page, and only when the
     // header actually contains an entry for it.
     const current = await page.locator('header.nav [aria-current="page"]').count();
@@ -1090,29 +1045,27 @@ test("developers page links Station extensions, engine and kits to the proof cha
   await devSummary.click();
   await expect(page.locator('[data-umami-event="nav-developers"]')).toHaveAttribute("aria-current", "page");
   await devSummary.click();
-  await expect(page.getByRole("heading", { name: "Kontour for developers" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Build on Station" })).toBeVisible();
 
-  // Single-story restructure: engine+kits lead; the six-product tour, the
-  // Older duplicated architecture maps are gone; the page leads with the
-  // installable engine and kits, then offers one lower proof-chain map.
   await expect(page.getByText("Six products. One job.")).toHaveCount(0);
   await expect(page.getByLabel("Kontour product relationship summary")).toHaveCount(0);
   await expect(page.getByLabel("Evidence lifecycle flow")).toHaveCount(0);
   await expect(page.getByText("Composes by:")).toHaveCount(0);
 
-  // Hero sells the engine+kits story and routes straight to install.
-  await expect(page.getByText("build a Station plugin or add checks to your coding tools")).toBeVisible();
-  await expect(page.locator('[data-umami-event="developers-hero-quickstart"]')).toHaveAttribute("href", "#quickstart");
+  const hero = page.locator(".dev-hero");
+  await expect(hero).not.toContainText(/Flow Agents|flow-agents/);
+  await expect(hero.locator('[data-umami-event="developers-first-plugin"]')).toHaveAttribute("href", /build-your-first-plugin.md$/);
+  await expect(hero.locator('[data-umami-event="developers-hero-station-docs"]')).toHaveAttribute("href", "https://kontourai.github.io/station/docs/");
+  await expect(page.locator("#applications ~ #quickstart")).toHaveCount(1);
 
   // Quickstart with REAL commands + verify-us links, pins rendered from
   // package.json so the advertised stack can't drift from CI.
-  await expect(page.getByRole("heading", { name: "Install it, then check our receipts before you believe us." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Inspect a Flow Agents receipt" })).toBeVisible();
   // Enforcement is NOT uniform across the five runtimes. The old string
   // ("advisory on the rest") sat next to a list that implied Kiro blocks; the
   // site's own runtime-enforcement matrix badges Kiro advisory.
   await expect(page.getByText("are advisory out of the box (matrix on /trust)")).toBeVisible();
-  // Appears twice by design: the hero install-hint badge and the quickstart terminal.
-  await expect(page.getByText("npx @kontourai/flow-agents init").first()).toBeVisible();
+  await expect(page.locator("#quickstart").getByText("npx @kontourai/flow-agents init")).toBeVisible();
   const telemetryNote = page.locator(".quickstart-note").filter({ hasText: "Telemetry follows the resolved configuration" });
   await expect(telemetryNote).toContainText("existing Console endpoint");
   await expect(telemetryNote).toContainText("--telemetry-sink local-files");
@@ -1127,7 +1080,7 @@ test("developers page links Station extensions, engine and kits to the proof cha
   // The "two validators" claim is only honest if the page shows two. ajv is
   // hachure's own schema engine — it was previously advertised as the second
   // opinion, which it cannot be. Surface report is the genuine second one.
-  await expect(page.getByText("recompute under two validators").first()).toBeVisible();
+  await expect(page.locator("#quickstart").getByText("Use two validators, Surface and Hachure")).toBeVisible();
   await expect(page.getByText("ajv is hachure's schema engine,")).toBeVisible();
   await expect(page.getByText("not a second opinion")).toBeVisible();
   await expect(page.getByText(/ajv is the second,? independent opinion/)).toHaveCount(0);
@@ -1162,7 +1115,7 @@ test("developers page links Station extensions, engine and kits to the proof cha
     "href",
     "https://github.com/kontourai/veritas",
   );
-  const quickstartBox = await page.getByRole("heading", { name: "Install it, then check our receipts before you believe us." }).boundingBox();
+  const quickstartBox = await page.getByRole("heading", { name: "Inspect a Flow Agents receipt" }).boundingBox();
   const kitsBox = await page.getByRole("heading", { name: "Three kits ship with it, and more install from their own repos." }).boundingBox();
   expect(quickstartBox).not.toBeNull();
   expect(kitsBox).not.toBeNull();
@@ -1329,7 +1282,7 @@ test("developers page keeps visual maps readable on mobile", async ({ page }) =>
   await page.setViewportSize({ width: 390, height: 1200 });
   await page.goto("/developers/");
 
-  await expect(page.getByRole("heading", { name: "Kontour for developers" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Build on Station" })).toBeVisible();
   await expect(page.getByLabel("What produces a Kontour receipt, layer by layer")).toBeVisible();
   await expect(page.locator(".ownership-map")).toHaveCSS("display", "grid");
 

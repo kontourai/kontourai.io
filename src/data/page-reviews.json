@@ -25,22 +25,18 @@
     {
       "page": "src/pages/developers.astro",
       "products": {
-        "flow-agents": "11.2.1",
+        "flow-agents": "11.3.0",
         "surface": "6.3.0"
       },
-      "reviewedDate": "2026-12-12",
+      "reviewedDate": "2026-12-13",
       "sourceClaimIds": [
         "station.developer-entry"
       ]
     },
     {
       "page": "src/pages/index.astro",
-      "products": {
-        "flow-agents": "11.2.1",
-        "fieldwork": "0.15.0",
-        "surface": "6.3.0"
-      },
-      "reviewedDate": "2026-12-12",
+      "products": {},
+      "reviewedDate": "2026-12-13",
       "sourceClaimIds": [
         "station.home-workspace"
       ]

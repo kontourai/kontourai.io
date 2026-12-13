@@ -1,6 +1,25 @@
 import { expect, test } from '@playwright/test';
 import { unzipSync } from 'fflate';
 
+async function expectReadableLinks(container) {
+  const ratios = await container.evaluate(element => {
+    const luminance = value => {
+      const rgb = value.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => {
+        const x = v / 255;
+        return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+      });
+      return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+    };
+    const canvas = luminance(getComputedStyle(document.documentElement).backgroundColor);
+    return [...element.querySelectorAll('summary, a')].map(node => {
+      const ink = luminance(getComputedStyle(node).color);
+      return { text: node.textContent.trim(), ratio: (Math.max(ink, canvas) + 0.05) / (Math.min(ink, canvas) + 0.05) };
+    });
+  });
+  expect(ratios.length).toBeGreaterThan(0);
+  for (const result of ratios) expect(result.ratio, result.text).toBeGreaterThanOrEqual(4.5);
+}
+
 for (const width of [360, 1280]) {
   test(`keyboard entry bypasses navigation and navigation text is readable at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -11,24 +30,17 @@ for (const width of [360, 1280]) {
     await expect(skip).toBeInViewport();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('main')).toBeFocused();
+    const links = page.locator('header.nav .nav__links');
+    await expectReadableLinks(links);
+    const developers = links.getByRole('link', { name: 'Developers' });
+    await expect(developers).toBeInViewport({ ratio: 1 });
+    await developers.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/developers\/$/);
     for (const menu of ['Tools', 'Developers']) {
       const summary = page.locator('summary').filter({ hasText: menu });
       await summary.click();
-      const ratios = await summary.locator('..').evaluate(element => {
-        const luminance = value => {
-          const rgb = value.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => {
-            const x = v / 255;
-            return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
-          });
-          return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
-        };
-        const canvas = luminance(getComputedStyle(document.documentElement).backgroundColor);
-        return [...element.querySelectorAll('summary, a')].map(node => {
-          const ink = luminance(getComputedStyle(node).color);
-          return { text: node.textContent.trim(), ratio: (Math.max(ink, canvas) + 0.05) / (Math.min(ink, canvas) + 0.05) };
-        });
-      });
-      for (const result of ratios) expect(result.ratio, result.text).toBeGreaterThanOrEqual(4.5);
+      await expectReadableLinks(summary.locator('..'));
       await summary.click();
     }
   });
