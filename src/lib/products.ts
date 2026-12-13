@@ -225,12 +225,8 @@ export const disciplines: Product[] = products.filter(
 
 // Developer libraries -------------------------------------------------------
 //
-// Published building blocks, grouped by role rather than maturity. Every entry
-// names the npm package it is advertising, and `scripts/validate.mjs` refuses
-// to ship an entry whose package is not on the registry: this list previously
-// carried Ephemeris and a Research Kit, neither of which was ever published, so
-// the only "GitHub →" a reader could follow led somewhere they could not
-// install from.
+// Published building blocks, grouped by role. The site validator checks
+// that each card names a package available on npm.
 export type LabPackage = {
   slug: string;
   label: string;

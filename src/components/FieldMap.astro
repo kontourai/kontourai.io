@@ -1,12 +1,7 @@
 ---
 /**
- * FieldMap — the suite drawn as a surveyor's territory map.
- *
- * Every product is named for the surveyor's craft, and the map takes that
- * literally: problem domains are terrain regions (contour hills rendered on a
- * canvas), products are markers with their design-system glyphs, and Surface
- * sits at the summit because it is the reference everything else measures
- * against — the integration point for Hachure, the open trust format.
+ * FieldMap shows selected developer tools grouped by role. The gold
+ * route follows extraction and review to the Surface format contract.
  *
  * Edge discipline, same as everywhere else on this site: a line is drawn only
  * when the relationship exists in code today.
@@ -21,7 +16,7 @@
  * same contract, byte-shaped to switch to package imports when it next ships —
  * the same convention ProductMark.astro documents.
  */
-// One record per public product, driving the mobile stack variant (the wide
+// One record per mapped tool, driving the mobile stack variant (the wide
 // map is desktop-only; below 760px a vertical composition replaces it).
 type FmProduct = { slug: string; verb: string; icon: string; summit?: boolean };
 type FmRegion = { name: string; note?: string; products: FmProduct[] };
@@ -230,11 +225,11 @@ const regions: FmRegion[] = [
       <span class="fm-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 9.5 10 12l-3 2.5"/><path d="M12.5 15H17"/></svg></span>
       <span class="fm-cli-txt"><b>cli</b><span class="fm-cli-sub">suite router</span></span>
       <span class="fm-ticks" aria-hidden="true"></span>
-      <span class="fm-tip"><span class="fm-t-role"><b>Offline-first suite router.</b> Knows where every product lives and routes to all of them &mdash; no edges to the products it routes to (its one dependency is console-core), which is why it spans the map instead of sitting on it.</span></span>
+      <span class="fm-tip"><span class="fm-t-role"><b>Kontour CLI.</b> The <code>kontour</code> command finds installed tools, checks their configuration and routes commands to them.</span></span>
     </div>
 
     <span class="fm-corner fm-p24">KONTOUR AI &middot; FIELD MAP</span>
-    <span class="fm-corner fm-p25">EVERY EDGE VERIFIED IN CODE</span>
+    <span class="fm-corner fm-p25">SELECTED DEVELOPER TOOLS</span>
   </div>
   <div class="fm-legend">
     <span><span class="fm-lg fm-lg-route"></span> pipeline route</span>

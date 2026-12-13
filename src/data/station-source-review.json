@@ -4,8 +4,8 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-12T19:20:52.154Z",
-      "note": "Checked the current generated policy and disclosure fingerprint, memory review and external first-turn brief handling, Project access, device notifications, telemetry and monitoring docs. The report explorer changes dashboard use, not the sender. The preview can send a brief to eligible external agents and repeat after restart.",
+      "reviewedAt": "2026-12-13T01:11:37.129Z",
+      "note": "Checked the Monitoring subscription display and current privacy disclosure. Claude Code and Codex plan lookups require the account’s enabled allowance read. Muse Code uses its native account read. The provider consent and built-in usage telemetry statements are unchanged.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
@@ -15,8 +15,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/monitoring.md",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "629a6d7f92d1bb4911b872922772f3dfeec5df85e81b485d64b58c392df3e85a"
+          "revision": "358b42a876df828ffe77e42922cd08ee32fbb6a7",
+          "sha256": "b168d4aa58de143699bf05d33e2b31e4accba9bafdea09cd50b86e2e3521d8e8"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/web-push-notifications.md",
@@ -88,8 +88,8 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-12T19:59:42.464Z",
-      "note": "Reviewed the documented first Task, pairing and host requirements, sharing roles, evidence, plugin interfaces, client package distinction and published Nightly channels. No stable release timing inferred. Reviewed the new December 12 Nightly capture showing a local diff in a sample Project.",
+      "reviewedAt": "2026-12-13T01:11:37.420Z",
+      "note": "Compared the manual Trail Notes example with the published December 12 Station Nightly capture and its provenance. Checked the setup, pairing, read-only sharing and developer entry against the change to custom tool server sign-in and agent assignment. The capture shows a desktop diff and makes no agent or paired-device claim.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -99,8 +99,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/connections.md",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "c262dd586118ec32b0c1f44a2d00c37400ffd41d0736d56043f2c4a1d54d07d1"
+          "revision": "358b42a876df828ffe77e42922cd08ee32fbb6a7",
+          "sha256": "9aa19c2953f315eb33e430c1fa359a482f4dc85a6d1eb58a80f832f986d22670"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
@@ -156,11 +156,11 @@
       "outputs": [
         {
           "path": "src/pages/index.astro",
-          "sha256": "4be143290ea8f6967c6d5cc2754a15dbb5e5a722adedc956b6c54d95d85ff2c5"
+          "sha256": "5c650a1f921cd4cf58d2ed8888cd4f5ffe1a192b8702d5f6056e1a234923077c"
         },
         {
           "path": "src/pages/developers.astro",
-          "sha256": "178c49c2ef1b7972dc803e65b239f94b0df8bd60e266dcfa4a71c0c84287f5d6"
+          "sha256": "506f2c75743d3e7cdcbce36fcdf67eaf59f113abc5eddd32d8fcd008a605ce97"
         },
         {
           "path": "src/pages/early-access.astro",

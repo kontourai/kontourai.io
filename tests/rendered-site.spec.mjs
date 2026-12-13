@@ -21,6 +21,8 @@ test("Station leads with a real capture, Nightly setup and scoped sharing", asyn
   await expect(hero.getByText(/Nightly is a testing channel/)).toBeVisible();
   await expect(hero.locator("img")).toHaveAttribute("alt", /Trail Notes.*code diff/);
   await expect(hero.locator("figcaption")).toContainText("sample Project");
+  await expect(hero.locator("figcaption")).toContainText("by hand");
+  await expect(hero.locator("figcaption")).toContainText("no coding agent or paired phone");
   await expect(hero.locator("figcaption")).toContainText("2026-12-12");
   await expect(page.locator(".steps li")).toHaveCount(3);
   await expect(page.locator(".steps")).toContainText("Keep the computer running");
@@ -1019,15 +1021,16 @@ test("no built page ships inline scripts or style attributes the CSP would block
   expect(offenders).toEqual([]);
 });
 
-test("developers territory map draws the public suite with verified-edge framing", async ({ page }) => {
+test("developers territory map shows selected tools and the CLI", async ({ page }) => {
   await page.goto("/developers/");
   const territory = page.locator("#territory");
   await territory.scrollIntoViewIfNeeded();
-  await expect(territory.getByRole("heading", { name: "One sheet, whole suite" })).toBeVisible();
+  await expect(territory.getByRole("heading", { name: "How the tools fit together" })).toBeVisible();
 
-  // Exact public roster: 17 markers + the cli scale bar + the kit shelf.
+  // Selected tools: 17 markers + the cli scale bar + the kit shelf.
   await expect(territory.locator(".fm-mk")).toHaveCount(17);
-  await expect(territory.locator(".fm-cli")).toHaveCount(1);
+  await expect(territory.locator(".fm-cli-txt b")).toHaveText("cli");
+  await expect(territory.locator(".fm-cli-txt")).toBeVisible();
   await expect(territory.locator(".fm-kits")).toHaveCount(1);
 
   // The summit is Surface, labeled with the open trust format, linking to /hachure/.
@@ -1058,7 +1061,7 @@ test("territory section swaps to the vertical stack on phones", async ({ page })
   await expect(territory.locator(".fm-route-step .fm-stack-nm")).toHaveText([
     "forage", "traverse", "survey", "surface",
   ]);
-  // Every public product appears exactly once across route + region grids.
+  await expect(territory.locator(".fm-stack").getByText("cli", { exact: true })).toBeVisible();
   await expect(territory.locator(".fm-stack .fm-stack-nm")).toHaveCount(18);
 });
 
@@ -1802,6 +1805,10 @@ test("trust page states what it can't certify, the bypass list, the assurance di
   await expect(page.getByRole("heading", { name: "Turn up assurance as the stakes rise." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "L0 — Unsigned, local." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "L1 — Signed by a CI identity." })).toBeVisible();
+  await expect(page.getByText("Historical signing example from Flow Agents 8.0.0")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Surface 5.0.0 source" })).toHaveAttribute(
+    "href", "https://github.com/kontourai/surface/blob/v5.0.0/src/signing/sigstore.ts",
+  );
   // L1 is a Hachure spec level that a default Flow Agents 8.0.0 setup does not
   // reach (Surface 5.0.0 signer only under GITHUB_ACTIONS/SIGSTORE_ID_TOKEN, no
   // id-token workflow shipped, no signature verification since #1459).
