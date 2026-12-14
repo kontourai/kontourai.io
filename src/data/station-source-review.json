@@ -4,14 +4,14 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-13T16:44:03.429Z",
-      "note": "Checked the sign-in provider discovery timeout and provider turn accounting changes against the privacy disclosure. These affect startup availability and usage attribution, with no change to the stated data recipients or reporting choices.",
+      "reviewedAt": "2026-12-14T12:02:36.934Z",
+      "note": "Compared the sign-in disclosure with the updated invitation flow. A member link grants no access. Accepting an invitation grants a Project role covering published Tasks, room messages and shared files. The browser still needs approval and starts read-only. The revised account request limits leave the disclosure unchanged.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
-          "revision": "96312c9aa880a05554927a481251644cde784554",
-          "sha256": "5b56aaafc2dd7210cd9b243f4209ae26ccd5b66a06f7036328424fc3d7ca10f4"
+          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
+          "sha256": "aef7e8e2456028d38323751f3612690f3c4e6d8de6ce0490acee59961c591bdd"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/monitoring.md",
@@ -88,8 +88,8 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-13T16:46:06.742Z",
-      "note": "Checked the README walkthrough against the getting-started guide, including choosing an agent inside the Task, using a reachable browser address for phone pairing, and reviewing results. Confirmed the public plugin guide, read-only guest scope and manual Trail Notes caption. The new Project remote base, swipe preview and sign-in timeout do not change these instructions.",
+      "reviewedAt": "2026-12-14T12:02:37.088Z",
+      "note": "Checked Home setup, the desktop Trail Notes example, device pairing, guest access and developer links against the revised guides. The default New chat draft and optional brief preview leave the example and setup steps accurate. Accepting an invitation grants a Project role, while an approved browser starts read-only. A remote connection check does not change permissions. The tracker limits and offline plugin example leave the published Task and pairing steps unchanged. The Windows installer change only affects temporary file cleanup.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -99,18 +99,18 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/connections.md",
-          "revision": "358b42a876df828ffe77e42922cd08ee32fbb6a7",
-          "sha256": "9aa19c2953f315eb33e430c1fa359a482f4dc85a6d1eb58a80f832f986d22670"
+          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
+          "sha256": "ea83b42f5a802757f1f99b87bdf085fb3c40d041a4acbb46f2d98de43e46fca0"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
-          "revision": "96312c9aa880a05554927a481251644cde784554",
-          "sha256": "5b56aaafc2dd7210cd9b243f4209ae26ccd5b66a06f7036328424fc3d7ca10f4"
+          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
+          "sha256": "aef7e8e2456028d38323751f3612690f3c4e6d8de6ce0490acee59961c591bdd"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/machine-relationships.md",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "7009c0c7aa867474eef9fcfeadea4df214ae43fd91707c841fb1fa80a86ecf8d"
+          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
+          "sha256": "5d5949fe57adb711aa3b09245941283eac1a16475951762c84ffd3ee69645713"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/nightly.md",
@@ -119,8 +119,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/plugins.md",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "d0acbb7d4892b9eb5e5988dfed2b460e9f0f6aa1066399408b98c24e0afa35fa"
+          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
+          "sha256": "79808a0169ee26ce1c084fe0c67d2fd66f66c82be3fc32b9e7711a6064168159"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/release-channel-ports.md",
@@ -134,13 +134,13 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "96312c9aa880a05554927a481251644cde784554",
-          "sha256": "30dc4dc0996a4b624a1c4da89efd6089a86efd69539dddadb65e6ab28f051699"
+          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
+          "sha256": "d8c18bac1639c3885f395a0d8b22bb316e850b193de3c4d2b30046c22e8ab07a"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.ps1",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "347b1c06f585034bb1fea57081e51a472130c6b86be9b43a3d0e54db8f0a55c6"
+          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
+          "sha256": "cac65298499884ced3e71eb532dda0dc2b3ccdd1f3d2b655b503eb6a4edf17b8"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.sh",

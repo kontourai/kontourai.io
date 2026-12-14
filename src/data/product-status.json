@@ -109,7 +109,7 @@
       "key": "traverse",
       "label": "Traverse",
       "packageName": "@kontourai/traverse",
-      "version": "5.0.6",
+      "version": "5.0.8",
       "phase": "current package",
       "sourceUrl": "https://www.npmjs.com/package/@kontourai/traverse",
       "publicNotes": "Schema-directed extraction that proposes values with the excerpt and locator they came from.",
