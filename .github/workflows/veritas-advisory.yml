@@ -35,6 +35,8 @@ jobs:
       # validate checks dist/ before test:rendered builds it. The reusable
       # workflow has no build/setup input, so prepare this site's output here.
       - name: Build required site evidence
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: npm run build
       - name: Resolve exact evidence scope
         id: scope
@@ -48,6 +50,8 @@ jobs:
           echo "base=$BASE_SHA" >> "$GITHUB_OUTPUT"
           echo "head=$HEAD_SHA" >> "$GITHUB_OUTPUT"
       - name: Capture actual Veritas readiness
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         uses: kontourai/.github/actions/veritas-readiness@b7de17315e8eb3cffd0695f0b17f3e220ba2c288 # Veritas 1.11.2
         with:
           base-sha: ${{ steps.scope.outputs.base }}
