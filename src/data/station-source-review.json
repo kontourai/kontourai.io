@@ -4,19 +4,19 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-14T12:02:36.934Z",
-      "note": "Compared the sign-in disclosure with the updated invitation flow. A member link grants no access. Accepting an invitation grants a Project role covering published Tasks, room messages and shared files. The browser still needs approval and starts read-only. The revised account request limits leave the disclosure unchanged.",
+      "reviewedAt": "2026-12-15T19:37:47.241Z",
+      "note": "Reviewed the membership and source Task checks for published lessons, including loss of access. The optional Usage & insights navigation leaves the scope of reported Station usage unchanged.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
-          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
-          "sha256": "aef7e8e2456028d38323751f3612690f3c4e6d8de6ce0490acee59961c591bdd"
+          "revision": "a7469d01147fb99035716136819a155e74acc53b",
+          "sha256": "0baf320d3a641ee1384b066d397bf7169c3aafe7f3b711bf07b2b4ddc929297a"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/monitoring.md",
-          "revision": "96312c9aa880a05554927a481251644cde784554",
-          "sha256": "353de8fd7a914751b152532db989f110fb90437e28194d050077240c4b941e18"
+          "revision": "a7469d01147fb99035716136819a155e74acc53b",
+          "sha256": "3630b6c948d9a43fbcdbe7f11b6ccb028942b185d1bae115583ad554e785d987"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/web-push-notifications.md",
@@ -82,70 +82,70 @@
       "outputs": [
         {
           "path": "src/pages/privacy/station.astro",
-          "sha256": "9c92b68fa01870e4702426f00cf06fa4c30195b3e813842ae75565c44d27699d"
+          "sha256": "1d424e9529b35dd34a6adeb1f3b7a0fb2b398d52de026a29e6ca9054f4023056"
         }
       ]
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-14T12:02:37.088Z",
-      "note": "Checked Home setup, the desktop Trail Notes example, device pairing, guest access and developer links against the revised guides. The default New chat draft and optional brief preview leave the example and setup steps accurate. Accepting an invitation grants a Project role, while an approved browser starts read-only. A remote connection check does not change permissions. The tracker limits and offline plugin example leave the published Task and pairing steps unchanged. The Windows installer change only affects temporary file cleanup.",
+      "reviewedAt": "2026-12-15T19:37:47.572Z",
+      "note": "Checked pairing, device naming, chat setup, plugin opt-in and Project invitations against the new guides. Clarified lesson access and updater scope. The server installers retain the Nightly commands with the revised manifest support. Linux desktop availability depends on uploaded packages. DEB and RPM users install a newer package to update.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
           "url": "https://github.com/kontourai/station/blob/main/README.md",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "e1bcc6290fb0c4514d7889e64288aa4750e1b0331bf6d63bd267bdc71c6770d0"
+          "revision": "a7469d01147fb99035716136819a155e74acc53b",
+          "sha256": "2bcc44a8102bfa52334a995d2da84a441ef02ea58477ce09f351efd02b333675"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/connections.md",
-          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
-          "sha256": "ea83b42f5a802757f1f99b87bdf085fb3c40d041a4acbb46f2d98de43e46fca0"
+          "revision": "a7469d01147fb99035716136819a155e74acc53b",
+          "sha256": "30c57ccd751f439e5921fdd7bb4dd39b64c7c2d543d8b61c694b41e2cd23ed27"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
-          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
-          "sha256": "aef7e8e2456028d38323751f3612690f3c4e6d8de6ce0490acee59961c591bdd"
+          "revision": "a7469d01147fb99035716136819a155e74acc53b",
+          "sha256": "0baf320d3a641ee1384b066d397bf7169c3aafe7f3b711bf07b2b4ddc929297a"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/machine-relationships.md",
-          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
-          "sha256": "5d5949fe57adb711aa3b09245941283eac1a16475951762c84ffd3ee69645713"
+          "revision": "a7469d01147fb99035716136819a155e74acc53b",
+          "sha256": "b1539150165583c232368709093b5243b4178220c0a8b8b1af702ad4a5911800"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/nightly.md",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "10f57d0b57fd8af58c0275f36dd01103c9f86d12d7d9ab9892f370b0a6d39997"
+          "revision": "a7469d01147fb99035716136819a155e74acc53b",
+          "sha256": "3a49c94a605167e0aa8adcbae0dcf5279e358b57a3c0abbcac484c9261e390e9"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/plugins.md",
-          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
-          "sha256": "79808a0169ee26ce1c084fe0c67d2fd66f66c82be3fc32b9e7711a6064168159"
+          "revision": "a7469d01147fb99035716136819a155e74acc53b",
+          "sha256": "7914e705003acddacef20826c5b155dc408335c3ae501398b5a4c3bcb43da90c"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/release-channel-ports.md",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "ecc20343c74559731cc38ad57fa3f266bb2fd94f2c7d7a298a44f87a697f990b"
+          "revision": "a7469d01147fb99035716136819a155e74acc53b",
+          "sha256": "def946321cbd4d593122ac9c1716a42ad580eb9307f9a8d74dafe65f86930153"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/concepts.md",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "46b973405e7f07a68e9358aecb462b9bdef2465b4b69607c89097e1d06092241"
+          "revision": "a7469d01147fb99035716136819a155e74acc53b",
+          "sha256": "49cdd9dedd92835720775b272c1cfe2e2d512fe5b93ba34b25b931811aa81314"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
-          "sha256": "d8c18bac1639c3885f395a0d8b22bb316e850b193de3c4d2b30046c22e8ab07a"
+          "revision": "a7469d01147fb99035716136819a155e74acc53b",
+          "sha256": "89fe0d4e0e6722dcd5947a8d22590bd609ecba624d89578d7b560efc295b756a"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.ps1",
-          "revision": "ea8c2cc1e4951ad9b21ddfc87cc04fa16e52043d",
-          "sha256": "cac65298499884ced3e71eb532dda0dc2b3ccdd1f3d2b655b503eb6a4edf17b8"
+          "revision": "a7469d01147fb99035716136819a155e74acc53b",
+          "sha256": "dcc8b90a300ed0494fdcf603bc7eb8c844e4909aadb48eaabddd07c8bb588eb2"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.sh",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "9f96eb2e71719312e9eed09a30394ae91ffbc9980382af1d572c14c61f89b649"
+          "revision": "a7469d01147fb99035716136819a155e74acc53b",
+          "sha256": "68e604d4beb126164957a1492e16c1e0b06d6fb1fdb73c25c1aabdc44d139c43"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/packages/cli/package.json",
@@ -156,7 +156,7 @@
       "outputs": [
         {
           "path": "src/pages/index.astro",
-          "sha256": "eeb4ec53bf2bf545bedff3cc30d9d36abd4d47cbdfb6103fa674d26834d718fd"
+          "sha256": "93ba7a75171d48a275f30855bc1efd6057a296c542f9b07b2bba96da78db5c12"
         },
         {
           "path": "src/pages/developers.astro",
@@ -172,7 +172,7 @@
         },
         {
           "path": "src/data/product-status.json",
-          "sha256": "d0d5f43410b0c887a58ed2c9e2e0e15c3c64c823670c3a5576360c4c82bc1eaa",
+          "sha256": "23485dedf205d060914b0defa8ee478c1a88ce2f0af051f12715e9b79d1f19b3",
           "pointer": "/products/station"
         }
       ]

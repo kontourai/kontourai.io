@@ -34,7 +34,7 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
           <a href={workspace.href + '#install'} class="btn-primary" data-umami-event="home-hero-station">Get Station Nightly →</a>
           <a href={workspace.href + '#workspace'} class="btn-ghost" data-umami-event="home-station-tour">See the workspace</a>
         </div>
-        <p class="fine">Nightly is a testing channel. Desktop for Mac and Windows. Server for Mac, Windows and Linux.</p>
+        <p class="fine">Nightly is a testing channel. Check the downloads for your computer or run the server on macOS, Windows or Linux.</p>
       </div>
       <figure class="product-shot station__shot">
         <svg class="terrain" viewBox="0 0 800 650" fill="none" aria-hidden="true">
@@ -74,15 +74,15 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
       <div class="details">
         <details>
           <summary>Which build should I use?</summary>
-          <p class="body">The Nightly desktop app runs on Apple silicon Macs and Windows x64 PCs. The Windows installer is unsigned. Use the server installer on macOS, Linux or Windows x64, or run from source. No stable release is published yet.</p>
+          <p class="body">Choose a <a href={workspace.href + '#install'}>Nightly download</a> for Apple silicon Macs or Windows x64 PCs. The Windows installer is unsigned. On Linux x64, check the download list for an AppImage, DEB or RPM. To update a DEB or RPM installation, install the newer package. Use the server installer on macOS, Linux or Windows x64, or run from source. No stable release is published yet.</p>
         </details>
         <details>
           <summary>Where does my work go?</summary>
-          <p class="body">Station stores data on the computer running it. Connected models, engines, devices and integrations can send data elsewhere. Desktop builds check for updates. Read the <a href="/privacy/station/" data-umami-event="home-station-privacy">Station privacy policy</a>.</p>
+          <p class="body">Station stores data on the computer running it. Connected models, engines, devices and integrations can send data elsewhere. Desktop builds with an updater contact the release feed. Read the <a href="/privacy/station/" data-umami-event="home-station-privacy">Station privacy policy</a>.</p>
         </details>
         <details>
           <summary>Can a teammate join?</summary>
-          <p class="body">Pairing connects your own devices. With sharing configured, accepting a Task invitation grants a Project role covering other published Tasks, Project Room messages and shared files. After sign-in and browser approval, guests start with read-only access. Guests can’t edit Tasks or run agents. See the <a href="https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md#invite-and-manage-people-from-a-project">sharing guide</a>.</p>
+          <p class="body">Pairing connects your own devices. With sharing configured, accepting a Task invitation grants a Project role covering other published Tasks, Project Room messages and shared files. Members can also read published Project lessons if they can view the source Task. After sign-in and browser approval, guests start with read-only access. Guests can’t edit Tasks or run agents. See the <a href="https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md#invite-and-manage-people-from-a-project">sharing guide</a>.</p>
         </details>
         <details>
           <summary>Sources and current limits</summary>
