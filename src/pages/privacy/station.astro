@@ -234,6 +234,17 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         and index rebuilds. Review decisions, correction text, and review timing
         are stored alongside the memory. Turning the preview off retains the
         proposals and decisions.
+      </p>
+      <p class="body measure">
+        In a personal chat, <strong>Don’t remember this chat</strong> lets
+        Station use confirmed private memories but prevents new ones from
+        that chat. <strong>Temporary</strong> also blocks use of existing
+        private memories. Both modes keep chat history. Changing the setting
+        cannot withdraw information already sent to an engine. Project and
+        Task rooms neither receive private memory briefs nor contribute
+        messages to private memory.
+      </p>
+      <p class="body measure">
         A configured embedding provider receives search queries and, when
         existing memory records are explicitly indexed, their chunks. Index
         rebuilds do not send pending proposals to that provider. When the
@@ -340,7 +351,10 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         With the Shared Task agents preview on a personal Station, a signed-in
         Contributor with permission to participate on that browser can ask an
         approved local agent to answer in a published Task. Other authorized
-        Contributors can read and refine the answer. Keep secrets out of the
+        Contributors can read and refine the answer. With Task review also
+        enabled, a member with Project approval permission can accept a
+        specific answer. People with access to the decision can see which
+        version was accepted and who accepted it. Keep secrets out of the
         agent’s instructions because an answer can reveal them.
         With the Learning lifecycle review preview enabled, an operator can
         publish a reviewed lesson’s title and instructions to Project members

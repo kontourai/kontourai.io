@@ -4,14 +4,14 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-16T09:35:53.773Z",
-      "note": "Checked Agent profiles for personal chats and team selection. Setup help shows names only to readers who can administer members. Seeing an Agent’s audience grants no execution rights. The requirements for shared answers still apply.",
+      "reviewedAt": "2026-12-16T13:08:12.527Z",
+      "note": "Checked the chat read and capture guards, conversation settings, room exclusions, Project scope and first-turn brief recheck. Traced the permission and exact publication checks for an accepted shared answer.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
-          "revision": "5fc2f15765eddd30ae19b2617d78db5247024152",
-          "sha256": "ad84110bd9168e5a721996ecc3247b17c55115b716b7e2be3e21a795c4404a44"
+          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
+          "sha256": "24fd3c651d76072d1b65304fe168eb7e904096ad44645cb453b0cc5ad578807d"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/monitoring.md",
@@ -35,8 +35,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/knowledge-store/memory-root.ts",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "dd31d557d852f7ab145295edd08c75211bd6940b4b5dc8200a71ab7587c49808"
+          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
+          "sha256": "a6e921e29ff8af27efee787a72cd2a08fc3b3b68eb17387e59c3625fd8313666"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/identity/local-account-passkeys.ts",
@@ -70,13 +70,13 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/knowledge-store/memory-review.ts",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "658cfa967c33e933da3796edb8ac43547099498c362c722b47c51c353eae7772"
+          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
+          "sha256": "77d359245908d92e9a58cfbf814a3964323c6fb8a40786e94cc8d913f5f321a2"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/knowledge-store/memory-brief-provider.ts",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "c4fc999a9c7eb7310e1bd606d9f12ff3f25a0303594507ad564e08c4c7aee936"
+          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
+          "sha256": "a173e01b2caf988a6e640da89c1a851f62f9094e72919d0b5c29e352b6e63cc5"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/installation-analytics.ts",
@@ -110,37 +110,47 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/projects/task-room-shared-service.ts",
-          "revision": "5fc2f15765eddd30ae19b2617d78db5247024152",
-          "sha256": "ca610a14d0b05cf89f43b010472c880cd9cfb09d447bda866f30d892ce11c80d"
+          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
+          "sha256": "7557f9d0de8180b12415feb1b0dbd1c3437bab19ff4dd008da8e33b9940712ae"
+        },
+        {
+          "url": "https://github.com/kontourai/station/blob/main/src-server/knowledge-store/chat-memory-policy.ts",
+          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
+          "sha256": "47ada0fea043f66b92cb511f936e18904ac7a4de48ca3fd2e87e64a144c5e19a"
+        },
+        {
+          "url": "https://github.com/kontourai/station/blob/main/docs/guides/knowledge.md",
+          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
+          "sha256": "537f33ebaac07990a574e9daec048dbb01d518632c94538f21b35a0efe9f8bb5"
         }
       ],
       "outputs": [
         {
           "path": "src/pages/privacy/station.astro",
-          "sha256": "7f0328a5d7719912f8466b8e7f1235ddf0fd56333621f86bd03677ddedcaec2f"
+          "sha256": "948c219033ec1ea11ae7c33b3e84696d65f5a7a57c1481a3d45bfc3b57a5c20a"
         }
       ]
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-16T09:35:53.773Z",
-      "note": "Checked the optional desktop setup and phone pairing steps. The locally installed Station stops when the app quits. Agent profiles and team selection leave the separate permission to submit a shared request intact.",
+      "reviewedAt": "2026-12-16T13:08:12.527Z",
+      "note": "Reviewing a shared answer requires extra permission. Guest entry and asking a local agent still have separate requirements. Reviewed the optional patch handoff, memory modes, source filters and desktop guidance example against pairing and developer instructions.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
           "url": "https://github.com/kontourai/station/blob/main/README.md",
-          "revision": "a7469d01147fb99035716136819a155e74acc53b",
-          "sha256": "2bcc44a8102bfa52334a995d2da84a441ef02ea58477ce09f351efd02b333675"
+          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
+          "sha256": "22f73d8dfaef8a6b548960bbb2e0857cbbada4a77c4c94da8a14626c6cb443ea"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/connections.md",
-          "revision": "5fc2f15765eddd30ae19b2617d78db5247024152",
-          "sha256": "d812db25da452baa67f8ae2403de38be45a4f5e36013e5efab672cc5486337e7"
+          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
+          "sha256": "1bfdaf590040f1cb280823775945acdc8885b5b2292213f83668ff59e06bd0ec"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
-          "revision": "5fc2f15765eddd30ae19b2617d78db5247024152",
-          "sha256": "ad84110bd9168e5a721996ecc3247b17c55115b716b7e2be3e21a795c4404a44"
+          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
+          "sha256": "24fd3c651d76072d1b65304fe168eb7e904096ad44645cb453b0cc5ad578807d"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/machine-relationships.md",
@@ -154,8 +164,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/plugins.md",
-          "revision": "5fc2f15765eddd30ae19b2617d78db5247024152",
-          "sha256": "863cad2d47dcd081143992c3a58ba21cc03cb2a23289f6bb7c700f9e48ed50e4"
+          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
+          "sha256": "25cfa86dfd8d0bb5603f27d488374a251cc9cc5a74d9589929e8dec2e6889929"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/release-channel-ports.md",
@@ -164,13 +174,13 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/concepts.md",
-          "revision": "a7469d01147fb99035716136819a155e74acc53b",
-          "sha256": "49cdd9dedd92835720775b272c1cfe2e2d512fe5b93ba34b25b931811aa81314"
+          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
+          "sha256": "706f449bf55edaaa8ff552f98d57b766e5d1549a4471c4117e3e31d896479d40"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "93ae040d5a983d0c7890fecb6fb899cd744f0f65",
-          "sha256": "9e01aaba79c3755be4f67f194e75e693af6ebdaf6c14635151b5d5fefcfe41a4"
+          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
+          "sha256": "db588b02637d1cf0e3b6c6ac174965e174c6e7d38a86eda158e42b05f2c14ea5"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.ps1",
