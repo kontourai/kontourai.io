@@ -1900,6 +1900,8 @@ test("Station privacy page covers the current inventory and states its fingerpri
   await expect(page.getByText("Stop linked reports", { exact: true })).toBeVisible();
   await expect(page.getByText("audio or reply text to an external service")).toBeVisible();
   await expect(page.getByText("Other authorized Contributors can read and refine the answer")).toBeVisible();
+  await expect(page.getByText("Both modes keep chat history.")).toBeVisible();
+  await expect(page.getByText("version was accepted and who accepted it")).toBeVisible();
   await expect(page.getByText("Delete linked reports", { exact: true })).toBeVisible();
   await expect(page.getByText("Kontour keeps up to 90 UTC days of activity")).toBeVisible();
   await expect(page.getByText("Cloudflare recovery history may persist for up to 30 more days")).toBeVisible();
