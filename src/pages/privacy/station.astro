@@ -218,9 +218,11 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
       <h3 class="privacy-h3">Knowledge content</h3>
       <p class="body measure">
         Documents you add to Knowledge are stored through Station's configured
-        storage. The embedding provider you select receives document chunks and
-        your search queries; the vector store you select receives chunk text,
-        vectors, and document metadata. Embedding choices include Amazon Bedrock,
+        storage. When you index documents, the embedding provider you select
+        receives document chunks and the vector store receives chunk text,
+        vectors and document metadata. Searching with a model also sends your
+        query to the embedding provider. A text-only search reads files
+        directly. Embedding choices include Amazon Bedrock,
         OpenAI-compatible, and Ollama endpoints. A local default does not stop a
         remote provider you configure from receiving that content, so review
         your provider settings before adding documents.
@@ -233,7 +235,9 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         owner's identity. Pending proposals stay out of ordinary record lists
         and index rebuilds. Review decisions, correction text, and review timing
         are stored alongside the memory. Turning the preview off retains the
-        proposals and decisions.
+        proposals and decisions. A correction in chat can create a proposal
+        for you to review. If you download a repeated routine as a skill,
+        the downloaded file is a separate copy.
       </p>
       <p class="body measure">
         In a personal chat, <strong>Don’t remember this chat</strong> lets
@@ -325,12 +329,15 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         endpoint and encryption keys with the device. Selected notifications are
         encrypted for the browser's push service; hiding content replaces the
         title and body but keeps routing and link fields, and the push service
-        still sees the destination, transport metadata, timing, and size. To
-        stop it, use Station's Unsubscribe action: it removes the browser's
-        local subscription and tries to clear the registration on your Station,
-        which can remain until a later cleanup if that attempt fails. Turning
-        the feature setting off only hides the controls; it does not unsubscribe
-        a browser that is already registered.
+        still sees the destination, transport metadata, timing, and size.
+      </p>
+      <p class="body measure">
+        To stop browser notifications, turn off <strong>Push notifications</strong>{' '}
+        in Settings or choose <strong>Unsubscribe</strong> while your browser
+        still allows notifications. Station asks the browser to unsubscribe and
+        tries to remove the registration from your Station. If you revoke
+        browser permission first or the cleanup fails, the registration can
+        remain on your Station.
       </p>
 
       <h3 class="privacy-h3">Sign-in, when accounts are on</h3>

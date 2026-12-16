@@ -1930,7 +1930,9 @@ test("Station privacy page covers the current inventory and states its fingerpri
   await expect(page.getByText("nothing goes anywhere")).toHaveCount(0);
   await expect(page.getByText("The one Kontour-operated service")).toHaveCount(0);
   await expect(page.getByText(/sale of data/i)).toHaveCount(0);
-  await expect(page.getByText("use Station's Unsubscribe action")).toBeVisible();
+  await expect(page.getByText("turn off Push notifications in Settings or choose Unsubscribe")).toBeVisible();
+  await expect(page.getByText("If you revoke browser permission first")).toBeVisible();
+  await expect(page.getByText("only hides the controls")).toHaveCount(0);
   await expect(page.getByText("OpenTelemetry resource export")).toBeVisible();
   await expect(page.getByText("does not send camera imagery to a Station-operated")).toBeVisible();
   await expect(page.getByText("nothing here certifies how every")).toBeVisible();
