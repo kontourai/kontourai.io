@@ -247,15 +247,20 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
 
       <h3 class="privacy-h3">Voice</h3>
       <p class="body measure">
-        Microphone audio is captured only while you have explicitly started a
-        voice session. The mobile app sends it over its authenticated connection
-        to your own Station, which forwards it to the speech provider you
-        configured. For the built-in provider, Nova Sonic, that is Amazon
-        Bedrock. If you use a browser's own speech features instead, that
-        browser's handling and retention are the platform's, and we cannot
-        describe them for you. The voice adapter you select controls microphone
-        capture and how the audio travels; nothing here certifies how every
-        possible extension uses a device.
+        In a chat, the Station Voice preview uses the recognition and playback
+        services you choose. Browser recognition and online voices may send
+        audio or reply text to an external service. Station (local) transcribes
+        recordings on your Station. The chat model and playback service can
+        still run elsewhere. Review the transcript before sending, or opt into
+        automatic sending for one call.
+      </p>
+      <p class="body measure">
+        The floating Voice control starts a separate session. For Nova Sonic,
+        your device sends microphone audio over an authenticated connection
+        to your Station, which forwards it to Amazon Bedrock. Other adapters
+        and browsers have their own handling and retention policies. The voice
+        adapter you select controls microphone capture and transport, and
+        nothing here certifies how every extension uses a device.
       </p>
 
       <h3 class="privacy-h3">Agent activity on your phone</h3>
@@ -332,6 +337,11 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         Sign-in is separate from Device and Project authorization.
         Accepting a Task invitation grants a Project role. Check which published
         Tasks, room messages and files that role exposes before inviting someone.
+        With the Shared Task agents preview on a personal Station, a signed-in
+        Contributor with permission to participate on that browser can ask an
+        approved local agent to answer in a published Task. Other authorized
+        Contributors can read and refine the answer. Keep secrets out of the
+        agent’s instructions because an answer can reveal them.
         With the Learning lifecycle review preview enabled, an operator can
         publish a reviewed lesson’s title and instructions to Project members
         who can view the source Task. Unsharing the Task blocks future reads
