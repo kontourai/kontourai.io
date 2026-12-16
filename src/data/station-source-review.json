@@ -4,8 +4,8 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-16T21:14:19.551Z",
-      "note": "Reviewed the browser permission check, both ways to unsubscribe and the risk of a remaining registration. Checked search model use, private corrections and downloaded skill copies against the Knowledge guide and memory review code. A permitted reply on a paired Station does not grant Project access.",
+      "reviewedAt": "2026-12-16T22:56:18.347Z",
+      "note": "Reviewed the browser permission check, both ways to unsubscribe and the risk of a remaining registration. Checked search model use, private corrections and downloaded skill copies against the Knowledge guide and memory review code. A permitted reply on a paired Station does not grant Project access. The Orbit rename keeps the same exclusion from automatic memory proposals.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
@@ -120,8 +120,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/knowledge.md",
-          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
-          "sha256": "722fc3d147ad3fc86ec7591318167832e171d8b093d8c0810813f6e331ad6870"
+          "revision": "fe52dc47fb0d80d9e134c30bd03560009bc82c6b",
+          "sha256": "ff4d5e0b0403757201e009c8251142cee79ba52ceec576270c50d49ef5bf9a9c"
         }
       ],
       "outputs": [
@@ -133,8 +133,8 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-16T21:14:19.610Z",
-      "note": "Checked the optional Notifications inbox, scoped Knowledge search and paired Station decisions against the homepage, developer and early access pages. Existing pairing and sharing instructions still apply. The offline Project Board package and starter example do not change the plugin SDK instructions or imply that every plugin installs offline.",
+      "reviewedAt": "2026-12-16T22:56:18.402Z",
+      "note": "Checked the optional Notifications inbox, scoped Knowledge search and paired Station decisions against the homepage, developer and early access pages. Existing pairing and sharing instructions still apply. The offline Project Board package and starter example do not change the plugin SDK instructions or imply that every plugin installs offline. The Orbit rename leaves plugin template discovery and enrollment unchanged.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -164,8 +164,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/plugins.md",
-          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
-          "sha256": "7795e2cca2584ed04dc1d9d16b337872fc49152b137c65a275017d4d4aa2b7fe"
+          "revision": "fe52dc47fb0d80d9e134c30bd03560009bc82c6b",
+          "sha256": "af2375683443ecb148a0eb6e0a6e75c4419b4bfbbaa55a97651f9271f9d50654"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/release-channel-ports.md",
