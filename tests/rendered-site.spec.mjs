@@ -37,7 +37,8 @@ test("Station leads with a real capture, Nightly setup and scoped sharing", asyn
     await summary.click();
     await expect(summary.locator("..")).toContainText(new RegExp(text, "i"));
   }
-  await expect(page.getByText(/Guests can’t edit Tasks or run agents/)).toBeVisible();
+  await expect(page.getByText(/Read-only guests can’t edit Tasks or run agents/)).toBeVisible();
+  await expect(page.getByText(/separate browser permission and the Shared Task agents preview/)).toBeVisible();
   await expect(page.getByText(/guests start with read-only access/)).toBeVisible();
   await expect(page.getByRole("link", { name: "sharing guide" })).toHaveAttribute("href", /github.com\/kontourai\/station\/blob\/main\/docs\/guides\/deployment-authentication.md/);
   await expect(page.locator('[data-umami-event="home-station-privacy"]')).toHaveAttribute("href", "/privacy/station/");
@@ -1897,6 +1898,8 @@ test("Station privacy page covers the current inventory and states its fingerpri
   await expect(page.locator(`a[href="https://github.com/kontourai/station/blob/${policy.revision}/docs/privacy-policy.md"]`)).toBeVisible();
   await expect(page.getByText("Agree and share linked reports", { exact: true })).toBeVisible();
   await expect(page.getByText("Stop linked reports", { exact: true })).toBeVisible();
+  await expect(page.getByText("audio or reply text to an external service")).toBeVisible();
+  await expect(page.getByText("Other authorized Contributors can read and refine the answer")).toBeVisible();
   await expect(page.getByText("Delete linked reports", { exact: true })).toBeVisible();
   await expect(page.getByText("Kontour keeps up to 90 UTC days of activity")).toBeVisible();
   await expect(page.getByText("Cloudflare recovery history may persist for up to 30 more days")).toBeVisible();
