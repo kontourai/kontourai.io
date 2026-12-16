@@ -1924,7 +1924,9 @@ test("Station privacy page covers the current inventory and states its fingerpri
   await expect(page.getByText("plugin Lite is not identifier-free")).toBeVisible();
   await expect(page.getByText("publisher-specific monthly pseudonym")).toBeVisible();
   await expect(page.getByText("It does not store a passkey private key or biometric data.")).toBeVisible();
+  await expect(page.getByText("Searching with a model also sends your query to the embedding provider. A text-only search reads files directly.")).toBeVisible();
   await expect(page.getByText("Review decisions, correction text, and review timing")).toBeVisible();
+  await expect(page.getByText("If you download a repeated routine as a skill, the downloaded file is a separate copy.")).toBeVisible();
   await expect(page.getByText("reaches the model provider chosen for that chat.")).toBeVisible();
   // Review fixes: claims the generated policy and Web Push guide don't support.
   await expect(page.getByText("nothing goes anywhere")).toHaveCount(0);

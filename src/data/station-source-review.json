@@ -4,7 +4,7 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-16T15:44:49.195Z",
+      "reviewedAt": "2026-12-16T21:14:19.551Z",
       "note": "Reviewed the browser permission check, both ways to unsubscribe and the risk of a remaining registration. Checked search model use, private corrections and downloaded skill copies against the Knowledge guide and memory review code. A permitted reply on a paired Station does not grant Project access.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
@@ -20,12 +20,12 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/web-push-notifications.md",
-          "revision": "6349b082cf014cec470a83f6ff33e1eaadc7e8c3",
+          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
           "sha256": "df4a6f5d623ce07a5d8c63e50ba7c2b7ac2a7a4625e5c7d90c60a94e76027da0"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/privacy-policy.md",
-          "revision": "6349b082cf014cec470a83f6ff33e1eaadc7e8c3",
+          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
           "sha256": "2456f752fb9f9fbecbc267c2537854d6445cea3067bbf44936f6b77d57908114"
         },
         {
@@ -55,7 +55,7 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/privacy-inventory.ts",
-          "revision": "6349b082cf014cec470a83f6ff33e1eaadc7e8c3",
+          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
           "sha256": "861ac50b1742e6ad9dbb3286c5901b8a609ff30ab989ee0939536c32826e1441"
         },
         {
@@ -70,7 +70,7 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/knowledge-store/memory-review.ts",
-          "revision": "6349b082cf014cec470a83f6ff33e1eaadc7e8c3",
+          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
           "sha256": "b04fcff3172755e3ae8c0c4008479feeae5770c7c5fdc3530bbe666fe21da6ce"
         },
         {
@@ -95,7 +95,7 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/agent-configuration.md",
-          "revision": "6349b082cf014cec470a83f6ff33e1eaadc7e8c3",
+          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
           "sha256": "d6881ecc03bf752f19d558254987e980442b857b25b858df8a01a247d6498ce2"
         },
         {
@@ -120,7 +120,7 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/knowledge.md",
-          "revision": "6349b082cf014cec470a83f6ff33e1eaadc7e8c3",
+          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
           "sha256": "722fc3d147ad3fc86ec7591318167832e171d8b093d8c0810813f6e331ad6870"
         }
       ],
@@ -133,8 +133,8 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-16T15:44:49.202Z",
-      "note": "Checked the optional Notifications inbox, scoped Knowledge search and paired Station decisions against the homepage, developer and early access pages. Existing pairing and sharing instructions still apply.",
+      "reviewedAt": "2026-12-16T21:14:19.610Z",
+      "note": "Checked the optional Notifications inbox, scoped Knowledge search and paired Station decisions against the homepage, developer and early access pages. Existing pairing and sharing instructions still apply. The offline Project Board package and starter example do not change the plugin SDK instructions or imply that every plugin installs offline.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -144,7 +144,7 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/connections.md",
-          "revision": "6349b082cf014cec470a83f6ff33e1eaadc7e8c3",
+          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
           "sha256": "d2854d5ce9b3ad55eeef3bfcf6c8b07e6b0cf5e37f4cc87989b017928b2fa3bc"
         },
         {
@@ -164,8 +164,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/plugins.md",
-          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
-          "sha256": "25cfa86dfd8d0bb5603f27d488374a251cc9cc5a74d9589929e8dec2e6889929"
+          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
+          "sha256": "7795e2cca2584ed04dc1d9d16b337872fc49152b137c65a275017d4d4aa2b7fe"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/release-channel-ports.md",
@@ -179,7 +179,7 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "6349b082cf014cec470a83f6ff33e1eaadc7e8c3",
+          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
           "sha256": "5eea44c5a56c88a7fab14d9de38300f88a67db18ade7b98ae327c0b8a1390a2a"
         },
         {
@@ -199,7 +199,7 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/agent-configuration.md",
-          "revision": "6349b082cf014cec470a83f6ff33e1eaadc7e8c3",
+          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
           "sha256": "d6881ecc03bf752f19d558254987e980442b857b25b858df8a01a247d6498ce2"
         }
       ],
