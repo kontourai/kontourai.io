@@ -25,7 +25,7 @@ test("Station leads with a real capture, Nightly setup and scoped sharing", asyn
   await expect(hero.locator("figcaption")).toContainText("no coding agent or paired phone");
   await expect(hero.locator("figcaption")).toContainText("2026-12-12");
   await expect(page.locator(".steps li")).toHaveCount(3);
-  await expect(page.locator(".steps")).toContainText("Keep the computer running");
+  await expect(page.locator(".steps")).toContainText("Keep the computer running. If you set up Station through the desktop app, leave the app open.");
   await expect(page.locator(".steps")).toContainText("If your workflow records checks");
   for (const [title, text] of [
     ["Which build should I use?", "The Windows installer is unsigned"],

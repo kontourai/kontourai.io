@@ -4,8 +4,8 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-16T06:07:58.464Z",
-      "note": "Checked the local sign-in, Project execute and participating browser requirements for shared answers. Distinguished the Station Voice chat preview, local transcription, browser services and the separate Nova session.",
+      "reviewedAt": "2026-12-16T09:35:53.773Z",
+      "note": "Checked Agent profiles for personal chats and team selection. Setup help shows names only to readers who can administer members. Seeing an Agent’s audience grants no execution rights. The requirements for shared answers still apply.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
@@ -95,8 +95,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/agent-configuration.md",
-          "revision": "5fc2f15765eddd30ae19b2617d78db5247024152",
-          "sha256": "b9da0ceb266a2dd93cda4856923ee375459a81f45f6c8f620e794dda6f237c5f"
+          "revision": "93ae040d5a983d0c7890fecb6fb899cd744f0f65",
+          "sha256": "c5e55dc787b0fd31a20bfd2309efa92ab2ffe37bb080617deea9002b0c6a65ac"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/local-speech.md",
@@ -123,8 +123,8 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-16T06:07:58.464Z",
-      "note": "Checked read-only guest entry, separate participation permission and the personal-host preview for Contributors. Speech settings, example filters, agent setup and added CLI dependencies leave the published setup and extension instructions intact.",
+      "reviewedAt": "2026-12-16T09:35:53.773Z",
+      "note": "Checked the optional desktop setup and phone pairing steps. The locally installed Station stops when the app quits. Agent profiles and team selection leave the separate permission to submit a shared request intact.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -169,8 +169,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "5fc2f15765eddd30ae19b2617d78db5247024152",
-          "sha256": "b241ab73d7e22cb3693c553a69bf239d9f738e29485869f8d4b73592bfc1bbae"
+          "revision": "93ae040d5a983d0c7890fecb6fb899cd744f0f65",
+          "sha256": "9e01aaba79c3755be4f67f194e75e693af6ebdaf6c14635151b5d5fefcfe41a4"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.ps1",
@@ -189,14 +189,14 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/agent-configuration.md",
-          "revision": "5fc2f15765eddd30ae19b2617d78db5247024152",
-          "sha256": "b9da0ceb266a2dd93cda4856923ee375459a81f45f6c8f620e794dda6f237c5f"
+          "revision": "93ae040d5a983d0c7890fecb6fb899cd744f0f65",
+          "sha256": "c5e55dc787b0fd31a20bfd2309efa92ab2ffe37bb080617deea9002b0c6a65ac"
         }
       ],
       "outputs": [
         {
           "path": "src/pages/index.astro",
-          "sha256": "0011b9d725424bcc90a581b66836cb1f3abb1ca2fe86370571afc857d4f4767b"
+          "sha256": "03a09b74170342b2ea76bff95b3b50279bb58e32505bfd551c340684d72e75f9"
         },
         {
           "path": "src/pages/developers.astro",
