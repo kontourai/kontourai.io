@@ -1887,9 +1887,19 @@ test("freshness pass keeps current claims distinct from frozen demonstrations", 
 
 test("Station privacy page covers the current inventory and states its fingerprint method", async ({ page }) => {
   await page.goto("/privacy/station/");
-  await expect(page.getByText("fd32abafa6fafa1f")).toBeVisible();
+  const manifest = JSON.parse(await readFile("src/data/station-source-review.json", "utf8"));
+  const privacy = manifest.reviews.find(review => review.id === "station-public-privacy");
+  const policy = privacy.inputs.find(input => input.url?.endsWith("/docs/privacy-policy.md"));
+  expect(policy.sha256).toMatch(/^[a-f0-9]{64}$/);
+  expect(policy.revision).toMatch(/^[a-f0-9]{40}$/);
+  await expect(page.getByText(policy.sha256.slice(0, 16), { exact: true })).toBeVisible();
   await expect(page.getByText("the first 16 hex characters of the SHA-256 of")).toBeVisible();
-  await expect(page.locator('a[href="https://github.com/kontourai/station/blob/cecfe4bbcad2822ca17888d565b1fc67762cdff1/docs/privacy-policy.md"]')).toBeVisible();
+  await expect(page.locator(`a[href="https://github.com/kontourai/station/blob/${policy.revision}/docs/privacy-policy.md"]`)).toBeVisible();
+  await expect(page.getByText("Agree and share linked reports", { exact: true })).toBeVisible();
+  await expect(page.getByText("Stop linked reports", { exact: true })).toBeVisible();
+  await expect(page.getByText("Delete linked reports", { exact: true })).toBeVisible();
+  await expect(page.getByText("Kontour keeps up to 90 UTC days of activity")).toBeVisible();
+  await expect(page.getByText("Cloudflare recovery history may persist for up to 30 more days")).toBeVisible();
   // The flows the 11 August page left out.
   for (const heading of [
     "Your model and engine",
@@ -1898,6 +1908,7 @@ test("Station privacy page covers the current inventory and states its fingerpri
     "Notifications on your phone",
     "Notifications in a browser",
     "Sign-in, when accounts are on",
+    "Installation analytics preview",
     "Plugin publisher analytics",
     "Private memory preview",
   ]) {
