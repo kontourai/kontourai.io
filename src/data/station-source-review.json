@@ -4,8 +4,8 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-15T19:37:47.241Z",
-      "note": "Reviewed the membership and source Task checks for published lessons, including loss of access. The optional Usage & insights navigation leaves the scope of reported Station usage unchanged.",
+      "reviewedAt": "2026-12-16T01:48:12.159Z",
+      "note": "Traced the separate opt-in and shared Station scope, linked daily fields, publisher selection, stopping and deletion through the sender, receiver and Settings controls. Checked the 90-day window and recovery caveat against the policy.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
@@ -25,13 +25,13 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/privacy-policy.md",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "fd32abafa6fafa1f4c826f0ac400844b308b3947b68836f9c0df09531bdf2f07"
+          "revision": "6fe5da007ba589903255e4372e4f1ec00e7844d6",
+          "sha256": "0585ed388a52e0cc656989b068312924634b0f395f6fb950744c56aab24439cf"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/reference/usage-telemetry.md",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "e816747a82fe33876b7f57c2caa373eb12820317bd2acdd2d332071b16ac08e1"
+          "revision": "6fe5da007ba589903255e4372e4f1ec00e7844d6",
+          "sha256": "6f73d74dac6a409cc3984c2082f1efa2a1d30608bad382da2392a5488d884719"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/knowledge-store/memory-root.ts",
@@ -55,8 +55,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/privacy-inventory.ts",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "d1aeb5d8809a1047d773ca40e101546ba43f7de360332e8ba387fedcf9552e68"
+          "revision": "6fe5da007ba589903255e4372e4f1ec00e7844d6",
+          "sha256": "dfd987534693a4da2032425e380cbedad225a395392cc19b0618b5d263a51546"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/telemetry-local-state.ts",
@@ -65,8 +65,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/telemetry-publisher-service.ts",
-          "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
-          "sha256": "6ff38710b545d95452fb35d983fc750e62d20a2b5af231ac74e2eaa6ab3b9e49"
+          "revision": "6fe5da007ba589903255e4372e4f1ec00e7844d6",
+          "sha256": "035d2f4caaf4a4d7da199331276a4b5ead1781ecf218844923258ccea3187c75"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/knowledge-store/memory-review.ts",
@@ -77,19 +77,34 @@
           "url": "https://github.com/kontourai/station/blob/main/src-server/knowledge-store/memory-brief-provider.ts",
           "revision": "0b17e67ab1bb2bc7c171d2f6c48a92164a1bae87",
           "sha256": "c4fc999a9c7eb7310e1bd606d9f12ff3f25a0303594507ad564e08c4c7aee936"
+        },
+        {
+          "url": "https://github.com/kontourai/station/blob/main/src-server/services/installation-analytics.ts",
+          "revision": "6fe5da007ba589903255e4372e4f1ec00e7844d6",
+          "sha256": "25f06d97f1a19ac68b4dbd3219e626481e52655d66bf39e9139749af68479bad"
+        },
+        {
+          "url": "https://github.com/kontourai/station/blob/main/deploy/telemetry-worker/src/installation-store.ts",
+          "revision": "6fe5da007ba589903255e4372e4f1ec00e7844d6",
+          "sha256": "4b0935f192ca6a2b133b6ab17bead79b8821a82639591e29c5c51de50c3472ec"
+        },
+        {
+          "url": "https://github.com/kontourai/station/blob/main/src-ui/src/views/settings/InstallationAnalytics.tsx",
+          "revision": "6fe5da007ba589903255e4372e4f1ec00e7844d6",
+          "sha256": "ce662e179cfda516f1f07d22f636643f525bb25744c77d9e23c46ac19653b682"
         }
       ],
       "outputs": [
         {
           "path": "src/pages/privacy/station.astro",
-          "sha256": "1d424e9529b35dd34a6adeb1f3b7a0fb2b398d52de026a29e6ca9054f4023056"
+          "sha256": "e7a7302e63ed90452de233247e7e8ff6a0e89069820eee66c3e78fd29846b889"
         }
       ]
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-15T19:37:47.572Z",
-      "note": "Checked pairing, device naming, chat setup, plugin opt-in and Project invitations against the new guides. Clarified lesson access and updater scope. The server installers retain the Nightly commands with the revised manifest support. Linux desktop availability depends on uploaded packages. DEB and RPM users install a newer package to update.",
+      "reviewedAt": "2026-12-16T01:48:12.159Z",
+      "note": "The guide adds history search for chats linked to pull requests. Checked that the published installation, pairing and Project collaboration guidance remains accurate.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -134,8 +149,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "a7469d01147fb99035716136819a155e74acc53b",
-          "sha256": "89fe0d4e0e6722dcd5947a8d22590bd609ecba624d89578d7b560efc295b756a"
+          "revision": "6fe5da007ba589903255e4372e4f1ec00e7844d6",
+          "sha256": "267c52d35d09c632bdc12d93718f8300240787dc6a3fedad5450d516a6cf1047"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.ps1",

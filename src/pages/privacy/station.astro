@@ -8,10 +8,20 @@ import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
 import Section from '@/components/Section.astro';
 import Eyebrow from '@/components/Eyebrow.astro';
+import stationReview from '@/data/station-source-review.json';
 
-const updated = '15 December 2026';
-const inventoryFingerprint = 'fd32abafa6fafa1f';
-const policyCommit = 'cecfe4bbcad2822ca17888d565b1fc67762cdff1';
+const privacy = stationReview.reviews.find(review => review.id === 'station-public-privacy');
+const policy = privacy?.inputs.find(input =>
+  'url' in input && input.url === 'https://github.com/kontourai/station/blob/main/docs/privacy-policy.md'
+);
+if (!privacy || !policy || !('revision' in policy) || !policy.revision) {
+  throw new Error('Missing reviewed Station privacy policy');
+}
+const updated = new Date(privacy.reviewedAt).toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+const inventoryFingerprint = policy.sha256.slice(0, 16);
+const policyCommit = policy.revision;
 const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/docs/privacy-policy.md`;
 ---
 
@@ -29,8 +39,9 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         Station runs on hardware you or your operator control. The short version:
         networked features send data according to their configuration,
         registration, and use. Built-in usage telemetry preselects Lite on first
-        run but sends nothing until you confirm a choice; desktop builds also
-        check their release feed. This page summarizes the declared inventory and known gaps.
+        run and waits for your choice. Linking daily reports requires separate
+        consent. Desktop builds with an updater check their release feed.
+        This page summarizes the declared inventory and known gaps.
       </p>
       <p class="fine privacy-updated">Last updated {updated} · Kontour AI LLC</p>
     </div>
@@ -45,8 +56,9 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         Accounts are optional. Full product-usage telemetry uses a
         publisher-specific monthly pseudonym derived from a random installation
         secret, not an account. Built-in Lite aggregates carry no installation
-        identifier. Station
-        uses the Kontour push gateway only for a phone you register, and the
+        identifier. The optional Installation analytics preview uses a separate
+        code to link days for the same Station. Station uses the Kontour push
+        gateway only for a phone you register, and the
         gateway forwards what it relays sealed, without the key to open it.
       </p>
       <p class="body measure">
@@ -129,6 +141,34 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         it leaves the queue, not for each retry. Inspect the ledger in Settings →
         Privacy & sharing under What was sent, or with Station's telemetry
         outbox command.
+      </p>
+
+      <h3 class="privacy-h3">Installation analytics preview</h3>
+      <p class="body measure">
+        On supported personal builds, Installation analytics is off by default.
+        Turn it on under Settings → Advanced → Feature previews, confirm Lite
+        for Kontour, then choose <strong>Agree and share linked reports</strong> under
+        Settings → Privacy & sharing → Advanced to enroll. Only agree if you can
+        consent for everyone using this Station. While active, these reports
+        replace the daily Lite report to Kontour. Other destinations keep their
+        own settings.
+      </p>
+      <p class="body measure">
+        A random code links daily reports across restarts and upgrades. Each
+        report includes a random event ID, the UTC day, an enrollment flag,
+        your chosen usage group, operating system, release channel, base version
+        and counts of completed, failed and aborted turns. Reports exclude
+        prompts, paths, device names and credentials. The receiver can see
+        network metadata.
+      </p>
+      <p class="body measure">
+        Kontour keeps up to 90 UTC days of activity, including today. In the
+        same settings, <strong>Stop linked reports</strong> clears pending reports
+        and restores your previous sharing choice. <strong>Delete linked reports</strong> also
+        requests deletion of live reports. Keep your Station home and its
+        private deletion secret until deletion succeeds. If offline, try again
+        when connected. Cloudflare recovery history may persist for up to 30
+        more days.
       </p>
 
       <h3 class="privacy-h3">Plugin publisher analytics</h3>
