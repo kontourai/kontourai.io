@@ -133,8 +133,8 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-16T22:56:18.402Z",
-      "note": "Checked the optional Notifications inbox, scoped Knowledge search and paired Station decisions against the homepage, developer and early access pages. Existing pairing and sharing instructions still apply. The offline Project Board package and starter example do not change the plugin SDK instructions or imply that every plugin installs offline. The Orbit rename leaves plugin template discovery and enrollment unchanged.",
+      "reviewedAt": "2026-12-17T03:18:33.101Z",
+      "note": "Checked the optional Notifications inbox, scoped Knowledge search and paired Station decisions against the homepage, developer and early access pages. Existing pairing and sharing instructions still apply. The offline Project Board package and starter example do not change the plugin SDK instructions or imply that every plugin installs offline. The Orbit rename leaves plugin template discovery and enrollment unchanged. Reviewed desktop app recovery against the home, developer and early access pages. The desktop needs its local route to load installed app code. None of these pages promise that an HTTPS fallback can load those apps. The plugin SDK and phone pairing instructions still apply.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -164,8 +164,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/plugins.md",
-          "revision": "fe52dc47fb0d80d9e134c30bd03560009bc82c6b",
-          "sha256": "af2375683443ecb148a0eb6e0a6e75c4419b4bfbbaa55a97651f9271f9d50654"
+          "revision": "d3352e502910499d286e1079ab835c1b3589990e",
+          "sha256": "01ecd9d12c07827f325815886def6e4f7741475af5272644b56ffd8a39e54538"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/release-channel-ports.md",
