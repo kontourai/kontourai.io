@@ -4,8 +4,8 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-16T22:56:18.347Z",
-      "note": "Reviewed the browser permission check, both ways to unsubscribe and the risk of a remaining registration. Checked search model use, private corrections and downloaded skill copies against the Knowledge guide and memory review code. A permitted reply on a paired Station does not grant Project access. The Orbit rename keeps the same exclusion from automatic memory proposals.",
+      "reviewedAt": "2026-12-17T05:14:48.624Z",
+      "note": "Compared text search, model-based search and the new retrieval benchmarks with the Knowledge disclosure. Text search reads source files directly. Ranking changes and benchmark instructions leave the documented transfer of queries and indexed chunks to configured providers unchanged.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
@@ -120,8 +120,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/knowledge.md",
-          "revision": "fe52dc47fb0d80d9e134c30bd03560009bc82c6b",
-          "sha256": "ff4d5e0b0403757201e009c8251142cee79ba52ceec576270c50d49ef5bf9a9c"
+          "revision": "a826029785d88259c8f11a56a6bb28b3fdf75003",
+          "sha256": "19ba0c72fb83f633dd7be11589eb795038723f2bae5a5fa923cc557672214edd"
         }
       ],
       "outputs": [
