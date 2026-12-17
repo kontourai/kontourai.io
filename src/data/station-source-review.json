@@ -4,14 +4,14 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-17T05:14:48.624Z",
-      "note": "Compared text search, model-based search and the new retrieval benchmarks with the Knowledge disclosure. Text search reads source files directly. Ranking changes and benchmark instructions leave the documented transfer of queries and indexed chunks to configured providers unchanged.",
+      "reviewedAt": "2026-12-17T06:46:11.867Z",
+      "note": "Compared the voice call changes with the disclosure. The microphone level meter runs on the device and the selected services still handle recognition and playback. The paired device check for plugin recovery reads two flags and grants no new access.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
-          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
-          "sha256": "24fd3c651d76072d1b65304fe168eb7e904096ad44645cb453b0cc5ad578807d"
+          "revision": "3cdbc43ef9dfc76f143fb074e6e557b9a4e67673",
+          "sha256": "1404371794a401adc81c5c3b66fcbd937d0e6c4ed617656b0a08e0052ff91809"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/monitoring.md",
@@ -100,13 +100,13 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/local-speech.md",
-          "revision": "5fc2f15765eddd30ae19b2617d78db5247024152",
-          "sha256": "b3e5f72a7b87688937ed5a01974eb3191a6982957eea9cc19e40e976158a1687"
+          "revision": "3cdbc43ef9dfc76f143fb074e6e557b9a4e67673",
+          "sha256": "27f713ff40f74414a4fc928e4f72dc13dd062ae79a3d250c99c4c73ecc17f685"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-ui/src/components/voice/ChatVoiceCall.tsx",
-          "revision": "5fc2f15765eddd30ae19b2617d78db5247024152",
-          "sha256": "523118762a50ff3377fd9653d8fade4b3c2208584236d4826979a428d4134638"
+          "revision": "3cdbc43ef9dfc76f143fb074e6e557b9a4e67673",
+          "sha256": "81d527985bd9b6dbb2300ad795c897482298c73d97f305f432a032f2cfb33939"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/projects/task-room-shared-service.ts",
@@ -133,8 +133,8 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-17T03:18:33.101Z",
-      "note": "Checked the optional Notifications inbox, scoped Knowledge search and paired Station decisions against the homepage, developer and early access pages. Existing pairing and sharing instructions still apply. The offline Project Board package and starter example do not change the plugin SDK instructions or imply that every plugin installs offline. The Orbit rename leaves plugin template discovery and enrollment unchanged. Reviewed desktop app recovery against the home, developer and early access pages. The desktop needs its local route to load installed app code. None of these pages promise that an HTTPS fallback can load those apps. The plugin SDK and phone pairing instructions still apply.",
+      "reviewedAt": "2026-12-17T06:46:11.867Z",
+      "note": "Checked the optional tracker actions, device check for plugin recovery and separate server download in the app-only preview. The published setup, pairing and Nightly installation guidance still applies.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -144,13 +144,13 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/connections.md",
-          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
-          "sha256": "d2854d5ce9b3ad55eeef3bfcf6c8b07e6b0cf5e37f4cc87989b017928b2fa3bc"
+          "revision": "3cdbc43ef9dfc76f143fb074e6e557b9a4e67673",
+          "sha256": "4392c82b90cf199ae465830e6bfb02c89da9e30aa7182b2400c7a067fbfd3584"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
-          "revision": "885be9bd2b0009235330e4db49accd6bbcf4c72a",
-          "sha256": "24fd3c651d76072d1b65304fe168eb7e904096ad44645cb453b0cc5ad578807d"
+          "revision": "3cdbc43ef9dfc76f143fb074e6e557b9a4e67673",
+          "sha256": "1404371794a401adc81c5c3b66fcbd937d0e6c4ed617656b0a08e0052ff91809"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/machine-relationships.md",
@@ -159,8 +159,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/nightly.md",
-          "revision": "a7469d01147fb99035716136819a155e74acc53b",
-          "sha256": "3a49c94a605167e0aa8adcbae0dcf5279e358b57a3c0abbcac484c9261e390e9"
+          "revision": "3cdbc43ef9dfc76f143fb074e6e557b9a4e67673",
+          "sha256": "65b56c0af5e85f69d43e266fabbb507825450b6f77d14980cb73d2a7c93606b0"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/plugins.md",
@@ -179,8 +179,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "c902ded4f1998a5b1997b6f2845d1987cf45bf0f",
-          "sha256": "5eea44c5a56c88a7fab14d9de38300f88a67db18ade7b98ae327c0b8a1390a2a"
+          "revision": "3cdbc43ef9dfc76f143fb074e6e557b9a4e67673",
+          "sha256": "dce95ea5f903151dbebcf37962c034b6a7f91889e66788088e80f508d6db37e0"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.ps1",
