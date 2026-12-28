@@ -1,9 +1,25 @@
 ---
 const stages = [
-  { label: 'Capture', tools: 'Forage · Lookout', title: 'A fee changes.', text: 'Keep a snapshot of the source. Compare it with the last one so you know which page needs another look.', sample: 'Annual permit fee', before: '$40', after: '$45' },
-  { label: 'Extract', tools: 'Traverse', title: 'Find the exact line.', text: 'Keep the proposed amount beside the words it came from. A matching quote can still refer to the wrong fee.', sample: '“Annual permit fee', after: '$45”' },
-  { label: 'Review', tools: 'Survey', title: 'Check the proposal.', text: 'A reviewer checks the fee, currency and term against the source. If the term is unclear, leave the decision open.', sample: 'Annual · USD', after: '$45 approved' },
-  { label: 'Export', tools: 'Surface · Hachure', title: 'Keep the evidence.', text: 'Export the reviewed record. Use Surface to check the structure of a Hachure Trust Bundle. A valid format cannot establish that the fee is correct.', sample: 'Source + decision', after: '$45' },
+  {
+    label: 'Capture', tools: 'Forage · Lookout', title: 'Spot the changed line.',
+    text: 'Save a fresh snapshot of the notice and compare it with the last one.',
+    fee: 'Changed', grace: 'Unchanged',
+  },
+  {
+    label: 'Extract', tools: 'Traverse', title: 'Pull the exact quote.',
+    text: 'Pair the proposed $45 fee with its exact quote from the prepared notice.',
+    fee: 'Proposed', grace: 'Unchanged',
+  },
+  {
+    label: 'Review', tools: 'Survey', title: 'Review one change.',
+    text: 'A reviewer checks the $45 fee against the notice text and records a fresh decision.',
+    fee: 'Approved', grace: 'Prior approval kept',
+  },
+  {
+    label: 'Export', tools: 'Surface · Hachure', title: 'Export the updated fee.',
+    text: 'Write a validated Hachure Trust Bundle for the newly reviewed $45 fee and its source line. A valid format cannot establish that the fee is correct.',
+    fee: 'In new bundle', grace: 'In earlier export',
+  },
 ];
 ---
 <fieldset class="walk">
@@ -17,9 +33,15 @@ const stages = [
     ))}
   </div>
   <div aria-live="polite">
-    {stages.map(({ tools, title, text, sample, before, after }, i) => (
+    {stages.map(({ tools, title, text, fee, grace }, i) => (
       <div class="frame" id={'stage-' + i}>
-        <div class="paper">{sample} <strong>{before && <del>{before}</del>} {after}</strong></div>
+        <div class="paper">
+          <div>
+            <span>{i === 1 ? '“Annual permit fee $45”' : <>Annual permit fee {i === 0 && <del>$40</del>} $45</>}</span>
+            <strong>{fee}</strong>
+          </div>
+          <div><span>Grace period · 30 days</span><strong>{grace}</strong></div>
+        </div>
         <p class="package">{tools}</p>
         <h3>{title}</h3>
         <p class="body">{text}</p>
@@ -40,8 +62,11 @@ const stages = [
   .frame { display: none; }
   .walk:has([value="Capture"]:checked) #stage-0, .walk:has([value="Extract"]:checked) #stage-1,
   .walk:has([value="Review"]:checked) #stage-2, .walk:has([value="Export"]:checked) #stage-3 { display: block; }
-  .paper { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; padding: 1.15rem; margin: 1.5rem 0; background: var(--color-ink-1); border-left: 3px solid var(--color-cobalt-2); }
-  .paper strong { font-family: var(--font-mono); color: var(--color-gold-2); }
+  .paper { padding: 1rem; margin: 1.5rem 0; background: var(--color-ink-1); border-left: 3px solid var(--color-cobalt-2); }
+  .paper > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem .75rem; }
+  .paper > div + div { border-top: 1px solid var(--color-edge-2); margin-top: .75rem; padding-top: .75rem; color: var(--color-chalk-2); }
+  .paper strong { font: 500 .8rem/1.4 var(--font-mono); }
+  .paper > div:first-child strong { color: var(--color-gold-2); }
   del { color: var(--color-chalk-2); margin-right: .5rem; }
   h3 { font: 500 1.6rem/1.25 var(--font-display); margin: .45rem 0; }
   @media (prefers-reduced-motion: no-preference) {

@@ -15,7 +15,9 @@ test("Kontour leads with a real Station capture, Nightly setup and scoped sharin
   await page.goto("/");
   const hero = page.locator(".launch");
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-  await expect(hero.getByRole("heading")).toHaveText("Useful tools for AI work. Shared foundations.");
+  await expect(hero.getByRole("heading")).toHaveText("Check the work before you keep it.");
+  await expect(hero.locator(".lead")).toContainText("Claude Code or Codex in Station");
+  await expect(hero.locator(".lead")).toContainText("in Fieldwork with the exact source quote");
   await expect(hero.locator("a.btn-primary")).toHaveAttribute("href", "https://station.kontourai.io/#install");
   await expect(hero.locator("a.btn-ghost")).toHaveAttribute("href", "#tools");
   await expect(page.locator('[data-umami-event="home-station-tour"]')).toHaveAttribute("href", "https://station.kontourai.io/#workspace");
@@ -55,10 +57,16 @@ test("the example works by keyboard without scripts or motion", async ({ browser
     await expect(example).toContainText("fictional permit notice");
     await expect(example).toContainText("You connect those separately");
     await example.getByRole("radio").first().focus();
-    for (const title of ["A fee changes.", "Find the exact line.", "Check the proposal.", "Keep the evidence."]) {
+    for (const title of ["Spot the changed line.", "Pull the exact quote.", "Review one change.", "Export the updated fee."]) {
       const frame = example.locator(".frame:visible");
       await expect(frame).toHaveCount(1);
       await expect(frame.locator("h3")).toHaveText(title);
+      await expect(frame.locator(".paper")).toContainText("$45");
+      await expect(frame.locator(".paper")).toContainText("30 days");
+      if (title === "Export the updated fee.") {
+        await expect(frame.locator(".paper > div").first()).toContainText("In new bundle");
+        await expect(frame.locator(".paper > div").last()).toContainText("In earlier export");
+      }
       await expect(frame).toHaveCSS("animation-name", "none");
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
       await page.keyboard.press("ArrowRight");
@@ -85,7 +93,7 @@ test("the launch page keeps one Station walkthrough and optional updates", async
   await expect(page.locator('[data-umami-event="footer-github"]')).toBeVisible();
   await expect(page.locator('[data-umami-event="footer-contact"]')).toBeVisible();
   await expect(page.locator('[data-umami-event="footer-contact"]')).toHaveAttribute("href", "/early-access/");
-  await expect(page.locator("p.footer__category")).toHaveText("Code with agents. Review the work.");
+  await expect(page.locator("p.footer__category")).toHaveText("Standalone apps and open-source packages for coding agents and source review.");
 
   // Guard against leaked build-process / internal copy regressing back in
   await expect(page.getByText("still shaping")).toHaveCount(0);
@@ -401,7 +409,7 @@ test("pages without a custom description fall back to the company default", asyn
   await page.goto("/404/");
 
   const defaultDescription =
-    "Kontour AI builds standalone apps and open-source packages for coding with agents, reviewing source data and checking work.";
+    "Kontour AI builds standalone apps and open-source packages for reviewing agent code diffs, checking extracted data against its source, and recording workflow checks.";
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", defaultDescription);
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", defaultDescription);
 
@@ -1066,7 +1074,7 @@ test("developers page links Station extensions, engine and kits to the proof cha
   await devSummary.click();
   await expect(page.locator('[data-umami-event="nav-developers"]')).toHaveAttribute("aria-current", "page");
   await devSummary.click();
-  await expect(page.getByRole("heading", { name: "Build with Kontour packages and apps." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Put the same checks in your own workflow." })).toBeVisible();
 
   await expect(page.getByText("Six products. One job.")).toHaveCount(0);
   await expect(page.getByLabel("Kontour product relationship summary")).toHaveCount(0);
@@ -1303,7 +1311,7 @@ test("developers page keeps visual maps readable on mobile", async ({ page }) =>
   await page.setViewportSize({ width: 390, height: 1200 });
   await page.goto("/developers/");
 
-  await expect(page.getByRole("heading", { name: "Build with Kontour packages and apps." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Put the same checks in your own workflow." })).toBeVisible();
   await expect(page.getByLabel("What produces a Kontour receipt, layer by layer")).toBeVisible();
   await expect(page.locator(".ownership-map")).toHaveCSS("display", "grid");
 
