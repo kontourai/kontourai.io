@@ -38,8 +38,8 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
       <p class="lead measure privacy-lead">
         Station runs on hardware you or your operator control. The short version:
         networked features send data according to their configuration,
-        registration, and use. Built-in usage telemetry preselects Lite on first
-        run and waits for your choice. Linking daily reports requires separate
+        registration, and use. Usage reporting starts only after a choice.
+        Nothing is preselected. Linking daily reports requires separate
         consent. Desktop builds with an updater check their release feed.
         This page summarizes the declared inventory and known gaps.
       </p>
@@ -90,6 +90,20 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         endpoint for the read. Each account starts with this off.
       </p>
 
+      <h3 class="privacy-h3">Messages, files and photos</h3>
+      <p class="body measure">
+        Station keeps agent chats. Room and channel posts identify their author.
+        Other members can read them, and an agent asked there receives them as context.
+        Files sent to an agent also reach its engine or provider. Files, photos and
+        videos stay with the message or library they belong to. Deleting a Project
+        removes its library and channels but keeps Tasks, chats and their files.
+        Operators can set an inactivity limit for chat files only.
+      </p>
+      <p class="body measure">
+        Use HTTPS on a trusted network. Android permits plain HTTP and iOS allows it
+        on local networks. Authentication alone does not encrypt that connection.
+      </p>
+
       <h3 class="privacy-h3">Desktop updates</h3>
       <p class="body measure">
         A desktop build that includes an updater contacts its configured release
@@ -99,12 +113,11 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
 
       <h3 class="privacy-h3">Product-usage telemetry</h3>
       <p class="body measure">
-        Built-in telemetry has independent Off, Lite, and Full choices for each
-        publisher. A new install preselects Lite, and Off is one choice away.
-        Nothing is sent until a choice is confirmed: in the first-run card, in
-        Settings → Privacy & sharing, or with station telemetry confirm.
-        Closing the card decides nothing. Lite then sends identifier-free daily
-        aggregates for the completed previous UTC day, only for days with
+        Choose Send nothing, Daily report or Detailed for each receiver under
+        Settings → Privacy & sharing → Usage numbers. These correspond to Off,
+        Lite and Full. People who agreed when the daily report was called
+        anonymous are asked again. Reports wait for the new choice.
+        Lite sends daily aggregates for the completed previous UTC day, only for days with
         activity, at most once per day per publisher, with a configured
         destination. Aggregates include coarse token-use buckets for
         conversations run in Station; outside CLI use is excluded. Resume
@@ -113,6 +126,16 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         missing usage is not a measured zero.
       </p>
       <p class="body measure">
+        Daily reports can include public app IDs, setup progress, platform,
+        engine types and ranges for installation age, paired devices and token
+        use. A fresh random number identifies each report. Kontour sees the
+        network address and keeps a coded form for the day, with backups for up
+        to 30 days. Reports stay for up to 90 days including arrival day, with
+        up to 30 extra days in recovery history. Daily counts and randomized
+        weekly estimates are kept indefinitely. See the <a href="https://telemetry.kontourai.io/public/">public estimates</a>.
+      </p>
+      <p class="body measure">
+        Kontour’s official receiver does not accept Detailed reports.
         Full requires that publisher's current disclosure and destination
         acknowledgement. It sends versioned events with timestamps rounded to
         the UTC minute, inventory revision, allowlisted build details, startup
@@ -139,7 +162,7 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         feedback. A local payload ledger retains send outcomes and grouped
         drops for at most 30 days and 5 MiB. A Full batch is recorded once when
         it leaves the queue, not for each retry. Inspect the ledger in Settings →
-        Privacy & sharing under What was sent, or with Station's telemetry
+        Privacy & sharing under Usage numbers → Sent last, or with Station's telemetry
         outbox command.
       </p>
 
@@ -148,7 +171,7 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         On supported personal builds, Installation analytics is off by default.
         Turn it on under Settings → Advanced → Feature previews, confirm Lite
         for Kontour, then choose <strong>Agree and share linked reports</strong> under
-        Settings → Privacy & sharing → Advanced to enroll. Only agree if you can
+        Settings → Privacy & sharing → Usage numbers to enroll. Only agree if you can
         consent for everyone using this Station. While active, these reports
         replace the daily Lite report to Kontour. Other destinations keep their
         own settings.
@@ -201,9 +224,10 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         permits telemetry, and sends them to
         that endpoint, which is theirs, not ours. Station attaches its random
         installation hash, the operating-system type, and each instrument's
-        attributes. The OpenTelemetry SDK it pins also detects environment,
-        process, and host attributes by default, so what is actually exported
-        depends on those defaults and on the operator's configuration. Saved
+        attributes. Station disables automatic process and host detection. The service,
+        SDK and operator-defined OTEL_RESOURCE_ATTRIBUTES can still appear.
+        Traces can include route patterns, destination hosts and ports, agent and
+        tool names and token counts. Metrics can include model and plugin names. Saved
         collector changes take effect after restart. The random installation hash alone does not make the whole payload
         non-identifying: review what your configuration exports before pointing
         it anywhere.
@@ -262,7 +286,9 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
 
       <h3 class="privacy-h3">Voice</h3>
       <p class="body measure">
-        In a chat, the Station Voice preview uses the recognition and playback
+        Choose where dictation goes before recording. Options include your Station,
+        a browser service, a Speaches server or an extension. Off refuses recording
+        through built-in services. In a chat, the Station Voice preview uses the recognition and playback
         services you choose. Browser recognition and online voices may send
         audio or reply text to an external service. Station (local) transcribes
         recordings on your Station. The chat model and playback service can
@@ -321,6 +347,15 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         future pushes; it does not recall a message already sent or shown.
       </p>
 
+      <h3 class="privacy-h3">Push gateway records</h3>
+      <p class="body measure">
+        The gateway uses tokens and registration IDs without logging them or sealed content.
+        For iOS Live Activities it keeps a token hash and start count through the next UTC day,
+        and delivery channel metadata for 12 hours. It counts requests in one-minute windows.
+        Error logs can contain app IDs and counts. Cloudflare documents up to seven days
+        of log retention. Enabling Android push also creates a Firebase installation ID.
+      </p>
+
       <h3 class="privacy-h3">Notifications in a browser</h3>
       <p class="body measure">
         Browser push is separate from phone push, and it is off in Station's
@@ -342,6 +377,8 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
 
       <h3 class="privacy-h3">Sign-in, when accounts are on</h3>
       <p class="body measure">
+        Accounts can include a username and account ID. Email accounts require
+        a name and email address. An external sign-in provider can supply both.
         When an operator enables local accounts, Station stores account and
         session information for sign-in and recovery, which can include the IP
         address and user-agent of the request. If the operator also configures

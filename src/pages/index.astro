@@ -6,6 +6,8 @@ import Footer from '@/components/Footer.astro';
 import Section from '@/components/Section.astro';
 import Glow from '@/components/Glow.astro';
 import Eyebrow from '@/components/Eyebrow.astro';
+import SourceWalkthrough from '@/components/SourceWalkthrough.astro';
+import ProductMark from '@/components/ProductMark.astro';
 import Subscribe from '@/components/Subscribe.astro';
 import { assetCapture } from '@/lib/marketing-assets';
 import { workspace } from '@/lib/products';
@@ -15,8 +17,8 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
 ---
 
 <Layout
-  title="Station by Kontour AI · Open-source workspace for coding agents"
-  description="Run coding agents on your computer, continue a Task from a paired phone and review the changes in Station. Try the Nightly desktop app or server."
+  title="Kontour AI · Apps and tools for reviewing AI work"
+  description="Code with agents in Station, review source data in Fieldwork or build your own checks with Kontour’s open-source packages."
 >
   <Nav slot="header" active="home" />
 
@@ -24,17 +26,14 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
     <Glow accent="gold" position="top-center" />
     <div class="container container--hero launch">
       <div>
-        <Eyebrow accent="gold">Station by Kontour AI</Eyebrow>
-        <h1 class="display-xl">Your coding agents, <em>within reach.</em></h1>
-        <p class="lead">
-          Run Claude Code or Codex on your computer. Reply from a paired phone.
-          Review the diff in Station, an open-source coding workspace.
-        </p>
+        <Eyebrow accent="gold">Kontour AI</Eyebrow>
+        <h1 class="display-xl">Useful tools for AI work. <em>Shared foundations.</em></h1>
+        <p class="lead">Run coding agents in Station. Check extracted data against the original document in Fieldwork. Use the same open-source packages to build checks into your own workflow.</p>
         <div class="actions">
-          <a href={workspace.href + '#install'} class="btn-primary" data-umami-event="home-hero-station">Get Station Nightly →</a>
-          <a href={workspace.href + '#workspace'} class="btn-ghost" data-umami-event="home-station-tour">See the workspace</a>
+          <a href={workspace.href + '#install'} class="btn-primary" data-umami-event="home-hero-station">Start with Station →</a>
+          <a href="#tools" class="btn-ghost" data-umami-event="home-tools">Explore the tools</a>
         </div>
-        <p class="fine">Nightly is a testing channel. Check the downloads for your computer or run the server on macOS, Windows or Linux.</p>
+        <p class="fine">Station Nightly is a testing channel. No stable release is published yet.</p>
       </div>
       <figure class="product-shot station__shot">
         <svg class="terrain" viewBox="0 0 800 650" fill="none" aria-hidden="true">
@@ -53,10 +52,50 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
     </div>
   </Section>
 
-  <Section tone="alt" borderTop>
+  <Section id="tools" tone="alt" borderTop>
     <div class="container">
-      <Eyebrow accent="gold">In your repository</Eyebrow>
-      <h2 class="display-md">Try one small change.</h2>
+      <Eyebrow accent="gold">Where to start</Eyebrow>
+      <h2 class="display-md">Pick one tool for the job.</h2>
+      <div class="routes">
+        <article>
+          <ProductMark product="station" size={30} />
+          <h3>Code with Station</h3>
+          <p class="body">Run Claude Code or Codex on your computer, reply from a paired phone and review the diff.</p>
+          <a href="#station-start">Try a code change →</a>
+        </article>
+        <article>
+          <ProductMark product="fieldwork" size={30} />
+          <h3>Review in Fieldwork</h3>
+          <p class="body">Check each value beside its source line, record decisions and recheck changed documents.</p>
+          <a href="/fieldwork/" data-umami-event="home-fieldwork">Explore Fieldwork →</a>
+        </article>
+        <article>
+          <ProductMark product="flow-agents" size={30} />
+          <h3>Check a repository</h3>
+          <p class="body">Record workflow checks with <a href="/flow-agents/">Flow Agents</a>. Use <a href="/veritas/">Veritas</a> to see which repository standards a change meets.</p>
+          <a href="/developers/" data-umami-event="home-developers">Build with the packages →</a>
+        </article>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="example" borderTop>
+    <div class="container example">
+      <div>
+        <Eyebrow accent="gold">How the pieces fit</Eyebrow>
+        <h2 class="display-md">Trace one fee back to its source.</h2>
+        <p class="body">Follow a change from a document to a reviewed record. Fieldwork brings these packages together for local review.</p>
+        <p class="body">Want a release gate in <a href="/flow/">Flow</a> or a custom report in <a href="/console/">Console</a>? You connect those separately. Station runs independently.</p>
+        <a href="/receipts/" data-umami-event="home-receipts">Inspect real build receipts →</a>
+      </div>
+      <SourceWalkthrough />
+    </div>
+  </Section>
+
+  <Section id="station-start" tone="alt" borderTop>
+    <div class="container">
+      <Eyebrow accent="gold">Station walkthrough</Eyebrow>
+      <h2 class="display-md">Try one small code change.</h2>
       <ol class="steps">
         <li>
           <h3>Ask for the change</h3>
@@ -92,6 +131,7 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
       </div>
       <div class="actions">
         <a href="https://kontourai.github.io/station/docs/user/getting-started.html" class="btn-primary" data-umami-event="home-station-setup">Follow the quickstart →</a>
+        <a href={workspace.href + '#workspace'} class="btn-ghost" data-umami-event="home-station-tour">See the workspace</a>
         <a href={workspace.repo} class="btn-ghost" data-umami-event="home-hero-github">Station on GitHub</a>
       </div>
     </div>
@@ -99,7 +139,7 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
 
   <Section borderTop>
     <div class="container container--readable updates">
-      <h2 class="display-md">Follow Station’s development.</h2>
+      <h2 class="display-md">Get Station build updates.</h2>
       <p class="body">Get occasional emails about new builds. You can download Station without signing up.</p>
       <Subscribe source="home" cta="Get build updates" event="home-subscribe" />
       <p class="fine"><a href="/early-access/">Send feedback</a> · <a href="/privacy/">How we use your email</a></p>
@@ -109,6 +149,13 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
 </Layout>
 
 <style>
+  .routes, .example { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+  .routes { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2.5rem; }
+  .routes article { padding-top: 1.4rem; border-top: 1px solid var(--color-edge-2); }
+  .example { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: center; }
+  .example .body, .routes .body { margin-block: 1rem; }
+  .routes a, .example a { color: var(--color-gold-2); text-underline-offset: .22em; }
+  #tools, #station-start { scroll-margin-top: 56px; }
   .launch, .steps {
     display: grid;
     gap: clamp(2rem, 4vw, 4rem);
@@ -171,7 +218,7 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
   details .body { margin-top: 1rem; max-width: 75ch; }
   .updates .body { margin-block: 1rem 1.5rem; }
   @media (max-width: 900px) {
-    .launch, .steps { grid-template-columns: minmax(0, 1fr); }
+    .launch, .steps, .routes, .example { grid-template-columns: minmax(0, 1fr); }
     .launch .lead { max-width: 55ch; font-size: 1rem; }
     .launch .actions { margin-top: 1.25rem; }
     .launch .actions a { padding-inline: 0.8rem; font-size: 0.75rem; }

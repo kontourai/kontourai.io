@@ -4,12 +4,12 @@ import KontourMark from '@/components/KontourMark.astro';
 
 interface Props {
   active?: 'home' | 'developers' | ProductKey | KitKey | ApplicationKey;
-  /** Hide product links regardless of active page (teaser pages like home/early access). */
+  /** Hide product links regardless of active page (support and policy pages). */
   teaser?: boolean;
 }
 
 const { active, teaser } = Astro.props;
-const teaserNav = teaser || active === 'home';
+const teaserNav = Boolean(teaser);
 
 const github = { href: 'https://github.com/kontourai', label: 'GitHub', external: true, event: 'footer-github' };
 // Receipts is public proof-story evidence, not a product, so it appears in both
@@ -69,8 +69,8 @@ const links = teaserNav
            "Which mark": the wordmark where a symbol would repeat). */}
         <KontourMark mark="wordmark" height={24} />
       </a>
-      <p class="footer__tagline">We build Station.</p>
-      <p class="footer__tagline footer__category">An open-source workspace for coding agents.</p>
+      <p class="footer__tagline">Apps and open-source packages.</p>
+      <p class="footer__tagline footer__category">Code with agents. Review the work.</p>
       <p class="footer__legal">© 2026 Kontour AI LLC</p>
     </div>
 

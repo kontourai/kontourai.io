@@ -54,8 +54,8 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.develope
 ---
 
 <Layout
-  title="Build on Station · Kontour AI for developers"
-  description="Create a Station plugin, connect to your server with the CLI or use the HTTP API. Explore Kontour’s developer tools and technical examples."
+  title="Kontour AI for developers · Packages and apps"
+  description="Explore Kontour’s npm packages, the open Hachure format, Fieldwork, Flow Agents and Station’s plugin SDK, CLI and HTTP API."
 >
   <Nav slot="header" active="developers" />
 
@@ -63,21 +63,25 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.develope
     <Glow accent="gold" position="top-right" />
     <div class="container dev-hero">
       <Eyebrow gap="sm" accent="gold">Kontour for developers</Eyebrow>
-      <h1 class="product-title animate-fade-up">Build on Station</h1>
+      <h1 class="product-title animate-fade-up">Build with Kontour packages and apps.</h1>
       <p class="hero-copy hero-copy--wide animate-fade-up delay-200">
-        Add a pane to your workspace with the plugin SDK. To work outside the app,
-        connect to your Station server with the CLI or use the HTTP API.
+        Install a package for source snapshots, human review or workflow checks.
+        Extend Station with the plugin SDK, CLI or HTTP API.
       </p>
       <div class="hero-actions animate-fade-up delay-300">
-        <a href="https://github.com/kontourai/station/blob/main/docs/guides/build-your-first-plugin.md" class="btn-primary" data-umami-event="developers-first-plugin">Build a Station plugin →</a>
-        <a href="https://kontourai.github.io/station/docs/" class="btn-ghost" data-umami-event="developers-hero-station-docs">Station documentation</a>
+        <a href="#applications" class="btn-primary" data-umami-event="developers-browse">Browse apps and packages →</a>
+        <a href="#quickstart" class="btn-ghost">Check a receipt</a>
+      </div>
+      <div class="hero-actions">
+        <a href="https://github.com/kontourai/station/blob/main/docs/guides/build-your-first-plugin.md" data-umami-event="developers-first-plugin">Build a Station plugin</a>
+        <a href="https://kontourai.github.io/station/docs/" data-umami-event="developers-hero-station-docs">Station documentation</a>
       </div>
     </div>
   </Section>
 
   <Section id="applications" tone="alt" borderBottom>
     <div class="container">
-      <h2 class="display-md measure-lg">Application guides</h2>
+      <h2 class="display-md measure-lg">Standalone applications</h2>
       <p class="body measure applications-intro">
         Use Station to work on a code change. Use Fieldwork to review values
         extracted from documents and trace them back to their sources.
@@ -113,7 +117,7 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.develope
 
   <Section id="quickstart" borderBottom>
     <div class="container">
-      <Eyebrow gap="sm" accent="green">Optional developer tools</Eyebrow>
+      <Eyebrow gap="sm" accent="green">Hands-on check</Eyebrow>
       <h2 class="display-md measure-lg">Inspect a Flow Agents receipt</h2>
       <p class="body measure quickstart-intro">
         Use two validators, Surface and Hachure, to check the format of a sample receipt.
@@ -414,8 +418,7 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.develope
     margin: 0.8rem 0 2rem;
   }
 
-  /* One application ships today, so the card is constrained rather than
-     stretched across an auto-fill grid built for several. */
+  /* Keep the application descriptions readable on wide screens. */
   .application-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));

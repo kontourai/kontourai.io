@@ -32,9 +32,14 @@ for (const width of [360, 1280]) {
     await expect(page.getByRole('main')).toBeFocused();
     const links = page.locator('header.nav .nav__links');
     await expectReadableLinks(links);
-    const developers = links.getByRole('link', { name: 'Developers' });
+    const developers = links.locator('summary').filter({ hasText: 'Developers' });
     await expect(developers).toBeInViewport({ ratio: 1 });
     await developers.focus();
+    await page.keyboard.press('Enter');
+    const overview = links.getByRole('link', { name: 'Overview' });
+    await expect(overview).toBeInViewport();
+    await page.keyboard.press('Tab');
+    await expect(overview).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/developers\/$/);
     for (const menu of ['Tools', 'Developers']) {
