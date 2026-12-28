@@ -1,77 +1,28 @@
 ---
-const stages = [
-  {
-    label: 'Capture', tools: 'Forage · Lookout', title: 'Spot the changed line.',
-    text: 'Save a fresh snapshot of the notice and compare it with the last one.',
-    fee: 'Changed', grace: 'Unchanged',
-  },
-  {
-    label: 'Extract', tools: 'Traverse', title: 'Pull the exact quote.',
-    text: 'Pair the proposed $45 fee with its exact quote from the prepared notice.',
-    fee: 'Proposed', grace: 'Unchanged',
-  },
-  {
-    label: 'Review', tools: 'Survey', title: 'Review one change.',
-    text: 'A reviewer checks the $45 fee against the notice text and records a fresh decision.',
-    fee: 'Approved', grace: 'Prior approval kept',
-  },
-  {
-    label: 'Export', tools: 'Surface · Hachure', title: 'Export the updated fee.',
-    text: 'Write a validated Hachure Trust Bundle for the newly reviewed $45 fee and its source line. A valid format cannot establish that the fee is correct.',
-    fee: 'In new bundle', grace: 'In earlier export',
-  },
-];
+import run from '@/data/vendor-review.json';
+const [start, end] = run.fee.sourceLocator.slice(6).split('-').map(Number);
 ---
-<fieldset class="walk">
-  <legend>Illustration · fictional permit notice</legend>
-  <div class="rail">
-    {stages.map(({ label }, i) => (
-      <label>
-        <input type="radio" name="stage" value={label} checked={i === 0} aria-controls={'stage-' + i} />
-        <span>0{i+1}</span>{label}
-      </label>
-    ))}
-  </div>
-  <div aria-live="polite">
-    {stages.map(({ tools, title, text, fee, grace }, i) => (
-      <div class="frame" id={'stage-' + i}>
-        <div class="paper">
-          <div>
-            <span>{i === 1 ? '“Annual permit fee $45”' : <>Annual permit fee {i === 0 && <del>$40</del>} $45</>}</span>
-            <strong>{fee}</strong>
-          </div>
-          <div><span>Grace period · 30 days</span><strong>{grace}</strong></div>
-        </div>
-        <p class="package">{tools}</p>
-        <h3>{title}</h3>
-        <p class="body">{text}</p>
-      </div>
-    ))}
-  </div>
-</fieldset>
+<figure>
+  <figcaption>Fieldwork {run.version} · vendor-obligations</figcaption>
+  <blockquote>{run.source.slice(run.source.indexOf('Vendor:'), start)}<mark>{run.source.slice(start, end)}</mark>{run.source.slice(end, run.source.indexOf('Renewal posture:'))}</blockquote>
+  <p>{run.fee.sourceLocator} · {run.exported.length} of {run.proposalCount} fields exported</p>
+  <details>
+    <summary>Check the conflicting dates</summary>
+    <blockquote>{run.source.slice(run.source.indexOf('Open questions'))}</blockquote>
+  </details>
+  <details>
+    <summary>Inspect the export · exit {run.exitCode}</summary>
+    <pre>{JSON.stringify(run.summary, null, 2)}</pre>
+  </details>
+</figure>
 <style>
-  .walk { min-width: 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--color-edge-2); border-radius: 1rem; background: var(--color-ink); }
-  legend, .package, label span { color: var(--color-gold-2); font: 500 .78rem/1.6 var(--font-mono); }
-  legend { padding-inline: .5rem; }
-  .rail { display: grid; grid-template-columns: repeat(4, 1fr); }
-  label { position: relative; text-align: center; padding: .5rem 0 .9rem; cursor: pointer; color: var(--color-chalk-2); border-bottom: 2px solid var(--color-edge-2); font-size: clamp(.75rem, 1.4vw, .95rem); }
-  label span { display: block; color: inherit; }
-  input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-  label:has(:focus-visible) { outline: 2px solid var(--color-chalk); }
-  label:hover, label:has(:checked) { color: var(--color-gold-2); border-color: currentColor; }
-  .frame { display: none; }
-  .walk:has([value="Capture"]:checked) #stage-0, .walk:has([value="Extract"]:checked) #stage-1,
-  .walk:has([value="Review"]:checked) #stage-2, .walk:has([value="Export"]:checked) #stage-3 { display: block; }
-  .paper { padding: 1rem; margin: 1.5rem 0; background: var(--color-ink-1); border-left: 3px solid var(--color-cobalt-2); }
-  .paper > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem .75rem; }
-  .paper > div + div { border-top: 1px solid var(--color-edge-2); margin-top: .75rem; padding-top: .75rem; color: var(--color-chalk-2); }
-  .paper strong { font: 500 .8rem/1.4 var(--font-mono); }
-  .paper > div:first-child strong { color: var(--color-gold-2); }
-  del { color: var(--color-chalk-2); margin-right: .5rem; }
-  h3 { font: 500 1.6rem/1.25 var(--font-display); margin: .45rem 0; }
-  @media (prefers-reduced-motion: no-preference) {
-    .frame { animation: reveal .3s ease-out; }
-    @keyframes reveal { from { opacity: 0; transform: translateY(.45rem); } }
-  }
-  @supports not selector(:has(*)) { .rail { display: none; } .frame { display: block; } }
+  figure { margin:0; min-width:0; padding:clamp(1rem,3vw,2rem); border:1px solid var(--color-edge-2); border-radius:12px; background:var(--color-ink-1); }
+  figcaption,p,pre { font: .8rem/1.65 var(--font-mono); color:var(--color-chalk-2); overflow-wrap:anywhere; }
+  p { margin-bottom:1.5rem; }
+  blockquote,pre { margin:1rem 0; white-space:pre-wrap; }
+  blockquote { font:1.05rem/1.85 var(--font-mono); overflow-wrap:anywhere; }
+  mark { color:var(--color-gold-2); background:color-mix(in srgb,currentColor 12%,transparent); }
+  details { border-top:1px solid var(--color-edge-2); }
+  summary { padding:1rem 0; cursor:pointer; }
+  details blockquote { font:inherit; color:var(--color-chalk-2); }
 </style>

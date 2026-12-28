@@ -54,23 +54,17 @@ test("the example works by keyboard without scripts or motion", async ({ browser
   try {
     await page.goto("/#example");
     const example = page.locator("#example");
-    await expect(example).toContainText("fictional permit notice");
-    await expect(example).toContainText("You connect those separately");
-    await example.getByRole("radio").first().focus();
-    for (const title of ["Spot the changed line.", "Pull the exact quote.", "Review one change.", "Export the updated fee."]) {
-      const frame = example.locator(".frame:visible");
-      await expect(frame).toHaveCount(1);
-      await expect(frame.locator("h3")).toHaveText(title);
-      await expect(frame.locator(".paper")).toContainText("$45");
-      await expect(frame.locator(".paper")).toContainText("30 days");
-      if (title === "Export the updated fee.") {
-        await expect(frame.locator(".paper > div").first()).toContainText("In new bundle");
-        await expect(frame.locator(".paper > div").last()).toContainText("In earlier export");
-      }
-      await expect(frame).toHaveCSS("animation-name", "none");
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
-      await page.keyboard.press("ArrowRight");
+    await expect(example).toContainText("fictional vendor brief");
+    await expect(example.locator("mark")).toHaveText("Annual renewal fee USD: 48000");
+    for (const control of await example.locator("summary").all()) {
+      await control.focus();
+      await page.keyboard.press("Enter");
     }
+    await expect(example.locator("details blockquote")).toContainText("2027-05-15");
+    const output = JSON.parse(await example.locator("pre").innerText());
+    expect(output.complete).toBe(false);
+    expect(output.excluded.map(row => row.fieldPath)).toEqual(["renewal.date", "security.assurance"]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   } finally { await page.close(); }
 });
 
@@ -945,7 +939,7 @@ test("launch pages have a direct developer link and technical pages retain the c
       expect(items, path).toEqual(["nav-station", "nav-developers", "nav-github"]);
       await expect(page.locator('a[href="/flow/"], a[href="/flow-agents/"], a[href="/fieldwork/"]')).toHaveCount(0);
     } else {
-      expect(items, path).toEqual(["nav-station", "nav-products-menu", "nav-developers-menu", "nav-receipts", "nav-github"]);
+      expect(items, path).toEqual(["nav-products-menu", "nav-developers-menu", "nav-proof-menu", "nav-github", "nav-install"]);
     }
     // Exactly one thing may claim to be the current page, and only when the
     // header actually contains an entry for it.
@@ -958,7 +952,8 @@ test("a page under a menu highlights the menu without claiming to be its overvie
   // /writing/ borrowed active="developers" to light the menu, which also made
   // the Overview item announce aria-current="page" on a page that is not it.
   await page.goto("/writing/");
-  await expect(page.locator('[data-umami-event="nav-developers-menu"]')).toHaveClass(
+  await expect(page.locator('[data-umami-event="nav-writing"]')).toHaveAttribute("aria-current", "page");
+  await expect(page.locator('[data-umami-event="nav-proof-menu"]')).toHaveClass(
     /nav-dropdown__summary--active/,
   );
   await expect(page.locator('[data-umami-event="nav-developers"]')).not.toHaveAttribute(
@@ -1192,9 +1187,7 @@ test("developers page links Station extensions, engine and kits to the proof cha
   await expect(page.getByText("Trust Verify")).toHaveCount(0);
   await expect(page.getByText("Build, Test & Validate")).toBeVisible();
 
-  // Nav: two menus split by what the reader wants — Products holds the three
-  // things you install and run (engine, app, operating view) plus the kits that
-  // run on the engine; Developers holds the open format and the parts.
+  // The first menu groups products by the work visitors can do.
   const productsSummary = page.locator('[data-umami-event="nav-products-menu"]');
   await expect(productsSummary).toBeVisible();
   await expect(devSummary).toBeVisible();
@@ -1215,20 +1208,16 @@ test("developers page links Station extensions, engine and kits to the proof cha
       return !!el && (el === link || link.contains(el));
     }, event);
   await productsSummary.click();
-  // The shopfront: engine, the finished app, and the operating view, each
-  // carrying its own mark, with the kits filed under the engine that runs them.
-  for (const event of ["nav-station", "nav-flow-agents", "nav-fieldwork", "nav-console", "nav-builder-kit", "nav-knowledge-kit"]) {
+  for (const event of ["nav-station", "nav-flow-agents", "nav-fieldwork", "nav-console"]) {
     expect(await hitTest(event), `${event} is not hit-testable inside the Products panel`).toBe(true);
   }
   // Station leads the shopfront and links out to its own site.
-  await expect(page.locator('.nav__links > .nav-link--product').first()).toHaveAttribute("data-umami-event", "nav-station");
+  await expect(page.locator('[data-menu="products"] .entries a').first()).toHaveAttribute("data-umami-event", "nav-station");
   await expect(page.locator('[data-umami-event="nav-station"]')).toHaveAttribute("href", "https://station.kontourai.io/");
   await expect(page.locator('[data-umami-event="nav-station"] svg')).toHaveCount(1);
   await expect(page.locator('[data-umami-event="nav-fieldwork"]')).toHaveAttribute("href", "/fieldwork/");
   await expect(page.locator('[data-umami-event="nav-console"]')).toHaveAttribute("href", "/console/");
   await expect(page.locator('[data-umami-event="nav-flow-agents"]')).toHaveAttribute("href", "/flow-agents/");
-  // The engine→kits relationship survives the regrouping in the group label.
-  await expect(page.getByText("Kits that run on Flow Agents")).toBeVisible();
   // Every Products entry carries a mark, including the two new ones.
   const productsMarks = await page
     .locator('.nav-dropdown__panel [data-umami-event="nav-fieldwork"] svg, .nav-dropdown__panel [data-umami-event="nav-console"] svg, .nav-dropdown__panel [data-umami-event="nav-flow-agents"] svg')
@@ -1237,7 +1226,8 @@ test("developers page links Station extensions, engine and kits to the proof cha
   await productsSummary.click();
 
   await devSummary.click();
-  expect(await hitTest("nav-surface")).toBe(true);
+  await expect(page.locator('header.nav').getByText('Flow Agents kits')).toBeVisible();
+  for (const item of ["nav-surface", "nav-builder-kit", "nav-knowledge-kit"]) expect(await hitTest(item)).toBe(true);
   // Hachure moved into the Developers menu with a mark of its own; the
   // Applications group is gone from here because Fieldwork is a Product now.
   expect(await hitTest("nav-hachure")).toBe(true);
@@ -1894,12 +1884,10 @@ test("freshness pass keeps current claims distinct from frozen demonstrations", 
   await expect(page.getByText("Real output captured from").filter({ hasText: "@kontourai/survey 2.2.2" })).toBeVisible();
 
   await page.goto("/fieldwork/");
-  // Quickstart re-captured against 0.15.0 (same run id and proposal count);
-  // the export panel keeps its 0.4.0 output, labelled, with the 0.11 change named.
-  await expect(page.getByText("Output above was captured from the published").filter({ hasText: "0.15.0" })).toBeVisible();
-  await expect(page.locator("pre.code").filter({ hasText: "@kontourai/fieldwork@0.15.0" })).toHaveCount(1);
-  await expect(page.getByText("export with one row still open · fieldwork 0.4.0")).toBeVisible();
-  await expect(page.getByText("lists the open row under").first()).toBeVisible();
+  await expect(page.getByText("Output above was captured from the published").filter({ hasText: "0.15.2" })).toBeVisible();
+  await expect(page.locator("pre.code").filter({ hasText: "@kontourai/fieldwork@0.15.2" })).toHaveCount(1);
+  await expect(page.getByText("export with two open fields · fieldwork 0.15.2")).toBeVisible();
+  await expect(page.getByText("marked the export incomplete")).toBeVisible();
   await expect(page.getByText("A check receipt records an observation at that time")).toBeVisible();
   await expect(page.getByText("it does not renew a review or keep the source continuously current.")).toBeVisible();
 
@@ -2038,4 +2026,27 @@ test("secondary pages connect readers to the task they came for", async ({page})
   await expect(page.locator('[data-umami-event="trust-cta-early-access"]')).toHaveText("Ask about your setup →");
   await page.goto("/receipts/");
   await expect(page.locator('[data-umami-event="receipts-next-developers"]')).toHaveText("Browse apps and packages");
+});
+
+test("published sample agrees with the fee locator and source digest", async () => {
+  const { createHash } = await import("node:crypto");
+  const run = JSON.parse(await readFile("src/data/vendor-review.json", "utf8"));
+  const [start, end] = run.fee.sourceLocator.slice(6).split("-").map(Number);
+  expect(run.source.slice(start, end)).toBe(run.fee.excerptOrSummary);
+  expect("sha256:" + createHash("sha256").update(run.source).digest("hex")).toBe(run.fee.integrityRef);
+  expect(run.exported).toContain("commercial.annualFeeUsd");
+  expect(new Set([...run.exported, ...run.summary.excluded.map(row => row.fieldPath)]).size).toBe(run.proposalCount);
+});
+
+test("mobile menu keeps proof reachable and returns focus on Escape", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.goto("/");
+  const proof = page.locator('[data-umami-event="nav-proof-menu"]');
+  await proof.click();
+  await page.keyboard.press("Tab");
+  await expect(page.locator('[data-umami-event="nav-receipts"]')).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(proof).toBeFocused();
+  await expect(page.locator("header.nav details[open]")).toHaveCount(0);
+  expect(await page.locator("header.nav").evaluate(el => el.scrollWidth)).toBeLessThanOrEqual(320);
 });

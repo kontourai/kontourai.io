@@ -42,8 +42,8 @@ for (const width of [360, 1280]) {
     await expect(overview).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/developers\/$/);
-    for (const menu of ['Tools', 'Developers']) {
-      const summary = page.locator('summary').filter({ hasText: menu });
+    for (const menu of ['Products', 'Developers', 'Proof']) {
+      const summary = page.locator('header.nav summary').filter({ hasText: menu });
       await summary.click();
       await expectReadableLinks(summary.locator('..'));
       await summary.click();

@@ -133,8 +133,8 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-28T22:13:14.078Z",
-      "note": "Reviewed Station agent and diff language against the public guides. The fictional fee comparison belongs to Fieldwork. The Nightly and sample capture limits remain.",
+      "reviewedAt": "2026-12-28T22:43:25.358Z",
+      "note": "Reviewed Station agent and diff language against the public guides. The new export and sample belong to Fieldwork. Station instructions and capture are unchanged. The Nightly and sample capture limits remain.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -206,7 +206,7 @@
       "outputs": [
         {
           "path": "src/pages/index.astro",
-          "sha256": "d03563d8a9ad095870a84756d30f0aa4647f20612e79b17f9552cd183e7afce1"
+          "sha256": "f16b06be4cc918bdd36e797c43f48d7987920526b72286427d5e67853ac250fe"
         },
         {
           "path": "src/pages/developers.astro",
