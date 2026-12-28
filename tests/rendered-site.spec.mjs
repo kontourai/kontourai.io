@@ -2024,3 +2024,18 @@ test("Veritas is not described as granting merge autonomy", async ({ page }) => 
     await expect(page.getByText("Readiness evidence for AI-authored changes").first()).toBeAttached();
   }
 });
+
+test("secondary pages connect readers to the task they came for", async ({page}) => {
+  for (const product of ["surface", "survey", "flow", "veritas", "console"]) {
+    await page.goto("/" + product + "/");
+    const note = page.locator(".platform-context__note");
+    for (const href of ["https://station.kontourai.io/#install", "/fieldwork/", "/flow-agents/"])
+      await expect(note.locator('a[href="' + href + '"]')).toBeVisible();
+  }
+  await page.goto("/writing/llm-proposes-structure-verifies/");
+  await expect(page.locator('[data-umami-event="writing-essay-fieldwork"]')).toHaveAttribute("href", "/fieldwork/");
+  await page.goto("/trust/");
+  await expect(page.locator('[data-umami-event="trust-cta-early-access"]')).toHaveText("Ask about your setup →");
+  await page.goto("/receipts/");
+  await expect(page.locator('[data-umami-event="receipts-next-developers"]')).toHaveText("Browse apps and packages");
+});
