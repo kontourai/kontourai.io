@@ -1,0 +1,52 @@
+---
+const stages = [
+  { label: 'Capture', tools: 'Forage · Lookout', title: 'A fee changes.', text: 'Keep a snapshot of the source. Compare it with the last one so you know which page needs another look.', sample: 'Annual permit fee', before: '$40', after: '$45' },
+  { label: 'Extract', tools: 'Traverse', title: 'Find the exact line.', text: 'Keep the proposed amount beside the words it came from. A matching quote can still refer to the wrong fee.', sample: '“Annual permit fee', after: '$45”' },
+  { label: 'Review', tools: 'Survey', title: 'Check the proposal.', text: 'A reviewer checks the fee, currency and term against the source. If the term is unclear, leave the decision open.', sample: 'Annual · USD', after: '$45 approved' },
+  { label: 'Export', tools: 'Surface · Hachure', title: 'Keep the evidence.', text: 'Export the reviewed record. Use Surface to check the structure of a Hachure Trust Bundle. A valid format cannot establish that the fee is correct.', sample: 'Source + decision', after: '$45' },
+];
+---
+<fieldset class="walk">
+  <legend>Illustration · fictional permit notice</legend>
+  <div class="rail">
+    {stages.map(({ label }, i) => (
+      <label>
+        <input type="radio" name="stage" value={label} checked={i === 0} aria-controls={'stage-' + i} />
+        <span>0{i+1}</span>{label}
+      </label>
+    ))}
+  </div>
+  <div aria-live="polite">
+    {stages.map(({ tools, title, text, sample, before, after }, i) => (
+      <div class="frame" id={'stage-' + i}>
+        <div class="paper">{sample} <strong>{before && <del>{before}</del>} {after}</strong></div>
+        <p class="package">{tools}</p>
+        <h3>{title}</h3>
+        <p class="body">{text}</p>
+      </div>
+    ))}
+  </div>
+</fieldset>
+<style>
+  .walk { min-width: 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--color-edge-2); border-radius: 1rem; background: var(--color-ink); }
+  legend, .package, label span { color: var(--color-gold-2); font: 500 .78rem/1.6 var(--font-mono); }
+  legend { padding-inline: .5rem; }
+  .rail { display: grid; grid-template-columns: repeat(4, 1fr); }
+  label { position: relative; text-align: center; padding: .5rem 0 .9rem; cursor: pointer; color: var(--color-chalk-2); border-bottom: 2px solid var(--color-edge-2); font-size: clamp(.75rem, 1.4vw, .95rem); }
+  label span { display: block; color: inherit; }
+  input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+  label:has(:focus-visible) { outline: 2px solid var(--color-chalk); }
+  label:hover, label:has(:checked) { color: var(--color-gold-2); border-color: currentColor; }
+  .frame { display: none; }
+  .walk:has([value="Capture"]:checked) #stage-0, .walk:has([value="Extract"]:checked) #stage-1,
+  .walk:has([value="Review"]:checked) #stage-2, .walk:has([value="Export"]:checked) #stage-3 { display: block; }
+  .paper { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; padding: 1.15rem; margin: 1.5rem 0; background: var(--color-ink-1); border-left: 3px solid var(--color-cobalt-2); }
+  .paper strong { font-family: var(--font-mono); color: var(--color-gold-2); }
+  del { color: var(--color-chalk-2); margin-right: .5rem; }
+  h3 { font: 500 1.6rem/1.25 var(--font-display); margin: .45rem 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .frame { animation: reveal .3s ease-out; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(.45rem); } }
+  }
+  @supports not selector(:has(*)) { .rail { display: none; } .frame { display: block; } }
+</style>

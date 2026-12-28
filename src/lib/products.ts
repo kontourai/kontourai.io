@@ -116,7 +116,7 @@ export const applications: Application[] = [
     packageName: "@kontourai/fieldwork",
     docs: "https://kontourai.github.io/fieldwork/",
     job: "Turn messy source text into reviewed, source-linked data you can recheck and export.",
-    composition: "The finished app: install it and start reviewing. Survey is the review machinery inside it, if you would rather build your own screen around it.",
+    composition: "Use the local review screen in Fieldwork, or build your own with Survey.",
   },
 ];
 

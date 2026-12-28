@@ -12,23 +12,24 @@ const sources = getPublicEvidenceClaimSources('station.contact-entry');
 const topics = [
   ['Station feedback', 'What did you ask your agent to do? Tell us where the work went smoothly and where you had to step in.'],
   ['Installation help', 'Include your operating system, build version and the step that failed. Leave out sign-in links, pairing codes and private logs.'],
+  ['Fieldwork feedback', 'Which kind of document were you reviewing? Describe the field you expected without sharing the document or private data.'],
   ['Developer tools', 'Working on a plugin, a review process or a check for your agent? Describe the input and what you need to see in the result.'],
 ];
 ---
 
 <Layout
-  title="Station feedback and build updates · Kontour AI"
-  description="Try Station Nightly, get setup help or tell Kontour what happened on your first Task. Build updates are optional."
+  title="Product feedback and setup help · Kontour AI"
+  description="Get setup help or tell Kontour about a change, document or workflow you tried. Station build updates are optional."
 >
-  <Nav slot="header" teaser />
+  <Nav slot="header" />
   <Section contour size="hero">
     <Glow accent="gold" position="top-right" />
     <div class="container container--readable">
       <Eyebrow accent="gold">Talk to Kontour</Eyebrow>
-      <h1 class="display-lg">How did your first Task go?</h1>
+      <h1 class="display-lg">What did you try?</h1>
       <p class="lead">The most useful feedback starts with a real change you tried to make. Tell us what you expected and what happened instead.</p>
       <div class="actions">
-        <a href="mailto:hello@kontourai.io?subject=Station%20feedback" class="btn-primary" data-umami-event="early-access-hero-email">hello@kontourai.io ↗</a>
+        <a href="mailto:hello@kontourai.io?subject=Product%20feedback" class="btn-primary" data-umami-event="early-access-hero-email">hello@kontourai.io ↗</a>
         <a href="https://station.kontourai.io/#install" class="btn-ghost" data-umami-event="early-access-hero-station">Try Station Nightly →</a>
       </div>
       <p class="fine">Nightly is a testing channel. No signup required. <a href="/support/">Get setup help</a></p>
@@ -57,7 +58,7 @@ const topics = [
       <p class="fine"><a href="/privacy/" data-umami-event="early-access-privacy">What we store when you sign up</a></p>
     </div>
   </Section>
-  <Footer slot="footer" teaser />
+  <Footer slot="footer" />
 </Layout>
 
 <style>

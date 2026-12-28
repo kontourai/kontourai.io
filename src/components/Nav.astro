@@ -23,7 +23,7 @@ interface Props {
   teaser?: boolean;
 }
 const { active, menu, teaser } = Astro.props;
-const stationOnly = teaser || active === 'home';
+const stationOnly = Boolean(teaser);
 const productsMenuActive =
   menu === 'products' ||
   shopfront.some(({ key }) => active === key) ||

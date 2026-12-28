@@ -11,13 +11,14 @@ test("Veritas planning and approval qualifiers are explicit", async ({ page }) =
   await expect(page.locator("body")).toContainText("If source files, the index, or HEAD differ after the checks from when they started, readiness stops before writing a report.");
 });
 
-test("Station leads with a real capture, Nightly setup and scoped sharing", async ({ page }) => {
+test("Kontour leads with a real Station capture, Nightly setup and scoped sharing", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator(".launch");
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-  await expect(hero.getByRole("heading")).toHaveText("Your coding agents, within reach.");
+  await expect(hero.getByRole("heading")).toHaveText("Useful tools for AI work. Shared foundations.");
   await expect(hero.locator("a.btn-primary")).toHaveAttribute("href", "https://station.kontourai.io/#install");
-  await expect(hero.locator("a.btn-ghost")).toHaveAttribute("href", "https://station.kontourai.io/#workspace");
+  await expect(hero.locator("a.btn-ghost")).toHaveAttribute("href", "#tools");
+  await expect(page.locator('[data-umami-event="home-station-tour"]')).toHaveAttribute("href", "https://station.kontourai.io/#workspace");
   await expect(hero.getByText(/Nightly is a testing channel/)).toBeVisible();
   await expect(hero.locator("img")).toHaveAttribute("alt", /Trail Notes.*code diff/);
   await expect(hero.locator("figcaption")).toContainText("sample Project");
@@ -46,28 +47,45 @@ test("Station leads with a real capture, Nightly setup and scoped sharing", asyn
   await expect(page.locator('[data-umami-event="home-hero-github"]')).toHaveAttribute("href", "https://github.com/kontourai/station");
 });
 
+test("the example works by keyboard without scripts or motion", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, reducedMotion: "reduce", viewport: { width: 360, height: 780 } });
+  try {
+    await page.goto("/#example");
+    const example = page.locator("#example");
+    await expect(example).toContainText("fictional permit notice");
+    await expect(example).toContainText("You connect those separately");
+    await example.getByRole("radio").first().focus();
+    for (const title of ["A fee changes.", "Find the exact line.", "Check the proposal.", "Keep the evidence."]) {
+      const frame = example.locator(".frame:visible");
+      await expect(frame).toHaveCount(1);
+      await expect(frame.locator("h3")).toHaveText(title);
+      await expect(frame).toHaveCSS("animation-name", "none");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+      await page.keyboard.press("ArrowRight");
+    }
+  } finally { await page.close(); }
+});
+
 test("the launch page keeps one Station walkthrough and optional updates", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".steps")).toContainText("Find the test command and add it to the README.");
   await expect(page.locator(".steps")).toContainText("run the command yourself");
   await expect(page.locator("[data-proof-replay], script[src*='proof-replay']")).toHaveCount(0);
-  await expect(page.locator("body")).not.toContainText(/Flow Agents|Fieldwork|Builder Kit/);
+  for (const path of ["#station-start", "/fieldwork/", "/flow-agents/", "/veritas/", "/developers/"]) {
+    await expect(page.locator(`#tools a[href="${path}"]`)).toBeVisible();
+  }
   await expect(page.locator('[data-umami-event="home-subscribe"]')).toBeVisible();
   await expect(page.locator('[data-umami-event="nav-developers"]')).toHaveAttribute("href", "/developers/");
   await expect(page.locator('[data-umami-event="footer-station"]')).toHaveAttribute("href", "https://station.kontourai.io/");
   await expect(page.locator('[data-umami-event="footer-trust"]')).toHaveAttribute("href", "/trust/");
 
-  await expect(page.locator('[data-umami-event="footer-flow"]')).toHaveCount(0);
-  await expect(page.locator('[data-umami-event="footer-veritas"]')).toHaveCount(0);
-  await expect(page.locator('[data-umami-event="footer-surface"]')).toHaveCount(0);
-  await expect(page.locator('[data-umami-event="footer-survey"]')).toHaveCount(0);
-  await expect(page.locator('[data-umami-event="footer-builder-kit"]')).toHaveCount(0);
-  await expect(page.locator('[data-umami-event="footer-knowledge-kit"]')).toHaveCount(0);
-  await expect(page.locator('[data-umami-event="footer-console"]')).toHaveCount(0);
+  for (const product of ["flow", "veritas", "surface", "survey", "builder-kit", "knowledge-kit", "console", "fieldwork"]) {
+    await expect(page.locator(`[data-umami-event="footer-${product}"]`)).toHaveAttribute("href", `/${product}/`);
+  }
   await expect(page.locator('[data-umami-event="footer-github"]')).toBeVisible();
   await expect(page.locator('[data-umami-event="footer-contact"]')).toBeVisible();
   await expect(page.locator('[data-umami-event="footer-contact"]')).toHaveAttribute("href", "/early-access/");
-  await expect(page.locator("p.footer__category")).toHaveText("An open-source workspace for coding agents.");
+  await expect(page.locator("p.footer__category")).toHaveText("Code with agents. Review the work.");
 
   // Guard against leaked build-process / internal copy regressing back in
   await expect(page.getByText("still shaping")).toHaveCount(0);
@@ -290,8 +308,8 @@ test("no rendered page fuses two words where the source expected a space", async
 test("early access page gives static contact paths", async ({ page }) => {
   await page.goto("/early-access/");
 
-  await expect(page.getByRole("heading", { name: "How did your first Task go?" })).toBeVisible();
-  for (const topic of ["Station feedback", "Installation help", "Developer tools"]) {
+  await expect(page.getByRole("heading", { name: "What did you try?" })).toBeVisible();
+  for (const topic of ["Station feedback", "Installation help", "Fieldwork feedback", "Developer tools"]) {
     await expect(page.locator("article").getByRole("link", { name: new RegExp(topic) })).toHaveAttribute("href", "mailto:hello@kontourai.io?subject=" + encodeURIComponent(topic));
   }
   await expect(page.getByText(/No signup required/)).toBeVisible();
@@ -301,7 +319,9 @@ test("early access page gives static contact paths", async ({ page }) => {
 
   await expect(page.locator('[data-umami-event="footer-receipts"]')).toHaveAttribute("href", "/receipts/");
   await expect(page.locator('[data-umami-event="nav-developers"]')).toHaveAttribute("href", "/developers/");
-  await expect(page.locator('a[href="/surface/"], a[href="/survey/"], a[href="/flow/"], a[href="/flow-agents/"], a[href="/veritas/"], a[href="/console/"]')).toHaveCount(0);
+  for (const key of ["surface", "survey", "flow", "flow-agents", "veritas", "console"]) {
+    await expect(page.locator(`footer a[href="/${key}/"]`)).toBeVisible();
+  }
 });
 
 test("default social metadata includes canonical and share image", async ({ page }) => {
@@ -377,11 +397,11 @@ test("favicon, touch icon, and share image are the shipped Headland assets", asy
   expect(pngSize(await share.body())).toEqual([1200, 630]);
 });
 
-test("pages without a custom description fall back to the Station default", async ({ page }) => {
+test("pages without a custom description fall back to the company default", async ({ page }) => {
   await page.goto("/404/");
 
   const defaultDescription =
-    "Kontour builds Station, an open-source workspace for running coding agents and reviewing their work on a computer you control.";
+    "Kontour AI builds standalone apps and open-source packages for coding with agents, reviewing source data and checking work.";
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", defaultDescription);
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", defaultDescription);
 
@@ -907,8 +927,8 @@ test("kit pages show real sidecar/store shapes and record dimensions", async ({ 
 });
 
 test("launch pages have a direct developer link and technical pages retain the catalog", async ({ page }) => {
-  const launch = ["/", "/early-access/", "/subscribed/", "/privacy/", "/privacy/station/", "/support/"];
-  const technical = ["/developers/", "/trust/", "/receipts/", "/writing/", "/surface/", "/404.html"];
+  const launch = ["/subscribed/", "/privacy/", "/privacy/station/", "/support/"];
+  const technical = ["/", "/early-access/", "/developers/", "/trust/", "/receipts/", "/writing/", "/surface/", "/404.html"];
   for (const path of [...launch, ...technical]) {
     await page.goto(path);
     const items = await page.locator("header.nav .nav__links > [data-umami-event], header.nav summary")
@@ -1046,7 +1066,7 @@ test("developers page links Station extensions, engine and kits to the proof cha
   await devSummary.click();
   await expect(page.locator('[data-umami-event="nav-developers"]')).toHaveAttribute("aria-current", "page");
   await devSummary.click();
-  await expect(page.getByRole("heading", { name: "Build on Station" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Build with Kontour packages and apps." })).toBeVisible();
 
   await expect(page.getByText("Six products. One job.")).toHaveCount(0);
   await expect(page.getByLabel("Kontour product relationship summary")).toHaveCount(0);
@@ -1054,7 +1074,7 @@ test("developers page links Station extensions, engine and kits to the proof cha
   await expect(page.getByText("Composes by:")).toHaveCount(0);
 
   const hero = page.locator(".dev-hero");
-  await expect(hero).not.toContainText(/Flow Agents|flow-agents/);
+  await expect(hero.locator('[data-umami-event="developers-browse"]')).toHaveAttribute("href", "#applications");
   await expect(hero.locator('[data-umami-event="developers-first-plugin"]')).toHaveAttribute("href", /build-your-first-plugin.md$/);
   await expect(hero.locator('[data-umami-event="developers-hero-station-docs"]')).toHaveAttribute("href", "https://kontourai.github.io/station/docs/");
   await expect(page.locator("#applications ~ #quickstart")).toHaveCount(1);
@@ -1283,7 +1303,7 @@ test("developers page keeps visual maps readable on mobile", async ({ page }) =>
   await page.setViewportSize({ width: 390, height: 1200 });
   await page.goto("/developers/");
 
-  await expect(page.getByRole("heading", { name: "Build on Station" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Build with Kontour packages and apps." })).toBeVisible();
   await expect(page.getByLabel("What produces a Kontour receipt, layer by layer")).toBeVisible();
   await expect(page.locator(".ownership-map")).toHaveCSS("display", "grid");
 
@@ -1896,6 +1916,10 @@ test("Station privacy page covers the current inventory and states its fingerpri
   await expect(page.getByText(policy.sha256.slice(0, 16), { exact: true })).toBeVisible();
   await expect(page.getByText("the first 16 hex characters of the SHA-256 of")).toBeVisible();
   await expect(page.locator(`a[href="https://github.com/kontourai/station/blob/${policy.revision}/docs/privacy-policy.md"]`)).toBeVisible();
+  await expect(page.getByText("Nothing is preselected.")).toBeVisible();
+  await expect(page.getByText("official receiver does not accept Detailed reports")).toBeVisible();
+  await expect(page.getByText("Station disables automatic process and host detection")).toBeVisible();
+  await expect(page.locator("body")).not.toContainText(/preselects Lite/);
   await expect(page.getByText("Agree and share linked reports", { exact: true })).toBeVisible();
   await expect(page.getByText("Stop linked reports", { exact: true })).toBeVisible();
   await expect(page.getByText("audio or reply text to an external service")).toBeVisible();
@@ -1907,6 +1931,8 @@ test("Station privacy page covers the current inventory and states its fingerpri
   await expect(page.getByText("Cloudflare recovery history may persist for up to 30 more days")).toBeVisible();
   // The flows the 11 August page left out.
   for (const heading of [
+    "Messages, files and photos",
+    "Push gateway records",
     "Your model and engine",
     "Desktop updates",
     "Agent activity on your phone",

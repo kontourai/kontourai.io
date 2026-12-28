@@ -1,6 +1,6 @@
 # Kontour AI Product Line Vision
 
-Kontour AI shows the work behind AI.
+Kontour AI builds standalone apps and open-source packages for coding with agents, reviewing source data and checking work.
 
 Agents now act, decide, summarize, recommend, and ship faster than humans can manually inspect. Kontour AI builds the products that show the work behind every step — what was claimed, what evidence supports it, which gates the work passed, and what's still uncertain — so humans and other agents can decide what to trust, where to pause, and what needs stronger evidence.
 
@@ -54,7 +54,7 @@ that a check or gate passed.
 
 ## The Three Verbs
 
-Every Kontour product is an implementation of three verbs over one ledger:
+These three verbs describe a design goal. Each application owns its records and permissions. A shared ledger or an automatic handoff needs separate integration evidence.
 
 - **Assert** — say what you believe, on the record. Claims, registered with subject, value, and impact.
 - **Observe** — attach what actually happened, append-only. Evidence, verification events, attestations, testimony that never mutates.
@@ -130,7 +130,7 @@ Veritas can provide evidence to Flow gates in development workflows.
 
 ### Flow Agents
 
-Keep your coding agent on the required path across Claude Code, Codex, Kiro, and GitHub Actions. Flow Agents brings Flow-backed workflows and Kontour evidence into the agent tools you already use. It should own the agent-facing distribution:
+Keep your coding agent on the required path across Claude Code, Codex, Kiro, opencode and pi. Flow Agents brings Flow-backed workflows and Kontour evidence into the agent tools you already use. It should own the agent-facing distribution:
 
 - Work modes
 - Skills
@@ -142,7 +142,7 @@ Keep your coding agent on the required path across Claude Code, Codex, Kiro, and
 
 It answers: "How do I get useful agent behavior in the tool I already use without remembering every workflow step?"
 
-It can consume Flow to enforce workflow state across Codex, Claude Code, Kiro, GitHub Actions, Hermes, Pi, Droid, and future agent harnesses.
+Enforcement depends on the host. GitHub Actions can run checks in CI. It is separate from the editor adapters.
 
 ## Product-Line Architecture
 
@@ -240,7 +240,7 @@ That category includes:
 
 ### Company
 
-Kontour AI shows the work behind AI.
+Kontour AI builds standalone apps and open-source packages for coding with agents, reviewing source data and checking work.
 
 ### Station
 
@@ -252,7 +252,7 @@ current scope.
 
 ### Surface
 
-The shared foundation under Kontour's products. One shape for claims, evidence, freshness, and gaps so the same trust state can be read by a person, an agent, or another system. Surface is the reference implementation of the open trust format, and fully OTF-compatible — the single integration point every product speaks the format through.
+The shared foundation under Kontour's products. One shape for claims, evidence, freshness, and gaps so the same trust state can be read by a person, an agent, or another system. Surface is the reference implementation of the open trust format, and validates Hachure bundles from participating producers.
 
 ### Survey
 
@@ -265,15 +265,15 @@ Process transparency for any required-path work. Flow shows why a process was al
 
 ### Veritas
 
-Merge autonomy for AI-authored code. Veritas turns your repo's standards into evidence-backed readiness reports the agent reads back.
+Evidence for human review of AI-authored code. Veritas turns your repo's standards into evidence-backed readiness reports the agent reads back.
 
 ### Flow Agents
 
-Keep your coding agent on the required path across Claude Code, Codex, Kiro, and GitHub Actions. Flow Agents brings Flow-backed workflows and Kontour evidence into the agent tools you already use.
+Keep your coding agent on the required path across Claude Code, Codex, Kiro, opencode and pi. Flow Agents brings Flow-backed workflows and Kontour evidence into the agent tools you already use.
 
 ### Console
 
-One operating plane for the suite. Kontour primitives make transparency portable; Kontour Console makes it operable — claim status, process state, proof, queues, decisions, and next actions across products in one place, without owning their semantics.
+Console displays local Flow runs and recorded checks. Cross-project review depends on what each adapter supplies.
 
 ## What To Avoid
 
