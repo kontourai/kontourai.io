@@ -47,16 +47,16 @@ for (const viewport of [
 
     // The five-card workflow grid (five identical "Contract evidence →" links)
     // became a three-panel worked example: the document, the proposals with
-    // their real locators, and the export actually refusing.
-    for (const step of ["A document nobody has checked", "Seven values, each with its receipt", "The export refuses"]) {
+    // their real locators, and the actual partial export.
+    for (const step of ["A document nobody has checked", "Seven values, each with its receipt", "Keep undecided fields out of exports."]) {
       await expect(page.getByRole("heading", { level: 3, name: step, exact: true })).toBeVisible();
     }
     await expect(page.getByText("chars:362-386").first()).toBeVisible();
-    await expect(page.getByText("Export refused: unresolved-review-item")).toBeVisible();
+    await expect(page.locator("pre").filter({ hasText: "EXPORT_UNDECIDED" })).toBeVisible();
     // The honest limit of the credential-free demo: the bundled extractor
-    // matches literal labels; real documents need a model you bring.
+    // matches literal labels; other documents may require a model.
     await expect(
-      page.getByRole("heading", { name: /The demo is free\. Real documents need a model/ }),
+      page.getByRole("heading", { name: /When do you need a model/ }),
     ).toBeVisible();
 
     await expect(

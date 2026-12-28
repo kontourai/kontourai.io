@@ -1,5 +1,6 @@
 ---
-import { products, kits, applications, workspace, type ProductKey, type KitKey, type ApplicationKey } from '@/lib/products';
+import { workspace, type ProductKey, type KitKey, type ApplicationKey } from '@/lib/products';
+import { catalog } from '@/lib/navigation';
 import KontourMark from '@/components/KontourMark.astro';
 
 interface Props {
@@ -27,37 +28,17 @@ const brand = { href: '/brand/', label: 'Brand assets', event: 'footer-brand' };
 // pages, so most of the site had no chrome path to either.
 const writing = { href: '/writing/', label: 'Writing', event: 'footer-writing' };
 const earlyAccess = { href: '/early-access/', label: 'Talk to us', event: 'footer-contact' };
-const links = teaserNav
-  ? [
-      { href: workspace.href, label: workspace.label, event: 'footer-station' },
-      { href: '/developers/', label: 'Developers', event: 'footer-developers' },
-      receipts,
-      trust,
-      writing,
-      github,
-      earlyAccess,
-      support,
-      brand,
-      privacy,
-    ]
-  : [
-      { href: '/developers/', label: 'Developers', event: 'footer-developers' },
-      receipts,
-      trust,
-      // The workspace first, then the engine with its paged kits directly
-      // behind it, then the disciplines, then the other applications.
-      { href: workspace.href, label: workspace.label, event: `footer-${workspace.key}` },
-      ...products.slice(0, 1).map(({ href, label, key }) => ({ href, label, event: `footer-${key}` })),
-      ...kits.map(({ href, label, key }) => ({ href, label, event: `footer-${key}` })),
-      ...products.slice(1).map(({ href, label, key }) => ({ href, label, event: `footer-${key}` })),
-      ...applications.filter(({ key }) => key !== workspace.key).map(({ href, label, key }) => ({ href, label, event: `footer-${key}` })),
-      writing,
-      github,
-      earlyAccess,
-      support,
-      brand,
-      privacy,
-    ];
+const groups = [
+  ...(teaserNav ? [{ label: 'Explore', links: [
+    { href: workspace.href, label: workspace.label, event: 'footer-station' },
+    { href: '/developers/', label: 'Developers', event: 'footer-developers' }, receipts, trust, writing,
+  ] }] : catalog.map(({ label, groups }) => ({
+    label, links: groups.flatMap(group => group.links.map(({ key, href, label }) => ({
+      href, label, event: `footer-${key}`
+    }))),
+  }))),
+  { label: 'Kontour', links: [github, earlyAccess, support, brand, privacy] },
+];
 ---
 
 <footer class="footer">
@@ -74,15 +55,14 @@ const links = teaserNav
       <p class="footer__legal">© 2026 Kontour AI LLC</p>
     </div>
 
-    <nav class="footer__nav">
-      {links.map(({ href, label, external, event }) => (
-        <a
-          href={href}
-          target={external ? '_blank' : undefined}
-          rel={external ? 'noopener' : undefined}
-          data-umami-event={event}
-          class="footer__link"
-        >{label}</a>
+    <nav class="footer__nav" aria-label="Footer">
+      {groups.map(group => (
+        <section>
+          <h2>{group.label}</h2>
+          {group.links.map(({ href, label, event }) => (
+            <a href={href} data-umami-event={event} class="footer__link">{label}</a>
+          ))}
+        </section>
       ))}
     </nav>
   </div>
@@ -129,17 +109,16 @@ const links = teaserNav
     opacity: 0.6;
   }
 
-  .footer__nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    align-items: flex-end;
-  }
+  .footer__nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2rem; }
+  .footer__nav h2 { margin:0 0 .5rem; color:var(--color-chalk); font:600 .85rem var(--font-mono); }
+  .footer__nav a { display:block; padding-block:.4rem; }
+  @media(max-width:960px) { .footer__grid { grid-template-columns:1fr; } }
+  @media(max-width:620px) { .footer__nav { grid-template-columns:1fr 1fr; } }
 
   .footer__link {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--color-chalk-3);
+    font-size: 0.8rem;
+    color: var(--color-chalk-2);
     text-decoration: none;
     letter-spacing: 0;
     transition: color 0.15s;

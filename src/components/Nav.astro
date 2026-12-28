@@ -1,359 +1,107 @@
 ---
-import { kits, applications, engine, operatingView, workspace, disciplines, type ProductKey, type KitKey, type ApplicationKey } from '@/lib/products';
+import { workspace, type ProductKey, type KitKey, type ApplicationKey } from '@/lib/products';
+import { catalog } from '@/lib/navigation';
 import ProductMark from '@/components/ProductMark.astro';
 import KontourMark from '@/components/KontourMark.astro';
 
-type NavKey = 'home' | ProductKey | KitKey | ApplicationKey;
-type SiteNavKey = NavKey | 'developers' | 'receipts' | 'hachure';
-
-// Keep the workspace one click away on every page.
-const shopfront = [engine, ...applications.filter(({ key }) => key !== workspace.key), operatingView];
-
 interface Props {
-  /** Which page is currently open. Drives aria-current only. */
-  active?: SiteNavKey;
-  /**
-   * Which menu to highlight when the open page lives under a menu but is not
-   * one of its entries (essays and comparisons sit under Developers). Without
-   * this, pages borrowed `active` to light the menu and the Overview item then
-   * claimed aria-current="page" on a page that was not the Overview.
-   */
-  menu?: 'products' | 'developers';
-  /** Station launch and support pages link directly to the developer catalog. */
+  active?: 'home' | ProductKey | KitKey | ApplicationKey | 'developers' | 'receipts' | 'hachure';
+  menu?: 'products' | 'developers' | 'proof';
   teaser?: boolean;
 }
-const { active, menu, teaser } = Astro.props;
-const stationOnly = Boolean(teaser);
-const productsMenuActive =
-  menu === 'products' ||
-  shopfront.some(({ key }) => active === key) ||
-  kits.some(({ key }) => active === key);
-const developersMenuActive =
-  menu === 'developers' ||
-  active === 'developers' ||
-  active === 'hachure' ||
-  disciplines.some(({ key }) => active === key);
+const { menu, teaser } = Astro.props;
+const path = Astro.url.pathname;
+const section = catalog.find(({ groups }) => groups.some(({ links }) =>
+  links.some(({ href }) => path.startsWith(href))))?.key ?? menu;
 ---
-
 <header class="nav">
-  <div class="nav__bar">
-    <nav class="nav__inner">
-      <!-- Logo -->
-      <a href="/" class="nav__logo" aria-label="Kontour AI home">
-        {/* The outlined lockup (Headland symbol + "Kontour" wordmark), never
-           live text: DESIGN.md forbids retyping the wordmark. The link's
-           aria-label names it, so the mark itself is hidden from AT. */}
-        <KontourMark mark="lockup" height={24} class="nav__lockup" />
-      </a>
-
-      <!-- Nav links -->
-      <div class="nav-links nav__links">
-        <a href={workspace.href} data-umami-event="nav-station" class="nav-link nav-link--product nav__station">
-          <ProductMark product="station" size={16} class="nav-link__mark" />Station
-        </a>
-        {stationOnly ? (
-          <a href="/developers/" class="nav-link" data-umami-event="nav-developers">Developers</a>
-        ) : (
-          <>
-            <details class="nav-dropdown" name="site-menu">
-              <summary class:list={["nav-link", "nav-dropdown__summary", { "nav-dropdown__summary--active": productsMenuActive }]} data-umami-event="nav-products-menu">
-                Tools<span class="nav-dropdown__caret" aria-hidden="true">▾</span>
-              </summary>
-              <div class="nav-dropdown__panel">
-                {shopfront.map(({ href, label, key, accent }) => (
-                  <a
-                    href={href}
-                    class="nav-link nav-link--product nav-dropdown__item"
-                    aria-current={active === key ? 'page' : undefined}
-                    data-accent={active === key ? accent : undefined}
-                    data-umami-event={`nav-${key}`}
-                  ><ProductMark product={key} size={16} class="nav-link__mark" />{label}</a>
-                ))}
-                <span class="nav-dropdown__group" aria-hidden="true">Kits that run on {engine.label}</span>
-                {kits.map(({ href, label, key, accent }) => (
-                  <a
-                    href={href}
-                    class="nav-link nav-dropdown__item"
-                    aria-current={active === key ? 'page' : undefined}
-                    data-accent={active === key ? accent : undefined}
-                    data-umami-event={`nav-${key}`}
-                  >{label}</a>
-                ))}
-              </div>
-            </details>
-
-            <div class="nav__divider"></div>
-
-            <details class="nav-dropdown" name="site-menu">
-              <summary class:list={["nav-link", "nav-dropdown__summary", { "nav-dropdown__summary--active": developersMenuActive }]} data-umami-event="nav-developers-menu">
-                Developers<span class="nav-dropdown__caret" aria-hidden="true">▾</span>
-              </summary>
-              <div class="nav-dropdown__panel">
-                <a
-                  href="/developers/"
-                  class="nav-link nav-dropdown__item"
-                  aria-current={active === 'developers' ? 'page' : undefined}
-                  data-umami-event="nav-developers"
-                >Overview</a>
-                {/* The open format sits above our own parts: it is the only
-                   piece a skeptic can check without running anything of ours,
-                   and it read as one of our small tools in the repo list. */}
-                <span class="nav-dropdown__group" aria-hidden="true">The open format</span>
-                <a
-                  href="/hachure/"
-                  class="nav-link nav-link--product nav-dropdown__item"
-                  aria-current={active === 'hachure' ? 'page' : undefined}
-                  data-umami-event="nav-hachure"
-                ><ProductMark product="hachure" size={16} class="nav-link__mark" />Hachure</a>
-                <span class="nav-dropdown__group" aria-hidden="true">Packages and checks</span>
-                {disciplines.map(({ href, label, key, accent }) => (
-                  <a
-                    href={href}
-                    class="nav-link nav-link--product nav-dropdown__item"
-                    aria-current={active === key ? 'page' : undefined}
-                    data-accent={active === key ? accent : undefined}
-                    data-umami-event={`nav-${key}`}
-                  ><ProductMark product={key} size={16} class="nav-link__mark" />{label}</a>
-                ))}
-              </div>
-            </details>
-
-            <div class="nav__divider"></div>
-
-            <a
-              href="/receipts/"
-              class="nav-link"
-              aria-current={active === 'receipts' ? 'page' : undefined}
-              data-umami-event="nav-receipts"
-            >Receipts</a>
-          </>
-        )}
-
-        <a
-          href="https://github.com/kontourai"
-          target="_blank"
-          rel="noopener"
-          data-umami-event="nav-github"
-          class="nav-link nav__github"
-        >
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-          </svg>
-          GitHub
-        </a>
-      </div>
-    </nav>
-  </div>
+  <nav class="nav__inner" aria-label="Primary">
+    <a href="/" class="nav__logo" aria-label="Kontour AI home">
+      <KontourMark mark="lockup" height={24} class="nav__lockup" />
+      <KontourMark mark="symbol" height={24} class="nav__symbol" />
+    </a>
+    <div class="nav__links">
+      {teaser ? <>
+        <a class="nav-link" href={workspace.href} data-umami-event="nav-station">Station</a>
+        <a class="nav-link" href="/developers/" data-umami-event="nav-developers">Developers</a>
+      </> : catalog.map(({key, label, groups}) => (
+        <details name="site-menu" class="nav-dropdown" data-menu={key}>
+          <summary class:list={['nav-link', 'nav-dropdown__summary', {'nav-dropdown__summary--active': section === key}]} data-umami-event={`nav-${key}-menu`}>
+            {label}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </summary>
+          <div class="nav-dropdown__panel">
+            {groups.map(({ title, links }) => (
+              <section>
+                <h2>{title}</h2>
+                <div class="entries">
+                  {links.map(({key, href, label, mark, hint}) => (
+                    <a href={href} aria-current={path === href ? 'page' : undefined} data-umami-event={`nav-${key}`}>
+                      {mark && <ProductMark product={mark} size={20} />}
+                      <span>{label}{hint && <small>{hint}</small>}</span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        </details>
+      ))}
+      <a href="https://github.com/kontourai" class="nav-link nav__github" data-umami-event="nav-github">GitHub ↗</a>
+      {!teaser && <a href={workspace.href + '#install'} class="nav-link install" data-umami-event="nav-install">Get Station →</a>}
+    </div>
+  </nav>
 </header>
-
+<script is:inline src="/nav.js" defer></script>
 <style>
-  .nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    border-bottom: 1px solid var(--color-edge);
-  }
-
-  .nav__bar {
-    background: rgba(7, 9, 14, 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-
-  .nav__inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 var(--spacing-page);
-    height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .nav__logo {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    /* Clear space: a quarter of the 24px lockup on every side (the 56px bar
-       covers top and bottom; this keeps the first link off its right edge). */
-    padding: 6px;
-    margin: 0 0.75rem 0 -6px;
-    color: var(--color-chalk);
-    text-decoration: none;
-  }
-
-  .nav__station { color: var(--color-gold-2); }
-
-  .nav__lockup {
-    display: block;
-  }
-
-  /* Keep the bar one line tall; let links scroll on narrow screens instead of
-     wrapping (which would break the fixed header height). */
-  .nav__links {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    min-width: 0;
-    /* Desktop: the row fits (disciplines live in the dropdown), and an
-       overflow scroll container would clip the dropdown panel — overflow-x
-       auto forces overflow-y auto, which clips abs-positioned children
-       (found live by review on #183's first cut). Scrolling returns only
-       under the narrow media query below, where the panel switches to a
-       fixed sheet that escapes the clip. */
-    overflow: visible;
-  }
-  .nav__links {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .nav__links::-webkit-scrollbar {
-    display: none;
-  }
-
-
-  .nav__divider {
-    width: 1px;
-    height: 18px;
-    background: var(--color-edge);
-    margin: 0 0.5rem;
-  }
-
-  .nav__github {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  /* Active link accent (the `.nav-link[aria-current]` background lives in
-     global.css; this adds the per-product color). */
-  .nav-link[aria-current="page"][data-accent] {
-    color: var(--accent);
-  }
-
-  /* Product links carry their mark beside the label; align as one inline unit
-     and keep it on a single line even while the bar scrolls horizontally. */
-  .nav-link--product {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    white-space: nowrap;
-  }
-  /* Disciplines dropdown ------------------------------------------------- */
-  .nav-dropdown {
-    position: relative;
-  }
-
-  .nav-dropdown__summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    cursor: pointer;
-    list-style: none;
-    white-space: nowrap;
-  }
-
-  .nav-dropdown__summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .nav-dropdown__summary--active {
-    color: var(--color-chalk);
-  }
-
-  .nav-dropdown__caret {
-    font-size: 0.6rem;
-    color: var(--color-chalk-3);
-    transition: transform 0.15s;
-  }
-
-  .nav-dropdown[open] .nav-dropdown__caret {
-    transform: rotate(180deg);
-  }
-
+  .nav { position:fixed; inset:0 0 auto; z-index:100; border-bottom:1px solid var(--color-edge); background:var(--color-ink); }
+  .nav__inner, .nav__links, .nav__logo, summary { display:flex; align-items:center; }
+  .nav__inner { max-width:1280px; margin:auto; height:56px; padding-inline:var(--spacing-page); gap:clamp(1rem,4vw,4rem); }
+  .nav__logo { color:var(--color-chalk); padding:6px; margin-left:-6px; }
+  .nav__logo :global(.nav__symbol) { display:none; }
+  .nav__links { flex:1; gap:.3rem; }
+  .nav__github { margin-left:auto; }
+  .install { color:var(--color-gold-2); border:1px solid currentColor; font-weight:600; padding:.6rem 1rem; }
+  .install:hover { color:var(--color-ink); background:var(--color-chalk); }
+  summary { cursor:pointer; list-style:none; gap:.5rem; min-height:44px; }
+  summary::-webkit-details-marker { display:none; }
+  [open] summary, .nav-dropdown__summary--active { color:var(--color-gold-2); }
+  [open] summary svg { transform:rotate(180deg); }
   .nav-dropdown__panel {
-    position: absolute;
-    top: calc(100% + 0.55rem);
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    min-width: 170px;
-    padding: 0.5rem;
-    background: rgba(10, 13, 20, 0.97);
-    border: 1px solid var(--color-edge);
-    border-radius: 6px;
-    z-index: 120;
+    position:fixed; top:56px; left:max(1rem, calc(50% - 28rem)); width:min(46rem, 100% - 2rem);
+    max-height:calc(100dvh - 56px); overflow:auto; overscroll-behavior:contain;
+    background:var(--color-ink-2); border:1px solid var(--color-edge); border-radius:0 0 14px 14px;
+    box-shadow:0 24px 50px rgb(0 0 0 / .32); padding:1.3rem; display:grid; gap:1.25rem;
   }
-
-  .nav-dropdown__item {
-    white-space: nowrap;
+  h2 { font:500 .7rem var(--font-mono); color:var(--color-chalk-3); text-transform:uppercase; letter-spacing:.1em;
+    margin:0 .75rem .4rem; border-bottom:1px solid var(--color-edge); padding-bottom:.6rem; }
+  [data-menu="developers"] .nav-dropdown__panel, [data-menu="products"] .entries { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  [data-menu="developers"] section:first-child { grid-row:span 2; }
+  [data-menu="proof"] .nav-dropdown__panel { width:min(23rem,100% - 2rem); left:50%; transform:translateX(-50%); }
+  .entries { display:grid; }
+  .entries a { min-height:44px; display:flex; align-items:center; gap:1rem; padding:.75rem; text-decoration:none;
+    color:var(--color-chalk); border-radius:8px; font-weight:600; line-height:1.35; }
+  .entries a :global(svg) { color:var(--color-gold-2); flex:none; }
+  .entries a:hover, .entries a:focus-visible, .entries a[aria-current] { background:var(--color-ink-3); }
+  small { display:block; color:var(--color-chalk-2); font-size:.85rem; font-weight:400; margin-top:.2rem; }
+  @media(max-width:850px) {
+    .nav__github { display:none; }
+    .nav__inner { gap:.5rem; padding-inline:1rem; justify-content:space-between; }
+    .nav__links { flex:none; gap:0; }
+    .nav-link { padding-inline:.55rem; }
+    .install { margin-left:.5rem; }
   }
-
-  /* Group label separating the overview link from the component pages. */
-  .nav-dropdown__group {
-    margin: 0.35rem 0.6rem 0.1rem;
-    padding-top: 0.45rem;
-    border-top: 1px solid var(--color-edge);
-    font-size: 0.62rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-chalk-3);
-    white-space: nowrap;
-  }
-
-  .nav-link__mark {
-    flex-shrink: 0;
-    /* Resting state is dimmer than the label; brightens with the link on hover
-       and on the active page, inheriting the link's currentColor. */
-    color: var(--color-chalk-3);
-    transition: color 0.18s;
-  }
-  .nav-link:hover .nav-link__mark,
-  .nav-link[aria-current="page"] .nav-link__mark {
-    color: inherit;
-  }
-
-  @media (max-width: 760px) {
-    .nav__inner { padding-inline: 1rem; }
-    .nav__logo { margin-right: 0.25rem; }
-    .nav__links > .nav__divider, .nav__links > .nav__github,
-    .nav__links > [data-umami-event="nav-receipts"] { display: none; }
-    .nav__links > .nav-link, .nav-dropdown__summary {
-      padding-inline: 0.35rem;
-      padding-block: 0.8rem;
+  @media(max-width:660px) {
+    .install { display:none; }
+    .nav-dropdown .nav-dropdown__panel, [data-menu="proof"] .nav-dropdown__panel {
+      width:100%; left:0; transform:none; border-radius:0; padding:1rem; grid-template-columns:1fr;
     }
+    [data-menu="products"] .entries { grid-template-columns:1fr; }
   }
-  @media (max-width: 410px) {
-    .nav__inner { padding-inline: 0.625rem; }
-    .nav__station :global(svg) { display: none; }
-    .nav__links > .nav-link, .nav-dropdown__summary { padding-inline: 0.2rem; }
+  @media(max-width:470px) {
+    .nav__logo :global(.nav__symbol) { display:block; }
+    .nav__logo :global(.nav__lockup) { display:none; }
+    .nav__inner { padding-inline:.75rem; }
+    .nav-link { gap:.25rem; padding-inline:.4rem; }
   }
-  @media (max-width: 355px) {
-    .nav__logo :global(svg) { width: 78px; height: auto; }
-    .nav-dropdown__summary { gap: 0.1rem; }
-  }
-  @media (max-width: 980px) {
-    .nav__links {
-      overflow-x: auto;
-    }
-    .nav-dropdown {
-      position: static;
-    }
-    .nav-dropdown__panel {
-      position: fixed;
-      top: 56px;
-      max-height: calc(100dvh - 56px);
-      overflow-y: auto;
-      left: 0;
-      right: 0;
-      transform: none;
-      border-radius: 0;
-      border-left: none;
-      border-right: none;
-    }
-  }
+  @media(max-width:355px) { summary svg { display:none; } }
 </style>

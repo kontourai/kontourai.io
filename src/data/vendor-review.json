@@ -1,0 +1,40 @@
+{
+  "version": "0.15.2",
+  "run": "fieldwork-run:v1:vendor-renewal-review:cdecb02ac92d8fa1",
+  "proposalCount": 7,
+  "source": "Northstar Analytics — 2027 renewal brief\nPrepared by Procurement for the operations review board.\n\nNorthstar Analytics provides the reporting platform used by the operations team.\nThis brief covers the third renewal of the master agreement signed in 2024 and\nis circulated ahead of the notice deadline.\n\nVendor: Northstar Analytics\nAnnual renewal fee USD: 48000\nRenewal date: 2027-04-01\nRenewal posture: automatic\nNotice period days: 45\nSecurity assurance: SOC 2 Type II report requested, 2026 report not yet received\nHosting region: United States\n\nOpen questions for the reviewer:\nThe signature page of the executed agreement records a renewal date of\n2027-05-15, which does not match the commercial schedule reproduced above.\nProcurement has asked the vendor to confirm which date governs.\n",
+  "fee": {
+    "sourceLocator": "chars:332-361",
+    "excerptOrSummary": "Annual renewal fee USD: 48000",
+    "integrityRef": "sha256:2588c1a8002f504a79d76015407f6c3f6c9c75912836e09879382f20de7260ab"
+  },
+  "exported": [
+    "vendor.name",
+    "commercial.annualFeeUsd",
+    "renewal.posture",
+    "renewal.noticeDays",
+    "data.hostingRegion"
+  ],
+  "summary": {
+    "ok": true,
+    "output": "checked.json",
+    "complete": false,
+    "excluded": [
+      {
+        "fieldPath": "renewal.date",
+        "itemNames": [
+          "extraction-envelope.82d265b66a7b3a40a3d1"
+        ],
+        "code": "EXPORT_UNDECIDED"
+      },
+      {
+        "fieldPath": "security.assurance",
+        "itemNames": [
+          "extraction-envelope.f8130191f464a36f4adc"
+        ],
+        "code": "EXPORT_UNDECIDED"
+      }
+    ]
+  },
+  "exitCode": 3
+}
