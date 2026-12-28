@@ -1,4 +1,4 @@
-import { applications, disciplines, engine, kits, operatingView } from './products';
+import { applications, disciplines, engine, operatingView } from './products';
 import type { ProductMarkSlug } from '../components/ProductMark.astro';
 
 type Entry = { key: string; href: string; label: string; mark?: ProductMarkSlug; hint?: string };
@@ -8,14 +8,12 @@ type Menu = { key: string; label: string; groups: Group[] };
 const hints = {
   station: 'Review agent code diffs locally',
   fieldwork: 'Review extracted values beside sources',
-  'flow-agents': 'Check agent claims against logs',
-  console: 'Inspect active runs and checks',
+  'flow-agents': 'Compare completion claims with recorded logs',
+  console: 'Review supplied checks across projects',
   veritas: 'Check changes against repo standards',
   surface: 'Validate claims, freshness, and gaps',
   survey: 'Record human decisions with provenance',
   flow: 'Gate workflow steps on evidence',
-  'builder-kit': 'Plan, review, and verify code',
-  'knowledge-kit': 'Track repo notes and history',
 };
 
 function product({ key, label, href }: Entry & { key: keyof typeof hints & ProductMarkSlug }): Entry {
@@ -24,14 +22,18 @@ function product({ key, label, href }: Entry & { key: keyof typeof hints & Produ
 
 export const catalog: Menu[] = [
   { key: 'products', label: 'Products', groups: [
-    { title: 'Products', links: [...applications, engine, operatingView].map(product) },
+    { title: 'Applications', links: applications.map(product) },
+    { title: 'Across projects', links: [product(operatingView)] },
   ] },
   { key: 'developers', label: 'Developers', groups: [
     { title: 'Developer tools', links: [
       { key: 'developers', href: '/developers/', label: 'Overview' },
+      product(engine),
       ...disciplines.map(product),
     ] },
-    { title: 'Flow Agents kits', links: kits.map(({ key, href, label }) => ({ key, href, label, hint: hints[key] })) },
+    { title: 'Workflow examples', links: [
+      { key: 'workflows', href: '/flow-agents/#kits', label: 'Explore Flow Agents kits' },
+    ] },
     { title: 'Open format', links: [
       { key: 'hachure', href: '/hachure/', label: 'Hachure', mark: 'hachure', hint: 'Open format for trust receipts' },
     ] },

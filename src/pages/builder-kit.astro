@@ -94,12 +94,8 @@ const leftBehind: { file: string; note: string }[] = [
             you choose it. Builder Kit is the one for shipping code.
           </p>
           <p class="hero-copy hero-copy--wide animate-fade-up delay-200">
-            Point your agent at a ticket. Before it writes a line it has to
-            pull the work, ask its questions, and produce a plan. Before it can
-            call the job done, something has to critique it and something has
-            to prove it — a test run, a browser check, a CI rerun, or a gap
-            written down with your name on it. What it can't prove, it hands
-            back to you.
+            Builder Kit describes how to take a ticket through planning, implementation, review and verification.
+            Inspect the test results and check who reviewed the change. A recorded critique alone cannot establish independence.
           </p>
 
           <div class="hero-actions animate-fade-up delay-300">
@@ -109,6 +105,7 @@ const leftBehind: { file: string; note: string }[] = [
         </div>
 
         <div>
+          <p class="fine">Try the sample setup in a disposable folder first. The installer adds workflow files and hook configuration.</p>
           <Terminal class="animate-fade-in delay-300" title="install today">
             <p><span class="prompt">$ </span><span class="cmd">npx @kontourai/flow-agents init --runtime claude-code --activate-kit builder --yes</span></p>
           </Terminal>
@@ -225,7 +222,7 @@ const leftBehind: { file: string; note: string }[] = [
 
   <Section size="lg">
     <div class="container">
-      <Eyebrow gap="lg">Four runnable paths</Eyebrow>
+      <Eyebrow gap="lg">Three illustrated stages</Eyebrow>
       <Grid cols={3} gap="md">
         {path.map(({ step, title, body, accent }) => (
           <Card accent={accent} bar="top" pad="md">

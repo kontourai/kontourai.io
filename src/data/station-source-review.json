@@ -133,8 +133,8 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-28T22:43:25.358Z",
-      "note": "Reviewed Station agent and diff language against the public guides. The new export and sample belong to Fieldwork. Station instructions and capture are unchanged. The Nightly and sample capture limits remain.",
+      "reviewedAt": "2026-12-28T23:42:37.995Z",
+      "note": "Checked the optional Task review path against the settings guide, committed-range request, review prompt and evidence display. The reviewer looks for defects. The person running the example checks what the command actually tested.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -201,12 +201,32 @@
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/agent-configuration.md",
           "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
           "sha256": "57ab0740c0aada11f92b2d38c23a436cb430415f913df0fdb58d69e4d61b07c9"
+        },
+        {
+          "url": "https://github.com/kontourai/station/blob/main/docs/user/settings.md",
+          "revision": "85e33bc8db3bcb647e18fa9be09a735469f3a946",
+          "sha256": "c061c88221810f155703075ed437a0256778ffb64a4b381b9c7907564632744c"
+        },
+        {
+          "url": "https://github.com/kontourai/station/blob/main/src-server/services/evidence/task-code-review-module.ts",
+          "revision": "85e33bc8db3bcb647e18fa9be09a735469f3a946",
+          "sha256": "457b6fb3dc44529f89041436567e0e35fd2aa5391f2b5582f7873abeba27fb86"
+        },
+        {
+          "url": "https://github.com/kontourai/station/blob/main/src-server/services/evidence/review-evidence-module.ts",
+          "revision": "85e33bc8db3bcb647e18fa9be09a735469f3a946",
+          "sha256": "e4f2c86a0088b61bd76337074ad084ec56961f46b602f4bc99f1f82678befd44"
+        },
+        {
+          "url": "https://github.com/kontourai/station/blob/main/src-ui/src/views/task-workspace/TaskRoomVerification.tsx",
+          "revision": "85e33bc8db3bcb647e18fa9be09a735469f3a946",
+          "sha256": "5d3b2296b259bb5d56ca1d98a5e5b04394b49b4d50548951882cb0abbcde5cc0"
         }
       ],
       "outputs": [
         {
           "path": "src/pages/index.astro",
-          "sha256": "f16b06be4cc918bdd36e797c43f48d7987920526b72286427d5e67853ac250fe"
+          "sha256": "5407eda7b5723891afc4e35ba075b15e2e9dada237b3c24bcd2d0095b388e9da"
         },
         {
           "path": "src/pages/developers.astro",

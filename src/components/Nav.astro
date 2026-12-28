@@ -11,7 +11,7 @@ interface Props {
 }
 const { menu, teaser } = Astro.props;
 const path = Astro.url.pathname;
-const section = catalog.find(({ groups }) => groups.some(({ links }) =>
+const section = ['/builder-kit/', '/knowledge-kit/'].includes(path) ? 'developers' : catalog.find(({ groups }) => groups.some(({ links }) =>
   links.some(({ href }) => path.startsWith(href))))?.key ?? menu;
 ---
 <header class="nav">

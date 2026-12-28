@@ -29,7 +29,9 @@ test("Kontour leads with a real Station capture, Nightly setup and scoped sharin
   await expect(hero.locator("figcaption")).toContainText("2026-12-12");
   await expect(page.locator(".steps li")).toHaveCount(3);
   await expect(page.locator(".steps")).toContainText("Keep the computer running. If you set up Station through the desktop app, leave the app open.");
-  await expect(page.locator(".steps")).toContainText("If your workflow records checks");
+  await expect(page.locator(".steps")).toContainText("Task review preview shows saved Flow checks and independent reviews");
+  await expect(page.locator(".steps")).toContainText("Code reviews cover committed changes only");
+  await expect(page.getByRole("link", { name: "Task review preview" })).toHaveAttribute("href", /station\/blob\/[a-f0-9]{40}\/docs\/user\/settings.md#L1058-L1086/);
   for (const [title, text] of [
     ["Which build should I use?", "The Windows installer is unsigned"],
     ["Where does my work go?", "connected"],
@@ -81,7 +83,7 @@ test("the launch page keeps one Station walkthrough and optional updates", async
   await expect(page.locator('[data-umami-event="footer-station"]')).toHaveAttribute("href", "https://station.kontourai.io/");
   await expect(page.locator('[data-umami-event="footer-trust"]')).toHaveAttribute("href", "/trust/");
 
-  for (const product of ["flow", "veritas", "surface", "survey", "builder-kit", "knowledge-kit", "console", "fieldwork"]) {
+  for (const product of ["flow", "veritas", "surface", "survey", "console", "fieldwork"]) {
     await expect(page.locator(`[data-umami-event="footer-${product}"]`)).toHaveAttribute("href", `/${product}/`);
   }
   await expect(page.locator('[data-umami-event="footer-github"]')).toBeVisible();
@@ -1194,7 +1196,7 @@ test("developers page links Station extensions, engine and kits to the proof cha
   // Products is a category, not a page: the summary must not be a link.
   await expect(productsSummary).toHaveJSProperty("tagName", "SUMMARY");
   await expect(page.locator('[data-umami-event="nav-surface"]')).toBeHidden();
-  await expect(page.locator('[data-umami-event="nav-builder-kit"]')).toBeHidden();
+  await expect(page.locator('[data-umami-event="nav-builder-kit"],[data-umami-event="nav-knowledge-kit"]')).toHaveCount(0);
   // toBeVisible() ignores ancestor overflow clipping (learned on this PR's
   // first cut, where the panel was 100% clipped yet tests were green) — so
   // assert real hit-testability: the point at the link's center must
@@ -1208,7 +1210,7 @@ test("developers page links Station extensions, engine and kits to the proof cha
       return !!el && (el === link || link.contains(el));
     }, event);
   await productsSummary.click();
-  for (const event of ["nav-station", "nav-flow-agents", "nav-fieldwork", "nav-console"]) {
+  for (const event of ["nav-station", "nav-fieldwork", "nav-console"]) {
     expect(await hitTest(event), `${event} is not hit-testable inside the Products panel`).toBe(true);
   }
   // Station leads the shopfront and links out to its own site.
@@ -1218,7 +1220,9 @@ test("developers page links Station extensions, engine and kits to the proof cha
   await expect(page.locator('[data-umami-event="nav-fieldwork"]')).toHaveAttribute("href", "/fieldwork/");
   await expect(page.locator('[data-umami-event="nav-console"]')).toHaveAttribute("href", "/console/");
   await expect(page.locator('[data-umami-event="nav-flow-agents"]')).toHaveAttribute("href", "/flow-agents/");
-  // Every Products entry carries a mark, including the two new ones.
+  await expect(page.locator('[data-menu="products"] .entries a')).toHaveCount(3);
+  await expect(page.locator('[data-menu="products"] section').last()).toContainText("Across projects");
+  // Each application and developer tool carries a mark.
   const productsMarks = await page
     .locator('.nav-dropdown__panel [data-umami-event="nav-fieldwork"] svg, .nav-dropdown__panel [data-umami-event="nav-console"] svg, .nav-dropdown__panel [data-umami-event="nav-flow-agents"] svg')
     .count();
@@ -1226,8 +1230,9 @@ test("developers page links Station extensions, engine and kits to the proof cha
   await productsSummary.click();
 
   await devSummary.click();
-  await expect(page.locator('header.nav').getByText('Flow Agents kits')).toBeVisible();
-  for (const item of ["nav-surface", "nav-builder-kit", "nav-knowledge-kit"]) expect(await hitTest(item)).toBe(true);
+  await expect(page.locator('header.nav').getByText('Workflow examples')).toBeVisible();
+  await expect(page.locator('[data-umami-event="nav-workflows"]')).toHaveAttribute("href", "/flow-agents/#kits");
+  for (const item of ["nav-surface", "nav-flow-agents", "nav-workflows"]) expect(await hitTest(item)).toBe(true);
   // Hachure moved into the Developers menu with a mark of its own; the
   // Applications group is gone from here because Fieldwork is a Product now.
   expect(await hitTest("nav-hachure")).toBe(true);
@@ -1343,6 +1348,8 @@ test("flow agents page presents agent-tool discipline and status", async ({ page
   // verbatim Stop-hook output from the engine's own conformance fixture.
   await expect(page.getByText("Your agent says the tests pass.")).toBeVisible();
   await expect(page.getByText("This is a caught false-completion.")).toBeVisible();
+  await expect(page.getByText("loaded and trusted hooks")).toBeVisible();
+  await expect(page.getByText("Start in a disposable folder.")).toBeVisible();
   await expect(page.getByText("What it catches", { exact: true })).toBeVisible();
   // The two PreToolUse refusals, verbatim from config-protection.js.
   await expect(page.getByText("Modifying .eslintrc.json is not allowed.")).toBeVisible();
@@ -1857,7 +1864,10 @@ test("published bundles download and validate under the named validator", async 
 
 test("freshness pass keeps current claims distinct from frozen demonstrations", async ({ page }) => {
   await page.goto("/builder-kit/");
-  await expect(page.getByText("Four runnable paths")).toBeVisible();
+  await expect(page.getByText("Three illustrated stages")).toBeVisible();
+  await expect(page.locator(".step")).toHaveCount(3);
+  await page.goto("/fieldwork/");
+  await expect(page.locator("#what-it-costs")).toContainText("--max-tokens-per-attempt");
 
   await page.goto("/trust/");
   await expect(page.getByText("Blocking has two forms.")).toBeVisible();
@@ -1865,6 +1875,8 @@ test("freshness pass keeps current claims distinct from frozen demonstrations", 
 
   await page.goto("/knowledge-kit/");
   await expect(page.getByText("project provider records into a queryable graph")).toBeVisible();
+  await expect(page.getByText("Adapters can skip tests")).toBeVisible();
+  await expect(page.getByText("ℹ pass 69")).toHaveCount(0);
 
   await page.goto("/flow-agents/");
   await expect(page.getByText("an optional durable outbox relays them to Console at least once")).toBeVisible();

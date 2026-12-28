@@ -85,7 +85,9 @@ no automatic refresh command and does not qualify legal/store declarations,
 provider retention, installed runtimes or deployed pages.
 
 For local work, append `-- --checkout kontourai/station=/path/to/checkout` to
-the command. This explicitly checks working bytes rather than remote `main`.
+the command. Use `STATION_REVIEW_CHECKOUT=/path/to/checkout npm run check:site-verify`
+to reuse that choice for a full local build and validation. Both read local working
+bytes. Verify the revision first. CI and Cloudflare Pages reject local overrides.
 Keep registry version checks, screenshot capture provenance and publication
 verification separate from this source review.
 

@@ -217,30 +217,14 @@ const records: { title: string; body: string; accent: Accent }[] = [
               forking any of the kit's flows.
             </p>
             <p class="body byo-copy byo-copy--last">
-              The contract ships as a test suite you point at your own storage
-              — set <span class="mono-inline">KNOWLEDGE_ADAPTER</span> to your
-              adapter and it tells you what is missing. The two stores above are
-              just the first two things that passed it.
+              Run the contract suite in <code>@kontourai/flow-agents@11.5.1</code> against your adapter.
+              Set <span class="mono-inline">KNOWLEDGE_ADAPTER</span> to select it.
+              Adapters can skip tests, so inspect the skipped results as well as failures.
             </p>
           </div>
 
           <Terminal title="store contract suite">
             <p><span class="prompt">$ </span><span class="cmd">node node_modules/@kontourai/flow-agents/kits/knowledge/evals/contract-suite/suite.test.js</span></p>
-            <br />
-            <p class="info">▶ create: required field enforcement</p>
-            <p class="pass">  ✔ rejects missing provenance.agent</p>
-            <p class="pass">  ✔ rejects missing category</p>
-            <p class="info">▶ link: required evidence enforcement</p>
-            <p class="pass">  ✔ rejects nonexistent target_id</p>
-            <p class="info">▶ apply: required evidence enforcement</p>
-            <p class="pass">  ✔ rejects apply when no proposes link exists</p>
-            <p class="info">▶ identity: alias resolution survives restructure (AC3)</p>
-            <p class="pass">  ✔ old slug and short-id prefix still resolve after a recategorize</p>
-            <p class="muted">…</p>
-            <br />
-            <p class="info">ℹ tests 69</p>
-            <p class="pass">ℹ pass 69</p>
-            <p class="info">ℹ fail 0</p>
           </Terminal>
         </Split>
       </div>
