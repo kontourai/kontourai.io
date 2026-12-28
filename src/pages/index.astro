@@ -17,8 +17,8 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
 ---
 
 <Layout
-  title="Kontour AI · Check AI code and data before you keep it"
-  description="Review the actual diff in Station before keeping a code change, check proposed values beside their source in Fieldwork, or install Kontour’s open-source packages."
+  title="Kontour AI · Direct AI work and check what you keep"
+  description="Direct coding agents in Station on a computer you control. Return to your tasks and edits in one workspace, or check extracted values beside their sources in Fieldwork."
 >
   <Nav slot="header" active="home" />
 
@@ -27,8 +27,8 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
     <div class="container container--hero launch">
       <div>
         <Eyebrow accent="gold">Kontour AI</Eyebrow>
-        <h1 class="display-xl">Check the work <em>before you keep it.</em></h1>
-        <p class="lead">Run Claude Code or Codex in Station and inspect the diff before you merge. Pull figures from documents in Fieldwork with the exact source quote beside them.</p>
+        <h1 class="display-xl">Direct the work. <em>Check what you keep.</em></h1>
+        <p class="lead">Station gives you an open-source coding workspace on a computer you control. Come back to the plan, the agent’s replies and the files you’re changing. In Fieldwork, check each extracted value beside its source before you export.</p>
         <div class="actions">
           <a href={workspace.href + '#install'} class="btn-primary" data-umami-event="home-hero-station">Start with Station →</a>
           <a href="#tools" class="btn-ghost" data-umami-event="home-tools">See the tools</a>
@@ -59,9 +59,9 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
       <div class="routes">
         <article>
           <ProductMark product="station" size={30} />
-          <h3>Review agent diffs in Station</h3>
-          <p class="body">Run Claude Code or Codex on your own computer, reply from a paired phone, and read the actual diff before keeping a change.</p>
-          <a href="#station-start">Try a code change →</a>
+          <h3>Direct coding agents in Station</h3>
+          <p class="body">Start a task with Claude Code, Codex or another supported agent. Keep the brief and work chats together, reply from a paired phone and inspect the edits when you’re back.</p>
+          <a href="#station-start">Follow a task →</a>
         </article>
         <article>
           <ProductMark product="fieldwork" size={30} />
@@ -95,15 +95,15 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
   <Section id="station-start" tone="alt" borderTop>
     <div class="container">
       <Eyebrow accent="gold">Station walkthrough</Eyebrow>
-      <h2 class="display-md">Try one small code change.</h2>
+      <h2 class="display-md">Pick up where you left off.</h2>
       <ol class="steps">
         <li>
-          <h3>Ask for the change</h3>
-          <p class="body">Open a repository as a Project and create a Task. Write “Find the test command and add it to the README.” Choose <strong>Ask an agent</strong>.</p>
+          <h3>Start with a task</h3>
+          <p class="body">Open your Project and choose <strong>New Task</strong>. Write “Find the test command and add it to the README.” Check the proposed goal and checklist, then choose <strong>Create Task</strong>.</p>
         </li>
         <li>
-          <h3>Answer from your phone</h3>
-          <p class="body">Keep the computer running. If you set up Station through the desktop app, leave the app open. Choose <strong>Connect a device</strong>, open the reachable address in your phone’s browser and enter the pairing code. Open the Task and reply.</p>
+          <h3>Choose who does the work</h3>
+          <p class="body">Open the Task’s chat, choose <strong>Ask an agent</strong> and pick who should make the change. Choose <strong>Preview brief</strong> to see which instructions will go with your request before you send it.</p>
         </li>
         <li>
           <h3>Check the result</h3>
@@ -111,6 +111,14 @@ const stationCapabilitySources = getPublicEvidenceClaimSources('station.home-wor
         </li>
       </ol>
       <div class="details">
+        <details>
+          <summary>Can I reply from my phone?</summary>
+          <p class="body">Keep the computer running. If you set up Station through the desktop app, leave the app open. Choose <strong>Connect a device</strong>, open the reachable address in your phone’s browser and enter the pairing code. Open the Task and reply.</p>
+        </details>
+        <details>
+          <summary>Can I add my own tools?</summary>
+          <p class="body">Use the <a href="https://github.com/kontourai/station/blob/main/docs/guides/plugins.md">public plugin SDK</a> to add a layout, a model provider or tools for your project.</p>
+        </details>
         <details>
           <summary>Which build should I use?</summary>
           <p class="body">Choose a <a href={workspace.href + '#install'}>Nightly download</a> for Apple silicon Macs or Windows x64 PCs. The Windows installer is unsigned. On Linux x64, check the download list for an AppImage, DEB or RPM. To update a DEB or RPM installation, install the newer package. Use the server installer on macOS, Linux or Windows x64, or run from source. No stable release is published yet.</p>

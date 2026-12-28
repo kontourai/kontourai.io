@@ -133,8 +133,8 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-28T23:42:37.995Z",
-      "note": "Checked the optional Task review path against the settings guide, committed-range request, review prompt and evidence display. The reviewer looks for defects. The person running the example checks what the command actually tested.",
+      "reviewedAt": "2026-12-28T23:53:37.953Z",
+      "note": "Checked personal workspace, Task proposal, Preview brief, pairing, sharing, plugin SDK and optional review against the public setup guides and code. Creating a Task and starting an agent are separate actions. The capture only shows manual edits.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -226,7 +226,7 @@
       "outputs": [
         {
           "path": "src/pages/index.astro",
-          "sha256": "5407eda7b5723891afc4e35ba075b15e2e9dada237b3c24bcd2d0095b388e9da"
+          "sha256": "b88b859107ac71eae107802512a3dc480932a6af1faeb5cff16b1eaadd400db6"
         },
         {
           "path": "src/pages/developers.astro",
@@ -244,18 +244,22 @@
           "path": "src/data/product-status.json",
           "sha256": "23485dedf205d060914b0defa8ee478c1a88ce2f0af051f12715e9b79d1f19b3",
           "pointer": "/products/station"
+        },
+        {
+          "path": "src/lib/navigation.ts",
+          "sha256": "350879a27678582aceaa97dc7bb4c9a4837eeb71d2098a33891dabc36655f1fe"
         }
       ]
     },
     {
       "id": "website-privacy",
-      "reviewedAt": "2026-12-28T22:13:14.094Z",
-      "note": "Only the default description and share image text changed. Site analytics, worker, forms and headers are unchanged.",
+      "reviewedAt": "2026-12-28T23:53:37.953Z",
+      "note": "Updated the default page description. The analytics, forms, worker, headers and privacy notice are unchanged.",
       "limits": "Committed website source only; vendor retention, live configuration, and infrastructure logs unverified.",
       "inputs": [
         {
           "path": "src/layouts/Layout.astro",
-          "sha256": "780af3b06dc63331f8921d78cea89de0b62d5bf195dc2d6606060cdbdee326ad"
+          "sha256": "98ad160633a79b63bef1a03a05fcdcf3e7be0be4b8a01ac14c5e1330c56d7da1"
         },
         {
           "path": "public/analytics.js",

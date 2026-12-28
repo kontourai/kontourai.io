@@ -6,7 +6,7 @@ type Group = { title: string; links: Entry[] };
 type Menu = { key: string; label: string; groups: Group[] };
 
 const hints = {
-  station: 'Review agent code diffs locally',
+  station: 'Open-source workspace for coding agents',
   fieldwork: 'Review extracted values beside sources',
   'flow-agents': 'Compare completion claims with recorded logs',
   console: 'Review supplied checks across projects',

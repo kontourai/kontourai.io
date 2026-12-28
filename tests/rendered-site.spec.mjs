@@ -15,9 +15,9 @@ test("Kontour leads with a real Station capture, Nightly setup and scoped sharin
   await page.goto("/");
   const hero = page.locator(".launch");
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-  await expect(hero.getByRole("heading")).toHaveText("Check the work before you keep it.");
-  await expect(hero.locator(".lead")).toContainText("Claude Code or Codex in Station");
-  await expect(hero.locator(".lead")).toContainText("in Fieldwork with the exact source quote");
+  await expect(hero.getByRole("heading")).toHaveText("Direct the work. Check what you keep.");
+  await expect(hero.locator(".lead")).toContainText("open-source coding workspace on a computer you control");
+  await expect(hero.locator(".lead")).toContainText("In Fieldwork, check each extracted value beside its source");
   await expect(hero.locator("a.btn-primary")).toHaveAttribute("href", "https://station.kontourai.io/#install");
   await expect(hero.locator("a.btn-ghost")).toHaveAttribute("href", "#tools");
   await expect(page.locator('[data-umami-event="home-station-tour"]')).toHaveAttribute("href", "https://station.kontourai.io/#workspace");
@@ -28,11 +28,16 @@ test("Kontour leads with a real Station capture, Nightly setup and scoped sharin
   await expect(hero.locator("figcaption")).toContainText("no coding agent or paired phone");
   await expect(hero.locator("figcaption")).toContainText("2026-12-12");
   await expect(page.locator(".steps li")).toHaveCount(3);
-  await expect(page.locator(".steps")).toContainText("Keep the computer running. If you set up Station through the desktop app, leave the app open.");
+  await expect(page.locator(".steps")).toContainText("Preview brief");
+  await expect(page.locator(".steps")).toContainText("Create Task");
+  await expect(page.locator("#tools")).toContainText("Claude Code, Codex or another supported agent");
+  await expect(page.locator(".steps")).not.toContainText("pairing code");
   await expect(page.locator(".steps")).toContainText("Task review preview shows saved Flow checks and independent reviews");
   await expect(page.locator(".steps")).toContainText("Code reviews cover committed changes only");
   await expect(page.getByRole("link", { name: "Task review preview" })).toHaveAttribute("href", /station\/blob\/[a-f0-9]{40}\/docs\/user\/settings.md#L1058-L1086/);
   for (const [title, text] of [
+    ["Can I reply from my phone?", "Keep the computer running. If you set up Station through the desktop app, leave the app open."],
+    ["Can I add my own tools?", "public plugin SDK"],
     ["Which build should I use?", "The Windows installer is unsigned"],
     ["Where does my work go?", "connected"],
     ["Can a teammate join?", "accepting a Task invitation grants a Project role"],
@@ -405,7 +410,7 @@ test("pages without a custom description fall back to the company default", asyn
   await page.goto("/404/");
 
   const defaultDescription =
-    "Kontour AI builds standalone apps and open-source packages for reviewing agent code diffs, checking extracted data against its source, and recording workflow checks.";
+    "Direct coding agents in Station on a computer you control, return to your tasks across devices and check extracted values beside their sources in Fieldwork.";
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", defaultDescription);
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", defaultDescription);
 
