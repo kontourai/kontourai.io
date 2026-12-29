@@ -209,7 +209,14 @@ const operatingBenefits: { title: string; accent: Accent; items: string[] }[] = 
             and <code class="codechip" data-accent="cobalt-2">kontour-process-bridge</code>
             follows Flow Agents sessions, including the ones sitting blocked or
             waiting on a person. Both read those files without writing to them —
-            the run below is this site's own repo.
+            the output below is from an earlier run in this site's own repo.
+          </p>
+          <p class="body run__copy">
+            When the Console hub and Flow bridge run in the same folder, the
+            default local mirror can store each event twice. Run one watcher
+            with <code class="codechip" data-accent="cobalt-2">--no-local</code>
+            to skip that second write. Polling skips duplicates while that watcher
+            stays running. Restarting it can still append events already recorded.
           </p>
           <p class="fine run__cli">
             About that <code class="codechip" data-accent="cobalt">kontour</code> word:
@@ -227,13 +234,13 @@ const operatingBenefits: { title: string; accent: Accent; items: string[] }[] = 
         </div>
 
         <Terminal title="terminal">
-          <p class="t-line muted"># follow the Flow runs already in this repo</p>
-          <p class="t-line"><span class="prompt">$ </span><span class="cmd">npx --package @kontourai/console kontour-flow-bridge --flow-root .kontourai/flow --watch</span></p>
+          <p class="t-line muted"># with the hub running, open a second terminal in the same repo</p>
+          <p class="t-line"><span class="prompt">$ </span><span class="cmd">npx --package @kontourai/console kontour-flow-bridge --flow-root .kontourai/flow --no-local --watch</span></p>
           <p class="t-line">kontourai-kontourai-io-208: 7 events (<span class="pass">7 accepted</span>, 0 duplicate, 0 failed)</p>
           <p class="t-line">kontourai-kontourai-io-212: 12 events (<span class="pass">12 accepted</span>, 0 duplicate, 0 failed)</p>
           <p class="t-line info">watching .kontourai/flow every 2000ms; Ctrl+C to stop</p>
           <br />
-          <p class="t-line muted"># same records, read back without the UI</p>
+          <p class="t-line muted"># after Ctrl+C, inspect the records saved by the hub</p>
           <p class="t-line"><span class="prompt">$ </span><span class="cmd">npx --package @kontourai/console console-inspect local .kontourai/console</span></p>
           <p class="t-line">Console local inspection</p>
           <br />

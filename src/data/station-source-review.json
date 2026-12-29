@@ -4,8 +4,8 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-29T02:36:39.738Z",
-      "note": "The changes cover answers and reviews. The folder import disclosure remains accurate. The previously checked desktop and portable builds lack the Project import switch on main.",
+      "reviewedAt": "2026-12-29T17:50:50.712Z",
+      "note": "The update guide explains how unsent messages and attached files return to the composer. The disclosures about sent files, retention and folder imports still apply. No new build was qualified.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
@@ -125,8 +125,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "c671dd80928b9c62e1d4ad571352d3ed5e7335c4",
-          "sha256": "cd7736bf91e014513659972c79f9156773788b52c072ecf65cbd7fa97bf4d8c4"
+          "revision": "76fa82c6108261dace1c5b2eac5cf5c76d557ef6",
+          "sha256": "7e01c6925c1d13e2bde64a8b6712486e15386b85ced0f8aafcbbfafd57e2bd70"
         }
       ],
       "outputs": [
@@ -138,8 +138,8 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-29T03:48:23.869Z",
-      "note": "Compared the README, setup and connection guides, settings and recorded review display. A kept answer can point to evidence. Independent reviews still cover committed edits and can become outdated when requirements change. Existing setup and pairing guidance still applies. No new build or screenshot qualification. Feedback links now opt out of email rewriting. Contact addresses, subjects and Station guidance are unchanged.",
+      "reviewedAt": "2026-12-29T17:50:50.712Z",
+      "note": "Reviewed startup retries, reload prompts and CLI dependency updates. The public plugin, setup and pairing instructions still apply. The CLI package version is unchanged. No new desktop or portable build was qualified.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -169,8 +169,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/plugins.md",
-          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
-          "sha256": "f8004aa5439212a460a0a2e993dba60b9f8b13d36e6027bcc7011ba6fe17cca4"
+          "revision": "76fa82c6108261dace1c5b2eac5cf5c76d557ef6",
+          "sha256": "c94f60c9dbe03a3e46f07841d43f74ca6694c406a3b2c12a0c15fd23cacdbcac"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/release-channel-ports.md",
@@ -184,8 +184,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "c671dd80928b9c62e1d4ad571352d3ed5e7335c4",
-          "sha256": "cd7736bf91e014513659972c79f9156773788b52c072ecf65cbd7fa97bf4d8c4"
+          "revision": "76fa82c6108261dace1c5b2eac5cf5c76d557ef6",
+          "sha256": "7e01c6925c1d13e2bde64a8b6712486e15386b85ced0f8aafcbbfafd57e2bd70"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.ps1",
@@ -199,8 +199,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/packages/cli/package.json",
-          "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
-          "sha256": "56bb8bf43b86ab3c9a5e8b904f835fa009250e0d87a616487cdac4c2948bcd9b"
+          "revision": "76fa82c6108261dace1c5b2eac5cf5c76d557ef6",
+          "sha256": "450a739b8ff6153751301b9ac531dafba6ef249995ded52606a07ac6d8d5937a"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/agent-configuration.md",

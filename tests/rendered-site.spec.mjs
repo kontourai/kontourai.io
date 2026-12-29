@@ -858,7 +858,9 @@ test("console page presents the suite operating plane and operator outcomes", as
   );
   await expect(page.getByText("there is also a separate suite router")).toBeVisible();
   await expect(page.getByText("install one of them globally rather than both")).toBeVisible();
-  await expect(page.getByText("kontour-flow-bridge --flow-root .kontourai/flow --watch")).toBeVisible();
+  await expect(page.getByText("kontour-flow-bridge --flow-root .kontourai/flow --no-local --watch")).toBeVisible();
+  await expect(page.getByText("Restarting it can still append events already recorded.")).toBeVisible();
+  await expect(page.getByText("kontour-flow-bridge --flow-root .kontourai/flow --watch")).toHaveCount(0);
   // The registry documents API routes; some UI content is derived client-side,
   // so "everything the UI renders" was broader than the spec covers.
   await expect(page.getByText("for every endpoint the UI calls")).toBeVisible();
