@@ -47,6 +47,8 @@ test("Kontour leads with a real Station capture, Nightly setup and scoped sharin
     await summary.click();
     await expect(summary.locator("..")).toContainText(new RegExp(text, "i"));
   }
+  await expect(page.getByText(/pairing code.*If asked, type the phone’s six digits on your computer/)).toBeVisible();
+  await expect(page.getByText(/existing folder can bring full Claude Code or Codex chats/)).toBeVisible();
   await expect(page.getByText(/Read-only guests can’t edit Tasks or run agents/)).toBeVisible();
   await expect(page.getByText(/separate browser permission and the Shared Task agents preview/)).toBeVisible();
   await expect(page.getByText(/guests start with read-only access/)).toBeVisible();
@@ -54,6 +56,14 @@ test("Kontour leads with a real Station capture, Nightly setup and scoped sharin
   await expect(page.locator('[data-umami-event="home-station-privacy"]')).toHaveAttribute("href", "/privacy/station/");
   await expect(page.locator('[data-umami-event="home-station-setup"]')).toHaveAttribute("href", "https://kontourai.github.io/station/docs/user/getting-started.html");
   await expect(page.locator('[data-umami-event="home-hero-github"]')).toHaveAttribute("href", "https://github.com/kontourai/station");
+});
+
+test("the Station privacy link explains imports without promising a Nightly opt-out", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("Where does my work go?", { exact: true }).click();
+  await page.locator('[data-umami-event="home-station-privacy"]').click();
+  await expect(page.getByText(/existing folder can bring full Claude Code or Codex chats/)).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("Copy chats from other tools");
 });
 
 test("the example works by keyboard without scripts or motion", async ({ browser }) => {

@@ -4,8 +4,8 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-28T21:38:41.769Z",
-      "note": "Reviewed usage choices, receiver retention, linked reports, diagnostics, voice, push metadata and file retention against the declared policy and supporting source. This does not test deployed builds or delivery.",
+      "reviewedAt": "2026-12-29T02:07:39.453Z",
+      "note": "Compared the monitoring status and agent question records with the existing disclosure. Added the possible import of full chats from an existing folder. Checked the getting-started guide on main and on desktop 3e8867ad and portable d99907f2. The project import switch on main is absent in those builds.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
@@ -30,8 +30,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/reference/usage-telemetry.md",
-          "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
-          "sha256": "01b76c5a12bade50b87beb8a9c38455101e1daea5d092ca95929d3957489ea63"
+          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
+          "sha256": "ff8836402ce97805026c4389608886327e74a07193c031946a40d03830b1fb26"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/knowledge-store/memory-root.ts",
@@ -95,8 +95,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/agent-configuration.md",
-          "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
-          "sha256": "57ab0740c0aada11f92b2d38c23a436cb430415f913df0fdb58d69e4d61b07c9"
+          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
+          "sha256": "c112796731af3209a32f44afe973491948f99dc2e90482c5150b45e4ce0d01a8"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/local-speech.md",
@@ -122,19 +122,24 @@
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/knowledge.md",
           "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
           "sha256": "781dc2d758bda6bc4481a570b0b4e57e50f290a05d65e2e2e0ea9a4c5257c43f"
+        },
+        {
+          "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
+          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
+          "sha256": "1513922f2a7135510df39279c2fdfa30e01856b7b9a2b48e7bf594858ad83af3"
         }
       ],
       "outputs": [
         {
           "path": "src/pages/privacy/station.astro",
-          "sha256": "cadd4a251ce1089454a9ef9e92c2d8b0e5653f521b572730aeca088e16cca54c"
+          "sha256": "d36da0df22833a15a5ca1bb1d4843898baba91c6f01bbf27bd73f26556b09033"
         }
       ]
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-28T23:53:37.953Z",
-      "note": "Checked personal workspace, Task proposal, Preview brief, pairing, sharing, plugin SDK and optional review against the public setup guides and code. Creating a Task and starting an agent are separate actions. The capture only shows manual edits.",
+      "reviewedAt": "2026-12-29T02:07:39.700Z",
+      "note": "Checked device approval, relay limits, the agent picker, plugin timeouts, installer guards and Nightly guidance. An approving computer may require six digits from the phone. Folder imports can copy existing chats. The dated image shows manual edits only.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -144,8 +149,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/connections.md",
-          "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
-          "sha256": "49482f5e86cb63364fd67e5c1a594eb452d4fdf91d04d252244277ea2c779b95"
+          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
+          "sha256": "b98ea9e0333c187005b6af5c99d08bc9c17d3ef4810f1a7231a2540ae7e5157c"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
@@ -154,18 +159,18 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/machine-relationships.md",
-          "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
-          "sha256": "1410cffdf93cb186174041c28c974a6495e92d237bc2f5b00b0e25897050dd33"
+          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
+          "sha256": "ca7270ba962743d546f6033742c02c41d3d2808df3aa4d840bf25114eb1dd69d"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/nightly.md",
-          "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
-          "sha256": "1624abebf9450d58d3a609a1ef9bef6e506938a1c0b56c61a86167900b38a7f8"
+          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
+          "sha256": "8737340df630d7cbb6c1510742ed04363161c123a2e493c312249b0551ef5130"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/plugins.md",
-          "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
-          "sha256": "52330d6dd3f41b69c5f8e5d99e7aeadd89a05edd24759e83fc119daddb786751"
+          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
+          "sha256": "f8004aa5439212a460a0a2e993dba60b9f8b13d36e6027bcc7011ba6fe17cca4"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/release-channel-ports.md",
@@ -179,18 +184,18 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
-          "sha256": "39aa68e46531fe6b3d76014c4393c8b17420e503216f57dd17d3b85efd27e68d"
+          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
+          "sha256": "1513922f2a7135510df39279c2fdfa30e01856b7b9a2b48e7bf594858ad83af3"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.ps1",
-          "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
-          "sha256": "694d3ea83e6fdb3c7bdf4d14c05941667e5c8e6e270fa21afddf0af3daa3bce9"
+          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
+          "sha256": "0fc7be51d50f3baa6c8e92ca9a7404c76f35b5027d8d949405c2181fbe2b3be7"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.sh",
-          "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
-          "sha256": "1c54f84a009b473f64f91ef094a2cdc60f6d78dd669f6f1c3bb6ea2acd4475e8"
+          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
+          "sha256": "8d49f3690ab6676367f804fc66cc43e4181290b46c71c424d5ca7fbd5e77df80"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/packages/cli/package.json",
@@ -199,13 +204,13 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/agent-configuration.md",
-          "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
-          "sha256": "57ab0740c0aada11f92b2d38c23a436cb430415f913df0fdb58d69e4d61b07c9"
+          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
+          "sha256": "c112796731af3209a32f44afe973491948f99dc2e90482c5150b45e4ce0d01a8"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/settings.md",
-          "revision": "85e33bc8db3bcb647e18fa9be09a735469f3a946",
-          "sha256": "c061c88221810f155703075ed437a0256778ffb64a4b381b9c7907564632744c"
+          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
+          "sha256": "c91268ed449a4c0b8f213aa5cecc198752e1ecadc3305c8a37d90775a0da2b9d"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/evidence/task-code-review-module.ts",
@@ -226,7 +231,7 @@
       "outputs": [
         {
           "path": "src/pages/index.astro",
-          "sha256": "b88b859107ac71eae107802512a3dc480932a6af1faeb5cff16b1eaadd400db6"
+          "sha256": "f418f802ebb8ac4110bdbef1fa8ebd407c84c5971aab34999a3843ddcc05d364"
         },
         {
           "path": "src/pages/developers.astro",
