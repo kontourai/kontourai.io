@@ -1,4 +1,5 @@
 ---
+import LiteralText from '@/components/LiteralText.astro';
 import Layout from '@/layouts/Layout.astro';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
@@ -217,7 +218,7 @@ const records: { title: string; body: string; accent: Accent }[] = [
               forking any of the kit's flows.
             </p>
             <p class="body byo-copy byo-copy--last">
-              Run the contract suite in <code>@kontourai/flow-agents@11.5.1</code> against your adapter.
+              Run the contract suite in <LiteralText><code>@kontourai/flow-agents@11.5.1</code></LiteralText> against your adapter.
               Set <span class="mono-inline">KNOWLEDGE_ADAPTER</span> to select it.
               Adapters can skip tests, so inspect the skipped results as well as failures.
             </p>

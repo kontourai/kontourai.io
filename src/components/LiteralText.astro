@@ -1,0 +1,8 @@
+---
+/**
+ * Cloudflare can mistake package@1.2.3 for an email address. Keep commands,
+ * evidence and public contact links readable without its decoder script.
+ * Only the fixed comments use set:html. Astro still escapes the slot content.
+ */
+---
+<Fragment set:html="<!--email_off-->" /><slot /><Fragment set:html="<!--email_on-->" />

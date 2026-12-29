@@ -1,4 +1,5 @@
 ---
+import LiteralText from '@/components/LiteralText.astro';
 import Layout from '@/layouts/Layout.astro';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
@@ -227,7 +228,7 @@ const sourceNames: Record<string, string> = {
         <pre class="code"><span class="t-com"># Node 22 · no API key, no network · install output omitted</span>{'\n'}<span class="t-kw">npm</span> install <span class="t-str">@kontourai/fieldwork@{transcriptVersion}</span>{'\n'}{'\n'}<span class="t-kw">npx</span> fieldwork run --task task.json --source vendor-agreement.txt --json{'\n'}<span class="t-str">&#123;"ok":true,"apiVersion":"fieldwork.kontourai.io/v1","kind":"FieldworkRunResult",</span>{'\n'}<span class="t-str"> "runDirectory":"…/.fieldwork/runs/run-bc32a8a21fef4afa",</span>{'\n'}<span class="t-str"> "runResource":"fieldwork-run:v1:vendor-obligations:bc32a8a21fef4afa","proposalCount":2&#125;</span>{'\n'}{'\n'}<span class="t-kw">npx</span> fieldwork inspect .fieldwork/runs/run-bc32a8a21fef4afa --include-excerpts --output inspect.json --json{'\n'}<span class="t-str">&#123;"ok":true,"output":"inspect.json"&#125;</span>{'\n'}{'\n'}<span class="t-kw">jq</span> -c '.spec.candidates[] | &#123;field, excerpt, locator: "chars:\(.start)-\(.end)"&#125;' inspect.json{'\n'}<span class="t-str">&#123;"field":"obligation","excerpt":"Obligation: Deliver the monthly security report","locator":"chars:27-74"&#125;</span>{'\n'}<span class="t-str">&#123;"field":"deadline","excerpt":"Deadline: 2027-03-31","locator":"chars:75-95"&#125;</span>{'\n'}{'\n'}<span class="t-kw">npx</span> fieldwork export .fieldwork/runs/run-bc32a8a21fef4afa --output reviewed.json --json{'\n'}<span class="warn">&#123;"ok":false,"error":&#123;"code":"FIELDWORK_ERROR","message":"Export refused: unresolved-review-item, unresolved-review-item"&#125;&#125;</span></pre>
       </Terminal>
       <p class="fine terminal-receipt">
-        Verbatim output from <code>@kontourai/fieldwork@{transcriptVersion}</code> run on {transcriptRunOn}, with
+        Verbatim output from <LiteralText><code>@kontourai/fieldwork@{transcriptVersion}</code></LiteralText> run on {transcriptRunOn}, with
         two edits for length: the absolute <code>runDirectory</code> path is shortened to <code>…</code>,
         and the first JSON response is wrapped across three lines. Nothing else was changed. Run
         identifiers are derived from the task and source, so on{' '}

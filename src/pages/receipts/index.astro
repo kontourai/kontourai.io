@@ -1,4 +1,5 @@
 ---
+import LiteralText from '@/components/LiteralText.astro';
 import DeliverySummary from '@/components/DeliverySummary.astro';
 import Layout from '@/layouts/Layout.astro';
 import Nav from '@/components/Nav.astro';
@@ -404,7 +405,7 @@ const blockedSubjectHash = blockedClaim.subjectId.replace(/^working-tree:/, '');
 
               <div class="receipt-verify">
                 <p class="label-sm receipt-verify-label">Check it yourself</p>
-                <code class="receipt-verify-cmd">npx @kontourai/surface@{surfacePin} report --input {receipt.slug}.trust.bundle --format summary</code>
+                <LiteralText><code class="receipt-verify-cmd">npx @kontourai/surface@{surfacePin} report --input {receipt.slug}.trust.bundle --format summary</code></LiteralText>
               </div>
             </Card>
           );

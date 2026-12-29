@@ -1,4 +1,5 @@
 ---
+import LiteralText from '@/components/LiteralText.astro';
 import { getPublicEvidenceClaimSources } from '@/lib/public-evidence';
 import Layout from '@/layouts/Layout.astro';
 import Nav from '@/components/Nav.astro';
@@ -29,7 +30,7 @@ const topics = [
       <h1 class="display-lg">What did you try?</h1>
       <p class="lead">The most useful feedback starts with a real change you tried to make. Tell us what you expected and what happened instead.</p>
       <div class="actions">
-        <a href="mailto:hello@kontourai.io?subject=Product%20feedback" class="btn-primary" data-umami-event="early-access-hero-email">hello@kontourai.io ↗</a>
+        <LiteralText><a href="mailto:hello@kontourai.io?subject=Product%20feedback" class="btn-primary" data-umami-event="early-access-hero-email">hello@kontourai.io ↗</a></LiteralText>
         <a href="https://station.kontourai.io/#install" class="btn-ghost" data-umami-event="early-access-hero-station">Try Station Nightly →</a>
       </div>
       <p class="fine">Nightly is a testing channel. No signup required. <a href="/support/">Get setup help</a></p>
@@ -44,7 +45,7 @@ const topics = [
     <div class="container container--readable">
       {topics.map(([title, description]) => (
         <article>
-          <h2><a href={`mailto:hello@kontourai.io?subject=${encodeURIComponent(title)}`}>{title} ↗</a></h2>
+          <h2><LiteralText><a href={`mailto:hello@kontourai.io?subject=${encodeURIComponent(title)}`}>{title} ↗</a></LiteralText></h2>
           <p class="body">{description}</p>
         </article>
       ))}
