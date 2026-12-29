@@ -4,8 +4,8 @@
   "reviews": [
     {
       "id": "station-public-privacy",
-      "reviewedAt": "2026-12-29T02:07:39.453Z",
-      "note": "Compared the monitoring status and agent question records with the existing disclosure. Added the possible import of full chats from an existing folder. Checked the getting-started guide on main and on desktop 3e8867ad and portable d99907f2. The project import switch on main is absent in those builds.",
+      "reviewedAt": "2026-12-29T02:36:39.738Z",
+      "note": "The changes cover answers and reviews. The folder import disclosure remains accurate. The previously checked desktop and portable builds lack the Project import switch on main.",
       "limits": "Source consistency only. The declared inventory is incomplete; legal/store classification, provider retention, real delivery and deployed pages are not qualified.",
       "inputs": [
         {
@@ -125,8 +125,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
-          "sha256": "1513922f2a7135510df39279c2fdfa30e01856b7b9a2b48e7bf594858ad83af3"
+          "revision": "c671dd80928b9c62e1d4ad571352d3ed5e7335c4",
+          "sha256": "cd7736bf91e014513659972c79f9156773788b52c072ecf65cbd7fa97bf4d8c4"
         }
       ],
       "outputs": [
@@ -138,19 +138,19 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-29T02:07:39.700Z",
-      "note": "Checked device approval, relay limits, the agent picker, plugin timeouts, installer guards and Nightly guidance. An approving computer may require six digits from the phone. Folder imports can copy existing chats. The dated image shows manual edits only.",
+      "reviewedAt": "2026-12-29T02:36:39.738Z",
+      "note": "Compared the README, setup and connection guides, settings and recorded review display. A kept answer can point to evidence. Independent reviews still cover committed edits and can become outdated when requirements change. Existing setup and pairing guidance still applies. No new build or screenshot qualification.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
           "url": "https://github.com/kontourai/station/blob/main/README.md",
-          "revision": "f59afbc6fc446f1c47627594dde829d34b292b1c",
-          "sha256": "4cb4d7402e9b53d6fd6363430bcb52b814095e44860529c5095d7b5154f16022"
+          "revision": "c671dd80928b9c62e1d4ad571352d3ed5e7335c4",
+          "sha256": "b39a62dc7eeffd0a19bc589b4fb625d4ccab080cf4525df80206e5ae64228a83"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/connections.md",
-          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
-          "sha256": "b98ea9e0333c187005b6af5c99d08bc9c17d3ef4810f1a7231a2540ae7e5157c"
+          "revision": "c671dd80928b9c62e1d4ad571352d3ed5e7335c4",
+          "sha256": "6e8dc095bbc5b87f8ed1df4e4e521d1e0428e7e1400128146f00eda36c73ae61"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/guides/deployment-authentication.md",
@@ -184,8 +184,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/getting-started.md",
-          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
-          "sha256": "1513922f2a7135510df39279c2fdfa30e01856b7b9a2b48e7bf594858ad83af3"
+          "revision": "c671dd80928b9c62e1d4ad571352d3ed5e7335c4",
+          "sha256": "cd7736bf91e014513659972c79f9156773788b52c072ecf65cbd7fa97bf4d8c4"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/install.ps1",
@@ -209,8 +209,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/docs/user/settings.md",
-          "revision": "635df8ac5c161871e1a7cf5c8bec3e4022372476",
-          "sha256": "c91268ed449a4c0b8f213aa5cecc198752e1ecadc3305c8a37d90775a0da2b9d"
+          "revision": "c671dd80928b9c62e1d4ad571352d3ed5e7335c4",
+          "sha256": "e0d7562791a51793c92341fed042617d3194c1e3e4a72eec0afc235d06c9a097"
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-server/services/evidence/task-code-review-module.ts",
@@ -224,8 +224,8 @@
         },
         {
           "url": "https://github.com/kontourai/station/blob/main/src-ui/src/views/task-workspace/TaskRoomVerification.tsx",
-          "revision": "85e33bc8db3bcb647e18fa9be09a735469f3a946",
-          "sha256": "5d3b2296b259bb5d56ca1d98a5e5b04394b49b4d50548951882cb0abbcde5cc0"
+          "revision": "c671dd80928b9c62e1d4ad571352d3ed5e7335c4",
+          "sha256": "d0d157d15bf7a4a0c01f2c7dcb9270c4a39d4e98bf45bdd90416a71a5c7b0700"
         }
       ],
       "outputs": [
