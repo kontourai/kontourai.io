@@ -1,4 +1,5 @@
 ---
+import LiteralText from '@/components/LiteralText.astro';
 import Layout from '@/layouts/Layout.astro';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
@@ -282,7 +283,7 @@ const claimById = new Map(derived.claims.map((claim) => [claim.id, claim]));
                 {GAP_TYPE_GLOSS[gap.type] ? ` — ${GAP_TYPE_GLOSS[gap.type]}.` : ''}
               </p>
               <p class="gap-claim">
-                On the claim: “{truncate(claimById.get(gap.claimId)?.fieldOrBehavior ?? gap.claimId, 400)}”
+                On the claim: “<LiteralText>{truncate(claimById.get(gap.claimId)?.fieldOrBehavior ?? gap.claimId, 400)}</LiteralText>”
               </p>
               <p class="gap-meta mono-inline">{truncate(gap.claimId, 140)}</p>
               {gap.policyId && <p class="gap-meta mono-inline">under policy {gap.policyId}</p>}
@@ -308,7 +309,7 @@ const claimById = new Map(derived.claims.map((claim) => [claim.id, claim]));
                 <span class={`trust-badge trust-badge--${badgeVariant(claim.status)}`}>
                   {claim.status}
                 </span>
-                <p class="unsupported-text">{truncate(claim.fieldOrBehavior, 600)}</p>
+                <p class="unsupported-text"><LiteralText>{truncate(claim.fieldOrBehavior, 600)}</LiteralText></p>
                 <p class="unsupported-id mono-inline">{truncate(claim.id, 140)}</p>
               </li>
             ))}
@@ -359,7 +360,7 @@ const claimById = new Map(derived.claims.map((claim) => [claim.id, claim]));
               <span class="evidence-method mono-inline">{item.method}</span>
               <span class="evidence-type">{item.evidenceType}</span>
             </div>
-            <p class="evidence-summary">{truncate(item.excerptOrSummary ?? '', 320)}</p>
+            <p class="evidence-summary"><LiteralText>{truncate(item.excerptOrSummary ?? '', 320)}</LiteralText></p>
             <p class="evidence-source mono-inline">{item.sourceRef}</p>
           </li>
         ))}
@@ -409,7 +410,7 @@ const claimById = new Map(derived.claims.map((claim) => [claim.id, claim]));
                   </td>
                   <td>
                     <span class="claim-subject mono-inline">{claim.subjectId}</span>
-                    <span class="claim-field">{claim.fieldOrBehavior}</span>
+                    <span class="claim-field"><LiteralText>{claim.fieldOrBehavior}</LiteralText></span>
                   </td>
                   <td>
                     <span class="claim-type">{claim.claimType}</span>

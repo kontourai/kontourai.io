@@ -138,8 +138,8 @@
     },
     {
       "id": "station-public-product-content",
-      "reviewedAt": "2026-12-29T02:36:39.738Z",
-      "note": "Compared the README, setup and connection guides, settings and recorded review display. A kept answer can point to evidence. Independent reviews still cover committed edits and can become outdated when requirements change. Existing setup and pairing guidance still applies. No new build or screenshot qualification.",
+      "reviewedAt": "2026-12-29T03:48:23.869Z",
+      "note": "Compared the README, setup and connection guides, settings and recorded review display. A kept answer can point to evidence. Independent reviews still cover committed edits and can become outdated when requirements change. Existing setup and pairing guidance still applies. No new build or screenshot qualification. Feedback links now opt out of email rewriting. Contact addresses, subjects and Station guidance are unchanged.",
       "limits": "Station statements only; other products on shared pages are outside this review. Public CLI metadata is independently checked against npm. No new screenshot, install or release certification.",
       "inputs": [
         {
@@ -239,7 +239,7 @@
         },
         {
           "path": "src/pages/early-access.astro",
-          "sha256": "747b7657d85a6f611861ffb67d04cf8b5c2b997e00fe84e00088525852f1b97b"
+          "sha256": "22623c6785a06838ffbcd187cbad4e2ef81b8c067e60690483e053a545b8ae67"
         },
         {
           "path": "src/data/public-evidence-registry.json",

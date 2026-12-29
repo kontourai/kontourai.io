@@ -36,6 +36,21 @@ npm run test:rendered           # production build plus Playwright coverage
 Run `npm run check:site-verify && npm run test:rendered` before treating a site change as
 merge-ready.
 
+## Commands and contact links
+
+Cloudflare can mistake a pinned version like `fieldwork@0.15.2` for an email
+address. Use [LiteralText](src/components/LiteralText.astro) around published
+versions and public contact links outside a Terminal. Terminal already wraps
+its contents. Avoid nesting these markers. The rendered tests check the built
+HTML, including versions supplied by receipt data.
+
+After deploying the current build, compare the live HTML with `dist/` before
+JavaScript runs.
+
+```sh
+CHECK_LIVE_LITERALS=1 pnpm exec playwright test tests/literal-text.spec.mjs
+```
+
 ## Source map
 
 - [`src/pages/`](src/pages/) contains Astro routes and product pages.
