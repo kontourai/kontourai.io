@@ -92,7 +92,7 @@ const kits: { name: string; href: string; job: string; note: string; accent: Acc
 
 <Layout
   title="Flow Agents - Make your coding agent show its work · Kontour AI"
-  description="Your agent says the tests pass. Flow Agents checks that against a log of what actually ran, and holds the “done” when the two disagree. It installs into the coding agent you already use."
+  description="Compare agent completion claims with recorded command logs. Blocking depends on your runtime and hook settings."
 >
   <Nav slot="header" active="flow-agents" />
 
@@ -111,15 +111,13 @@ const kits: { name: string; href: string; job: string; note: string; accent: Acc
           <p class="product-tagline animate-fade-up delay-100" data-accent="chalk-2">make your coding agent show its work — in the tools you already run</p>
 
           <p class="hero-copy hero-copy--wide animate-fade-up delay-200">
-            Your agent says the tests pass. Flow Agents checks that claim
-            against a log of what actually ran — and when the two disagree, it
-            holds the “done” and shows you both. It installs into the coding
-            agent you already use, so you keep your tools and the agent picks
-            up the habit of leaving evidence behind.
+            Your agent says the tests pass. Flow Agents compares that claim with recorded command logs.
+            On Claude Code and Codex, loaded and trusted hooks can block completion when evidence is missing.
+            Repeated gaps can hand the decision back to you. <a href="#enforcement">Check your runtime and settings →</a>
           </p>
 
           <div class="hero-actions animate-fade-up delay-300">
-            <a href="#install" class="btn-primary" data-umami-event="flow-agents-hero-install">Try it on one repo -></a>
+            <a href="#install" class="btn-primary" data-umami-event="flow-agents-hero-install">Try it in a disposable folder →</a>
             <a href="https://kontourai.github.io/flow-agents/" target="_blank" rel="noopener" class="btn-ghost" data-umami-event="flow-agents-hero-docs">Read the docs</a>
             <a href="https://www.npmjs.com/package/@kontourai/flow-agents" target="_blank" rel="noopener" class="btn-ghost" data-umami-event="flow-agents-hero-npm">npm package</a>
           </div>
@@ -178,7 +176,7 @@ const kits: { name: string; href: string; job: string; note: string; accent: Acc
             Both of those refusals land at the tool call, before the write or
             the command goes through. The done-check — the one that compares a
             claimed pass against the capture log — is the one that can stop a
-            finish, and out of the box it blocks on Claude Code and Codex.
+            finish when Claude Code or Codex loads and trusts the blocking hook.
             Kiro can opt in to blocking. The opencode and pi completion callbacks are advisory. Hook settings can change which checks run.
           </p>
           <p class="fine measure catch-copy">
@@ -299,6 +297,8 @@ const kits: { name: string; href: string; job: string; note: string; accent: Acc
           </p>
         </div>
 
+        <div>
+        <p class="body measure">Start in a disposable folder. The installer writes hook scripts, configuration and kit files. Replace the example destination with that folder.</p>
         <Terminal title="install">
           <p><span class="prompt">$ </span><span class="cmd">npx @kontourai/flow-agents init --dest ~/dev/my-project</span></p>
           <br />
@@ -314,6 +314,7 @@ const kits: { name: string; href: string; job: string; note: string; accent: Acc
           <p class="muted term-wrap">  - Run your agent inside ~/dev/my-project -- Flow Agents hooks are already wired.</p>
           <p class="muted term-wrap">  - Re-run `flow-agents init` anytime to reconfigure runtime, destination, or Console connection.</p>
         </Terminal>
+        </div>
       </Split>
     </div>
   </Section>

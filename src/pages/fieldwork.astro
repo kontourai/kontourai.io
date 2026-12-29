@@ -114,7 +114,7 @@ const evidence: { title: string; body: string; href: string; label: string; acce
   },
   {
     title: 'What a model call leaves behind',
-    body: 'When you point a run at a live model, each call records what ran, what it used, what it cost, and what failed — without your document text, your credentials, or raw diagnostics.',
+    body: 'Live runs distinguish estimated costs from reported usage and costs when available. Check the provider bill for actual charges.',
     href: sources.readme,
     label: 'Read the runtime note →',
     accent: 'gold',
@@ -383,8 +383,8 @@ The signature page of the executed agreement records a renewal date of
         Unstructured documents may require your own model. Fieldwork doesn’t ship or resell
         one. You point a run at a coding agent you’re already signed in to
         (<span class="codechip">--runtime claude-code:sonnet</span>, <span class="codechip">--runtime codex:gpt-5</span>), or at your own
-        API key — which requires a spend ceiling and a rate assumption you set
-        (<span class="codechip">--max-cost-usd</span>, <span class="codechip">--estimated-usd-per-1k-tokens</span>) before the first call.
+        API key — in direct SDK mode. Set a spend ceiling, per-attempt token limit and estimated rate
+        (<span class="codechip">--max-cost-usd</span>, <span class="codechip">--max-tokens-per-attempt</span>, <span class="codechip">--estimated-usd-per-1k-tokens</span>) before the first call.
         Which runtime you chose is part of the run’s identity, and every call
         records usage information when available. The review and partial
         export behave identically either way.

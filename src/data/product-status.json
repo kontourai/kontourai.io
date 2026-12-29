@@ -62,8 +62,8 @@
       "sourceUrl": "https://www.npmjs.com/package/@kontourai/flow-agents",
       "publicNotes": "",
       "marketingReviewed": {
-        "version": "11.2.1",
-        "date": "2026-12-12"
+        "version": "11.5.1",
+        "date": "2026-12-28"
       }
     },
     "station": {
@@ -101,8 +101,8 @@
       "sourceUrl": "https://www.npmjs.com/package/@kontourai/fieldwork",
       "publicNotes": "Standalone application for grounded extraction, inspection, review, rechecks, and trusted export.",
       "marketingReviewed": {
-        "version": "0.15.0",
-        "date": "2026-12-12"
+        "version": "0.15.2",
+        "date": "2026-12-28"
       }
     },
     "traverse": {

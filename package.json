@@ -35,7 +35,7 @@
     "test:public-evidence": "node --test tests/public-evidence-registry.test.mjs",
     "export:brand-downloads": "node scripts/export-brand-downloads.mjs",
     "check:brand-downloads": "node scripts/check-brand-downloads.mjs",
-    "station:sync:check": "corpus content check --manifest src/data/station-source-review.json"
+    "station:sync:check": "node scripts/check-station-source.mjs"
   },
   "dependencies": {
     "@kontourai/surface": "6.3.0",
