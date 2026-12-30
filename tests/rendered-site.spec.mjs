@@ -29,7 +29,7 @@ test("Kontour leads with a real Station capture, Nightly setup and scoped sharin
   await expect(hero.locator("figcaption")).toContainText("2026-12-12");
   await expect(page.locator(".steps li")).toHaveCount(3);
   await expect(page.locator(".steps")).toContainText("Preview brief");
-  await expect(page.locator(".steps")).toContainText("Create Task");
+  await expect(page.locator(".steps")).toContainText(/Choose Start.*Create Task and Open Task/);
   await expect(page.locator("#tools")).toContainText("Claude Code, Codex or another supported agent");
   await expect(page.locator(".steps")).not.toContainText("pairing code");
   await expect(page.locator(".steps")).toContainText("Task review preview shows saved Flow checks and independent reviews");
@@ -1950,6 +1950,15 @@ test("Station privacy page covers the current inventory and states its fingerpri
   await expect(page.getByText("audio or reply text to an external service")).toBeVisible();
   await expect(page.getByText("Other authorized Contributors can read and refine the answer")).toBeVisible();
   await expect(page.getByText("Both modes keep chat history.")).toBeVisible();
+  for (const disclosure of [
+    "If your build offers a chat import switch",
+    "files an agent delivers in a chat",
+    "recovery data for finished turns for up to seven days",
+    "Deleting a memory leaves your chats intact",
+    "Deleting a chat leaves separately saved memories intact",
+    "Withdrawing the Task does not revoke Project membership or cancel invitations",
+    "stops further escalation for everyone",
+  ]) await expect(page.getByText(disclosure)).toBeVisible();
   await expect(page.getByText("version was accepted and who accepted it")).toBeVisible();
   await expect(page.getByText("Delete linked reports", { exact: true })).toBeVisible();
   await expect(page.getByText("Kontour keeps up to 90 UTC days of activity")).toBeVisible();

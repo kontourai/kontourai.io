@@ -68,6 +68,12 @@ for (const viewport of [
       "https://github.com/kontourai/fieldwork/blob/a5d280b7f9f49eae6331fa0e7ce18b73d0ad3e19/README.md",
     );
     await expect(page.getByText("changed bytes with the same proposals create no review work.", { exact: false })).toBeVisible();
+    await expect(
+      page.getByText(
+        "A signed rider can change the notice period even when the schedule still says 45 days.",
+        { exact: false },
+      ),
+    ).toBeVisible();
     await expect(page.getByText("it does not renew a review or keep the source continuously current.", { exact: false })).toBeVisible();
     await expect(page.getByRole("link", { name: "Inspect the fixtures →" })).toHaveAttribute(
       "href",
@@ -119,6 +125,7 @@ for (const viewport of [
       "href",
       "https://github.com/google/langextract/blob/0dff5479aa51934c7d5833a7c38e2a5abba4e0c2/README.md",
     );
+    await expect(page.getByText("Check both passages before relying on the date.", { exact: false })).toBeVisible();
     await expect(page.getByRole("link", { name: "Explore Fieldwork →" }).first()).toHaveAttribute("href", "/fieldwork/");
 
     await expectNoHorizontalOverflow(page);

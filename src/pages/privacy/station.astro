@@ -63,6 +63,8 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
       </p>
       <p class="body measure">
         Adding an existing folder can bring full Claude Code or Codex chats into Station.
+        If your build offers a chat import switch, turn it off before creating the
+        Project to keep those chats out. Turning it off later leaves existing copies in Station.
       </p>
       <p class="body measure">
         Everything in the next section describes a case where data does leave.
@@ -98,13 +100,22 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         Station keeps agent chats. Room and channel posts identify their author.
         Other members can read them, and an agent asked there receives them as context.
         Files sent to an agent also reach its engine or provider. Files, photos and
-        videos stay with the message or library they belong to. Deleting a Project
+        videos stay with the message or library they belong to. Station also keeps
+        files an agent delivers in a chat, even if you remove the original file
+        from the working folder. Deleting a Project
         removes its library and channels but keeps Tasks, chats and their files.
         Operators can set an inactivity limit for chat files only.
       </p>
       <p class="body measure">
         Use HTTPS on a trusted network. Android permits plain HTTP and iOS allows it
         on local networks. Authentication alone does not encrypt that connection.
+      </p>
+
+      <p class="body measure">
+        With the Crash-durable Station Agent preview, Station keeps recovery data
+        for finished turns for up to seven days. Chat history lasts beyond that
+        window. If you delete a chat, Station removes its recovery data once
+        the agent is idle and its turns have settled.
       </p>
 
       <h3 class="privacy-h3">Desktop updates</h3>
@@ -276,6 +287,14 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         messages to private memory.
       </p>
       <p class="body measure">
+        Where available, choose <strong>Delete</strong> under Settings → Your
+        knowledge → Your saved memories. Review which related memories will also
+        disappear. Deleting a memory leaves your chats intact. Deleting a chat
+        leaves separately saved memories intact. Station may finish clearing
+        search entries and review records later. A marker remains without the
+        text. Backups, other memories and a connected Neo4j graph can retain copies.
+      </p>
+      <p class="body measure">
         A configured embedding provider receives search queries and, when
         existing memory records are explicitly indexed, their chunks. Index
         rebuilds do not send pending proposals to that provider. When the
@@ -350,6 +369,12 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         future pushes; it does not recall a message already sent or shown.
       </p>
 
+      <p class="body measure">
+        Opening a session alert with a valid notification ID can mark it read.
+        For a shared session, the first person to read that notification stops
+        further escalation for everyone.
+      </p>
+
       <h3 class="privacy-h3">Push gateway records</h3>
       <p class="body measure">
         The gateway uses tokens and registration IDs without logging them or sealed content.
@@ -395,6 +420,9 @@ const policyUrl = `https://github.com/kontourai/station/blob/${policyCommit}/doc
         Sign-in is separate from Device and Project authorization.
         Accepting a Task invitation grants a Project role. Check which published
         Tasks, room messages and files that role exposes before inviting someone.
+        Sharing a Task makes its title, status, plan and past and future messages
+        from people visible to Project viewers, including people who join later.
+        Withdrawing the Task does not revoke Project membership or cancel invitations.
         With the Shared Task agents preview on a personal Station, a signed-in
         Contributor with permission to participate on that browser can ask an
         approved local agent to answer in a published Task. Other authorized

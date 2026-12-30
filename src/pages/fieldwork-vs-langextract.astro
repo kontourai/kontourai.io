@@ -108,7 +108,7 @@ const rows = [
   {
     concern: 'Rechecking a source later',
     upstream: 'Out of scope by design. LangExtract extracts and visualizes; it is not a monitoring tool and does not claim to be.',
-    kontour: 'Content-addressed snapshots make a run exactly replayable, and a later check compares the new proposals against the old ones. Evidence that was added, removed, moved or changed opens a new review round rather than quietly overwriting the old decision.',
+    kontour: 'Recheck a saved source to compare the extracted proposals. Review changes to values and supporting passages while keeping the earlier decisions intact.',
     evidence: claimSources.recheckAndReplay,
   },
   {
@@ -319,8 +319,8 @@ const sourceNames: Record<string, string> = {
         </Card>
         <Card accent="cobalt-2" bar="top">
           <p class="label-md difference-card__number">02 / Change</p>
-          <h3>Sources move; rechecks notice</h3>
-          <p class="body">A recheck compares today’s proposals against the ones you already reviewed, and separates “the source changed” from “someone changed their mind,” so work reopens deliberately instead of silently.</p>
+          <h3>What changed in the document?</h3>
+          <p class="body">Fieldwork compares extracted proposals. A signed rider can change a deadline even if the original schedule stays the same. Check both passages before relying on the date.</p>
           <a href={sources.lookout} target="_blank" rel="noopener">Recheck contract ↗</a>
         </Card>
         <Card accent="green" bar="top">
