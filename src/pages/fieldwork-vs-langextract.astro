@@ -108,7 +108,7 @@ const rows = [
   {
     concern: 'Rechecking a source later',
     upstream: 'Out of scope by design. LangExtract extracts and visualizes; it is not a monitoring tool and does not claim to be.',
-    kontour: 'Content-addressed snapshots make a run exactly replayable, and a later check compares the new proposals against the old ones. Evidence that was added, removed, moved or changed opens a new review round rather than quietly overwriting the old decision.',
+    kontour: 'Content-addressed snapshots make a run exactly replayable, and a later check compares newly extracted proposals against the old ones. Evidence that was added, removed, moved or changed opens a new review round rather than quietly overwriting the old decision. Because rechecks compare extracted proposals, a clause elsewhere can still qualify an unchanged field, so a reviewer should check exceptions.',
     evidence: claimSources.recheckAndReplay,
   },
   {
@@ -319,8 +319,8 @@ const sourceNames: Record<string, string> = {
         </Card>
         <Card accent="cobalt-2" bar="top">
           <p class="label-md difference-card__number">02 / Change</p>
-          <h3>Sources move; rechecks notice</h3>
-          <p class="body">A recheck compares today’s proposals against the ones you already reviewed, and separates “the source changed” from “someone changed their mind,” so work reopens deliberately instead of silently.</p>
+          <h3>Proposals move; rechecks reopen review</h3>
+          <p class="body">A recheck compares today’s extracted proposals against the ones you already reviewed, separating “the extracted evidence changed” from “someone changed their mind” so work reopens deliberately instead of silently. A clause elsewhere can still qualify an unchanged field, so reviewers should check exceptions.</p>
           <a href={sources.lookout} target="_blank" rel="noopener">Recheck contract ↗</a>
         </Card>
         <Card accent="green" bar="top">

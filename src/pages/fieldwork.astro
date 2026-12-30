@@ -124,7 +124,7 @@ const evidence: { title: string; body: string; href: string; label: string; acce
 
 <Layout
   title="Fieldwork — Facts out of documents, with the source line attached · Kontour AI"
-  description="Fieldwork is a local review app for documents. It proposes each value beside the exact line it was found on, records your decision, refuses to export anything nobody has looked at, and reopens decisions when the source changes."
+  description="Fieldwork is a local review app for documents. It proposes each value beside the exact line it was found on, records your decision, refuses to export anything nobody has looked at, and opens a new review round when rechecks see changed proposals."
 >
   <Nav slot="header" active="fieldwork" />
 
@@ -147,8 +147,8 @@ const evidence: { title: string; body: string; href: string; label: string; acce
             numbers. Fieldwork proposes values beside the exact source passages
             they came from. You review the proposals and decide what to keep;
             reviewed exports include resolved values and leave unresolved items
-            explicit. When the source changes, affected decisions open in a new
-            review round while the earlier record stays intact.
+            explicit. Later rechecks compare extracted proposals and open a new
+            review round for what changed while the earlier record stays intact.
           </p>
           <div class="hero-actions animate-fade-up delay-300">
             <a href="#see-it" class="btn-primary" data-umami-event="fieldwork-hero-example">See what comes out →</a>
@@ -265,14 +265,17 @@ The signature page of the executed agreement records a renewal date of
 
       <p class="body measure-lg recheck-coda">
         <strong>And a month later, when the vendor reissues the agreement:</strong>
-        <span class="codechip">fieldwork recheck</span> compares the new document against the run you
-        already approved. Unchanged source bytes skip extraction and model
-        calls; changed bytes with the same proposals create no review work.
-        Added, removed, moved, value-changed, or provenance-changed evidence
-        opens a new review round. The earlier run and its decisions stay
-        intact, including when acquiring the new source fails. A check receipt
-        records an observation at that time; it does not renew a review or
-        keep the source continuously current.
+        <span class="codechip">fieldwork recheck</span> compares the newly
+        extracted proposals against the run you already approved. Unchanged
+        source bytes skip extraction and model calls; changed bytes with the
+        same proposals create no review work. Added, removed, moved,
+        value-changed, or provenance-changed evidence opens a new review round.
+        Because a recheck compares extracted proposals, a clause elsewhere in
+        the document can still qualify a value even when the extracted field is
+        unchanged, so a reviewer should still check exceptions. The earlier run
+        and its decisions stay intact, including when acquiring the new source
+        fails. A check receipt records an observation at that time; it does not
+        renew a review or keep the source continuously current.
       </p>
     </div>
   </Section>
